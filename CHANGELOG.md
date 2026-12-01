@@ -24,3 +24,6 @@
 - Added Education (B.A. Broadcast Journalism, May 2028; Smeal Business Certificate; Dean's List Spring 2026) and grouped Skills.
 - Hero stats now show 35+ articles, 53 interviews, 20+ podcasts.
 - Added LinkedIn to Contact; contact line now says you're seeking a Summer 2027 sports media internship.
+
+## 2026-12-01 — v5
+- Added your X account (@jgoldofficial) to Contact.

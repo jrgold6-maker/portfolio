@@ -63,3 +63,6 @@
 
 ## 2026-12-01 — v13: five more originals
 - Added five pieces from your Word documents and paste, each with its own page under writing/: Top Destinations for Pete Alonso (Nov 2025), MLB: Salary Cap or Salary Floor? (Nov 2025, with Jacob Petrarca), BYU Know It (Oct 2025), I Miss Beau Pribula (Oct 2025), Top 5 NHL Goal Horns (Oct 2025). Text as written; dates are when you submitted them to CommRadio.
+
+## v14 (2026-12-01)
+- The page now asks for the article list with a version tag (`data/articles.js?v=…`), so browsers fetch the new list after each update instead of a stale saved copy.

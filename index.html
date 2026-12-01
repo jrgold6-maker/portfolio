@@ -126,6 +126,22 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .pod p { color: var(--muted); margin: 0 0 22px; max-width: 52ch; }
 .pod iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; }
 
+.pod-list { margin-top: clamp(40px, 6vw, 64px); }
+.pod-list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; border-bottom: 1px solid var(--line); padding-bottom: 14px; margin-bottom: 20px; }
+.pod-list-head h3 { font-family: var(--display); font-size: clamp(28px, 3.4vw, 38px); text-transform: uppercase; line-height: 1; margin: 0; }
+.pod-list-head span { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.pep { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 18px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pep h4 { font-family: var(--display); font-size: 24px; font-weight: 600; text-transform: uppercase; line-height: 1.05; margin: 0; }
+.pep p { color: var(--muted); font-size: 14.5px; margin: 0; }
+.pep .credit { margin: 0; }
+.pep-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto; padding-top: 4px; }
+.pep-actions a { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.pep-actions a:hover { color: var(--fg); }
+.pep-play { display: inline-flex; align-items: center; gap: 8px; background: none; border: 1px solid var(--accent); color: var(--accent); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 14px; border-radius: 2px; cursor: pointer; }
+.pep-play:hover { background: var(--accent); color: #1a1204; }
+.pep iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; display: block; }
+
 /* Social */
 .social-cols { display: grid; gap: 48px; }
 .social-col { min-width: 0; }
@@ -275,6 +291,10 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <a class="btn primary" href="https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0" target="_blank" rel="noopener">Listen on Spotify ↗</a>
       </div>
       <iframe src="https://open.spotify.com/embed/show/3o9YV3AJ97xQkxngqPznv0?utm_source=generator&amp;theme=0" title="Bench Banter on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+    <div class="wrap pod-list">
+      <div class="pod-list-head"><h3>CommRadio Podcasts</h3><span id="podCount"></span></div>
+      <div class="pod-grid" id="podGrid"></div>
     </div>
   </section>
 
@@ -569,6 +589,42 @@ document.addEventListener("click", ev => {
 document.getElementById("playerClose").addEventListener("click", closePlayer);
 player.addEventListener("click", ev => { if (ev.target === player) closePlayer(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !player.hidden) closePlayer(); });
+
+// CommRadio podcast episodes featuring Jacob (newest first)
+const POD_EPS = [
+  { id: "1GO2oDZ2U8Egy2y72ZChyb", date: "2026-04-29", title: "Golf Pod", role: "Co-host", desc: "The RBC Heritage and the summer schedule for the PGA, with Julia Nawalany." },
+  { id: "0pBYGKDOo8RLArvXSNQfVZ", date: "2026-03-26", title: "College Hockey Pod", role: "Analyst", desc: "Predictions for the Men's Frozen Four and the National Championship." },
+  { id: "24DUstoUzBg0weMx6Nonir", date: "2026-03-18", title: "World Baseball Classic Pod", role: "Host", desc: "Breaking down the final of the World Baseball Classic." },
+  { id: "39X3m3CTqR4CfR05wCToly", date: "2026-03-18", title: "Golf Pod", role: "Co-host", desc: "The Players at TPC Sawgrass, the Valspar Championship and a brand-new 2026 tournament." },
+  { id: "0GGAGfEtFFzVG97eAxGfg5", date: "2025-11-12", title: "NFL Pod", role: "Analyst", desc: "Head coach firings, MVP candidates and a Week 11 preview." },
+  { id: "2OkkEUzkeWrp0nVwoIoEAA", date: "2025-10-03", title: "MLB Pod", role: "Analyst", desc: "Managerial switches and the biggest moments of the Wild Card series." },
+  { id: "2Xi1LVF1UIrk1MLVKyqsvC", date: "2025-09-25", title: "NFL Pod", role: "Analyst", desc: "The Giants and Bengals QB situations and the upcoming matchups." },
+  { id: "5kLiY3jVqvr3SImg3oQQDE", date: "2025-09-17", title: "NFL Pod", role: "Host", desc: "Who's hot, who's not and the fantasy outlook for Week 3." },
+  { id: "7KF2QPbUz2DdRBeLy2gy8X", date: "2025-09-10", title: "NFL Pod", role: "Analyst", desc: "Ravens vs. Bills, Week 1 surprise performers and Week 2 primetime previews." },
+  { id: "3Hghqr8CfSOtebrnKGjP36", date: "2025-09-03", title: "NFL Pod", role: "Analyst", desc: "Previewing the four primetime games of Week 1." },
+  { id: "4cnhG1vD7S6mzZnx63XWbi", date: "2025-04-16", title: "Post-Masters Pod", role: "Analyst", desc: "Reactions to the Masters and early picks for 2026." },
+  { id: "3H9APfeuHnvTx1HrGmFUBW", date: "2025-04-09", title: "MLB Pod", role: "Co-host", desc: "Early-season takes and the most impressive and disappointing players so far." },
+  { id: "5KgAorePH1vHkCDTimlDdS", date: "2025-03-19", title: "NFL Pod", role: "Co-host", desc: "Offseason moves for each host's favorite team." },
+  { id: "7fNGfhpZAvHZxgg76bam4i", date: "2025-03-06", title: "NFL Pod", role: "Co-host", desc: "Franchise tags, the Joe Thuney trade and the Eagles extending Saquon Barkley and Zack Baun." },
+];
+const podGrid = document.getElementById("podGrid");
+document.getElementById("podCount").textContent = `${POD_EPS.length} episodes · Spotify`;
+podGrid.innerHTML = POD_EPS.map(p => `
+  <article class="pep">
+    <div class="meta"><span class="sport">CommRadio</span><span>${fmtDate(p.date)}</span></div>
+    <h4>${esc(p.title)}</h4>
+    <span class="credit">${esc(p.role)}</span>
+    <p>${esc(p.desc)}</p>
+    <div class="pep-actions" data-id="${p.id}">
+      <button class="pep-play" type="button" aria-label="Play ${esc(p.title)}, ${fmtDate(p.date)}">▶ Play episode</button>
+      <a href="https://open.spotify.com/episode/${p.id}" target="_blank" rel="noopener">Spotify ↗</a>
+    </div>
+  </article>`).join("");
+podGrid.addEventListener("click", ev => {
+  const b = ev.target.closest(".pep-play"); if (!b) return;
+  const box = b.parentElement;
+  box.innerHTML = `<iframe src="https://open.spotify.com/embed/episode/${box.dataset.id}?utm_source=generator&theme=0" title="Spotify episode player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+});
 
 // Social posts: paste post links here, best first.
 const X_POSTS = [

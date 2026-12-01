@@ -35,3 +35,6 @@
 
 ## 2026-12-01 — v7: podcast
 - New Podcast section for Bench Banter (with Owen Daszko): Spotify player with the full episode list, show description and a Listen on Spotify button. Added a Podcast link to the menu.
+
+## 2026-12-01 — v8: CommRadio podcasts
+- Added 14 CommRadio podcast episodes whose Spotify descriptions name you (11 as "Jacob Gold", 3 as "Jake Gold"), Mar 2025 – Apr 2026, under the Podcast section. Each shows date, your role (Host, Co-host or Analyst), a one-line summary, an in-page Spotify player and a Spotify link.

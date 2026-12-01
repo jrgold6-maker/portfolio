@@ -11,3 +11,9 @@
 - Episodes now play in an in-page video player instead of leaving the site; a YouTube link stays available.
 - Added README and GitHub Pages config.
 - Thumbnails now load directly from YouTube.
+
+## 2026-12-01 — v3
+- Added your headshot to the About section.
+- Added Class of 2028 to the header and About.
+- Added your email and phone to Contact, with copy buttons.
+- Removed 5 episodes you weren't in: Sep 29, 2026 NCAA Football; Sep 17, 2026 Frenzy; Nov 17, 2025 Football; Oct 15, 2025 MLB; Oct 29, 2024 College Football. The site now lists 9.

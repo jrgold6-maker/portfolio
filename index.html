@@ -129,6 +129,17 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .about p { color: var(--muted); max-width: 60ch; margin: 0 0 16px; }
 .about p strong { color: var(--fg); font-weight: 500; }
 .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.portrait { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
+.portrait img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 0 0 6px var(--panel); }
+.portrait b { display: block; font-family: var(--display); font-size: 28px; font-weight: 700; text-transform: uppercase; line-height: 1; }
+.portrait span { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.contact-list { display: grid; gap: 10px; margin: 4px 0 6px; }
+.contact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 2px; padding: 12px 14px; min-width: 0; }
+.contact-row small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.contact-row a { font-size: 17px; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
+.contact-row a:hover { color: var(--accent); }
+.copy { flex: none; background: none; border: 1px solid var(--line); color: var(--muted); font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 2px; cursor: pointer; }
+.copy:hover { color: var(--fg); border-color: var(--accent); }
 .skills span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; border: 1px solid var(--line); padding: 6px 12px; border-radius: 2px; }
 .signoff { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; align-self: start; }
 .signoff h3 { font-family: var(--display); font-size: clamp(32px, 4vw, 44px); line-height: 1; text-transform: uppercase; margin: 0; }
@@ -184,7 +195,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="slate"><span>Sports broadcast production</span><span>Penn State · 360 Sports</span></div>
+        <div class="slate"><span>Sports broadcast production</span><span>Penn State · Class of 2028</span></div>
         <h1>Jacob<br><span>Gold</span></h1>
         <p class="lede">Crew on <strong>360 Sports</strong>, Penn State's student-produced sports talk show, covering college football, the NFL, hockey and MLB. I make sure every voice on set reaches the audience clean.</p>
         <div class="ctas">
@@ -198,8 +209,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <div class="bars" id="bars" aria-hidden="true"></div>
         <div class="scale" aria-hidden="true"><span>−48</span><span>−36</span><span>−24</span><span>−18</span><span>−12</span><span>−6</span><span>−3</span><span>0</span></div>
         <div class="stats">
-          <div class="stat"><b id="statEps">14</b><span>Productions</span></div>
-          <div class="stat"><b id="statTime">6h 32m</b><span>On air</span></div>
+          <div class="stat"><b id="statEps">9</b><span>Productions</span></div>
+          <div class="stat"><b id="statTime">4h 6m</b><span>On air</span></div>
           <div class="stat"><b>’24–’26</b><span>Seasons</span></div>
         </div>
       </div>
@@ -236,7 +247,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
             <p class="org">360 Sports — Penn State</p>
             <ul>
               <li>Runs audio for live-to-tape episodes of a weekly student sports talk show: mic setup, levels and the program mix.</li>
-              <li>Credited on episodes covering NCAA football, NFL, NHL, NCAA hockey and MLB across three seasons.</li>
+              <li>Credited on episodes covering NCAA football, the NFL, the NHL, NCAA hockey and MLB across three seasons.</li>
               <li>Works alongside the director, technical director and producers in a full studio control room.</li>
             </ul>
           </div>
@@ -250,7 +261,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <div>
         <p class="eyebrow">About</p>
         <h2 style="margin-bottom:22px">Behind the board</h2>
-        <p>I'm a student at <strong>Penn State</strong> working in sports media. On 360 Sports I've been part of the crew that takes a show from rundown to air: hosts in their chairs, graphics cued, mics hot at the right moment.</p>
+        <div class="portrait"><img src="img/headshot.jpg" alt="Jacob Gold" width="112" height="112"><div><b>Jacob Gold</b><span>Penn State · Class of 2028</span></div></div>
+        <p>I'm a <strong>Penn State</strong> student, Class of 2028, working in sports media. On 360 Sports I've been part of the crew that takes a show from rundown to air: hosts in their chairs, graphics cued, mics hot at the right moment.</p>
         <p>This page collects the episodes I've worked on, and it grows as new ones air.</p>
         <div class="skills">
           <span>Live audio mixing</span><span>Studio production</span><span>Mic setup &amp; monitoring</span><span>Control room workflow</span><span>Sports storytelling</span>
@@ -260,8 +272,12 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <p class="eyebrow" style="margin:0">That's a wrap</p>
         <h3>Let's work together</h3>
         <p>Open to production, audio and sports media opportunities.</p>
+        <div class="contact-list">
+          <div class="contact-row"><div><small>Email</small><a href="mailto:JRG6474@psu.edu">JRG6474@psu.edu</a></div><button class="copy" type="button" data-copy="JRG6474@psu.edu">Copy</button></div>
+          <div class="contact-row"><div><small>Phone</small><a href="tel:+12022719953">(202) 271-9953</a></div><button class="copy" type="button" data-copy="202-271-9953">Copy</button></div>
+        </div>
         <div class="ctas">
-          <a class="btn primary" href="https://www.youtube.com/@360Sports_PSU" target="_blank" rel="noopener">360 Sports on YouTube ↗</a>
+          <a class="btn" href="https://www.youtube.com/@360Sports_PSU" target="_blank" rel="noopener">360 Sports on YouTube ↗</a>
         </div>
       </div>
     </div>
@@ -269,7 +285,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 </main>
 
 <footer>
-  <div class="wrap"><span>© 2026 Jacob Gold</span><span id="updated">Updated Nov 2026</span></div>
+  <div class="wrap"><span>© 2026 Jacob Gold</span><span id="updated">Updated Dec 2026</span></div>
 </footer>
 
 <div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video player">
@@ -282,21 +298,16 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 <script>
 // Episodes: add new entries here. role = Jacob's credit when confirmed.
 const EPISODES = [
-  { id: "1tvtx_1YfDo", date: "2026-09-29", title: "NCAA Football", sport: "football", dur: 1848 },
   { id: "zAyRL7WybqU", date: "2026-10-07", title: "Hockey", sport: "hockey", dur: 1813 },
   { id: "j_bFpQqj-ZY", date: "2026-11-09", title: "NCAA Football", sport: "football", dur: 1794 },
   { id: "fAL6a5eApv4", date: "2026-09-24", title: "Studio Short", sport: "clips", dur: 68, short: true },
   { id: "vsv54SqaoLU", date: "2026-09-21", title: "NFL", sport: "football", dur: 1824 },
-  { id: "wn9PMpusLmw", date: "2026-09-17", title: "Frenzy", sport: "other", dur: 1799 },
   { id: "7GyUH028q1E", date: "2026-03-23", title: "NCAA Hockey", sport: "hockey", dur: 1843 },
   { id: "V2Fitwc6s9Q", date: "2026-01-27", title: "Football", sport: "football", dur: 1791 },
-  { id: "mKMl3JJAcmE", date: "2025-11-17", title: "Football", sport: "football", dur: 1820 },
-  { id: "OrNIBGpTCLs", date: "2025-10-15", title: "MLB", sport: "baseball", dur: 1589 },
   { id: "1eycnehn6uc", date: "2025-10-08", title: "NHL · Contract Frenzy", sport: "hockey", dur: 1894, role: "Audio Operator", featured: true,
     blurb: "Free agency, extensions and the deals reshaping the league. Mics, levels and program mix for the full half-hour." },
   { id: "INV7cXGP77E", date: "2025-10-01", title: "MLB", sport: "baseball", dur: 1827 },
   { id: "Ull44HR0_jM", date: "2024-12-10", title: "Hockey · Fall Finale", sport: "hockey", dur: 1914 },
-  { id: "wsxya_TAw24", date: "2024-10-29", title: "College Football", sport: "football", dur: 1698 },
 ];
 const SPORTS = { all: "All", football: "Football", hockey: "Hockey", baseball: "Baseball", clips: "Clips", other: "Other" };
 
@@ -388,6 +399,13 @@ document.addEventListener("click", ev => {
 document.getElementById("playerClose").addEventListener("click", closePlayer);
 player.addEventListener("click", ev => { if (ev.target === player) closePlayer(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !player.hidden) closePlayer(); });
+
+// Copy buttons
+document.addEventListener("click", ev => {
+  const b = ev.target.closest(".copy"); if (!b) return;
+  const done = () => { b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy", 1500); };
+  navigator.clipboard?.writeText(b.dataset.copy).then(done, () => {}) ;
+});
 
 // Audio meter
 const bars = document.getElementById("bars"), SEGS = 16, N = 8;

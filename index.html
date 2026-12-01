@@ -119,6 +119,13 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .networks small { width: 100%; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .networks span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .03em; text-transform: uppercase; color: var(--fg); opacity: .85; }
 
+/* Podcast */
+.pod { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 48px); align-items: center; }
+.pod h3 { font-family: var(--display); font-size: clamp(40px, 5vw, 56px); text-transform: uppercase; line-height: .95; margin: 0 0 6px; }
+.pod .hosts { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.pod p { color: var(--muted); margin: 0 0 22px; max-width: 52ch; }
+.pod iframe { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; }
+
 /* Social */
 .social-cols { display: grid; gap: 48px; }
 .social-col { min-width: 0; }
@@ -185,7 +192,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 @media (max-width: 860px) {
-  .hero .wrap, .feature, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .feature, .about, .pod { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -207,6 +214,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
+        <li class="opt"><a href="#podcast">Podcast</a></li>
         <li class="opt"><a href="#social">Social</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="opt"><a href="#about">About</a></li>
@@ -254,6 +262,19 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       </div>
       <a class="feature" id="feature" target="_blank" rel="noopener"></a>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="podcast">
+    <div class="wrap pod">
+      <div>
+        <p class="eyebrow">The podcast</p>
+        <h3>Bench Banter</h3>
+        <p class="hosts">With Jacob Gold &amp; Owen Daszko</p>
+        <p>Debates, drama and the defining moments in sports: bold takes, real reactions and the conversations fans have after the final whistle.</p>
+        <a class="btn primary" href="https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0" target="_blank" rel="noopener">Listen on Spotify ↗</a>
+      </div>
+      <iframe src="https://open.spotify.com/embed/show/3o9YV3AJ97xQkxngqPznv0?utm_source=generator&amp;theme=0" title="Bench Banter on Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
     </div>
   </section>
 

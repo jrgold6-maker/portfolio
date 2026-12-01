@@ -29,3 +29,6 @@
 - Added your X account (@jgoldofficial) to Contact.
 - Added your Instagram (@jacobgold.official) to Contact.
 - Penn State Sports Night now shows Sep 2024 – Present.
+
+## 2026-12-01 — v6: social
+- New "On social" section (and a Social menu link) with live embeds of 6 Instagram posts (CBS Sports with Melanie Collins, Lincoln Financial Field breakdown, Ripken Report thank-you, 55-13 recap, ESPN at Aronimink, women's hockey national championship) and 4 X posts (your own women's hockey reporting).

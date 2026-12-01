@@ -71,3 +71,6 @@
 - Added the AP photos Jacob originally submitted with three original articles (BYU Know It, I Miss Beau Pribula, MLB: Salary Cap or Salary Floor?). Each shows on the Writing card and at the top of the article, credited "Photo: [photographer] / AP".
 - Photos: George Frey, Darron Cummings, Julia Nikhinson (AP, used under Penn State's AP license).
 - Top Destinations for Pete Alonso (Gregory Bull / AP) is still to come. Top 5 NHL Goal Horns (Chicago Tribune photo) and NFC East 2025 Preview (no photo on file) keep their text covers.
+
+## v16 (2026-12-01)
+- Added the AP photo for Top Destinations for Pete Alonso (Gregory Bull / AP), on its Writing card and at the top of the article.

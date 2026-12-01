@@ -21,7 +21,7 @@ window.ARTICLES = [
     img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/Trae-Young.jpg", desc: "Breaking down the Trae Young trade and what it means for a 10-28 Washington team." },
   { url: "https://bellisariostudentmedia.psu.edu/story/nfc-east-year-in-review", outlet: "Student Media", date: "2026-01-14", title: "NFC East Year in Review",
     img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/image001-19.jpg", desc: "Injuries, false hope and coach firings: grading the division against my preseason predictions." },
-  { url: "writing/top-destinations-for-pete-alonso.html", outlet: "Original", date: "2025-11-20", dateLabel: "Nov 2025", title: "Top Destinations for Pete Alonso", cover: "Polar Bear",
+  { url: "writing/top-destinations-for-pete-alonso.html", outlet: "Original", date: "2025-11-20", dateLabel: "Nov 2025", title: "Top Destinations for Pete Alonso", img: "img/articles/pete-alonso.jpg",
     desc: "The Polar Bear opted out. The four best fits for Pete Alonso in 2026, from a Mets return to the Phillies." },
   { url: "writing/mlb-salary-cap-or-floor.html", outlet: "Original", date: "2025-11-14", dateLabel: "Nov 2025", title: "MLB: Salary Cap or Salary Floor?", img: "img/articles/mlb-salary-cap.jpg",
     desc: "Co-written with Jacob Petrarca: after back-to-back Dodgers titles, the case for a floor and the case for a cap." },

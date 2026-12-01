@@ -5,8 +5,10 @@
 //   { title: "Penn State Women's Hockey vs. Ohio State", start: "2026-12-05T19:00", end: "2026-12-05T21:30", note: "Play-by-play on CommRadio" },
 // To skip a week of a weekly show, add the date to its "skip" list.
 window.LIVE = {
-  // Where the "Listen Now" button goes. Replace with Jacob's CommRadio player link when available.
-  listenUrl: "https://psucommradio.wpcomstaging.com/",
+  // CommRadio's live stream (the same one its SGPlayer plays) and the player itself
+  streamUrl: "https://commradio.streamguys1.com/live",
+  playerUrl: "https://player.streamguys.com/commradio/sgplayer/index.php?l=layout-standard",
+  listenUrl: "https://bellisariostudentmedia.psu.edu/audio/commradio",
   listenLabel: "CommRadio",
 
   weekly: [

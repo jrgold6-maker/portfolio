@@ -80,3 +80,8 @@
 - Homepage headline banner under the menu shows the next live show (or "On air now" while live) and links to the Live page. "Listen Live" added to the desktop menu.
 - Schedule lives in data/live.js: Bench Banter every Monday, 10–11 AM Eastern. One-time events go in its events list.
 - The Listen button currently opens the CommRadio site; it will point to Jacob's CommRadio player link once he sends it.
+
+## v18 (2026-12-01)
+- The Listen Live button now plays CommRadio's live stream right on the page (the same StreamGuys stream CommRadio's SGPlayer uses). Press once to play, again to stop. The show name shows on phone lock screens.
+- CommRadio's own SGPlayer is embedded underneath as a backup ("No sound? Use CommRadio's own player instead"). It opens by itself if the stream can't start.
+- How-to-listen steps updated to match.

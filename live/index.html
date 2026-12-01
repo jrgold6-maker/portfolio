@@ -55,6 +55,16 @@ h1 { font-size: clamp(38px, 8vw, 56px); line-height: 1.1; margin: 32px 0 8px; }
 .card.on .listen:hover { background: #a51217; }
 .tri { width: 0; height: 0; border-top: 16px solid transparent; border-bottom: 16px solid transparent; border-left: 26px solid currentColor; flex: none; }
 .under { font-size: 19px; color: var(--muted); text-align: center; margin: 10px 0 0; }
+button.listen { font-family: inherit; cursor: pointer; }
+.listen.playing { background: var(--navy); color: #fff; border-color: var(--navy); }
+.listen.playing:hover, .card.on .listen.playing:hover { background: #1c2740; }
+.card.on .listen.playing { background: var(--navy); border-color: var(--navy); }
+.sq { width: 26px; height: 26px; background: currentColor; flex: none; border-radius: 3px; }
+.listen .sq { display: none; } .listen.playing .sq { display: block; } .listen.playing .tri { display: none; }
+.err { color: var(--live); font-weight: 700; }
+details.sg { margin-top: 22px; border-top: 2px solid var(--line); padding-top: 14px; }
+details.sg summary { font-size: 20px; cursor: pointer; text-decoration: underline; color: var(--muted); }
+details.sg iframe { display: block; width: 100%; max-width: 440px; height: 600px; border: 0; margin: 16px auto 0; border-radius: 12px; background: #000; }
 
 h2 { font-size: clamp(30px, 6vw, 38px); margin: 48px 0 16px; }
 ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; counter-reset: s; }
@@ -82,7 +92,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 
 <main class="wrap">
   <h1>Listen to Jacob Live</h1>
-  <p class="sub">Jacob's live shows play on Penn State CommRadio. Press the big button to listen.</p>
+  <p class="sub">Jacob's live shows play on Penn State CommRadio. Press the big button to listen right here.</p>
 
   <section class="card" id="status" aria-live="polite">
     <p class="label" id="label">Next live show</p>
@@ -90,15 +100,20 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     <p class="when" id="when">Every Monday</p>
     <p class="time" id="time">10:00 – 11:00 AM Eastern time</p>
     <p class="small" id="local"></p>
-    <a class="listen" id="listen" href="https://psucommradio.wpcomstaging.com/" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span><span id="listenText">Listen on CommRadio</span></a>
-    <p class="under" id="under">Opens the CommRadio player in a new page.</p>
+    <button class="listen" id="listen" type="button"><span class="tri" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span id="listenText">Listen to CommRadio</span></button>
+    <p class="under" id="under">The sound plays right on this page.</p>
+    <audio id="radio" preload="none"></audio>
+    <details class="sg" id="sg">
+      <summary>No sound? Use CommRadio's own player instead</summary>
+      <iframe id="sgframe" title="CommRadio live player" allow="autoplay"></iframe>
+    </details>
   </section>
 
   <h2>How to listen</h2>
   <ol class="steps">
     <li>Press the big yellow button above.</li>
-    <li>On the CommRadio page, press the play button ▶.</li>
-    <li>Turn up the volume on your phone or computer.</li>
+    <li>Wait a few seconds for the sound to start.</li>
+    <li>Turn up the volume. Press the same button again to stop.</li>
   </ol>
 
   <h2>Every week</h2>
@@ -115,13 +130,44 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 </main>
 <footer class="wrap">All times are Eastern time (State College, PA). This page updates by itself.</footer>
 
-<script src="../data/live.js?v=1"></script>
+<script src="../data/live.js?v=2"></script>
 <script>
 (function () {
   const L = window.LIVE, F = window.liveFmt, $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const btn = $("listen");
-  btn.href = L.listenUrl;
+  const btn = $("listen"), audio = $("radio");
+  let playing = false, current = null;
+
+  function setBtn(state) {
+    btn.classList.toggle("playing", state === "playing");
+    btn.setAttribute("aria-pressed", state === "playing" ? "true" : "false");
+    render();
+    if (state === "connecting") { $("listenText").textContent = "Connecting…"; $("under").textContent = "Starting the sound. This takes a few seconds."; }
+  }
+  function stop() { playing = false; audio.pause(); audio.removeAttribute("src"); audio.load(); setBtn("stopped"); }
+  function play() {
+    playing = true; setBtn("connecting");
+    audio.src = L.streamUrl + "?t=" + Date.now();
+    const p = audio.play();
+    if (p && p.catch) p.catch(fail);
+    if ("mediaSession" in navigator && window.MediaMetadata) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: current && current.live ? current.title : "CommRadio Live", artist: "Penn State CommRadio · Jacob Gold" });
+    }
+  }
+  function fail() {
+    if (!playing) return;
+    stop();
+    $("under").innerHTML = '<span class="err">The sound didn\'t start.</span> Try CommRadio\'s own player just below.';
+    openSG();
+  }
+  audio.addEventListener("playing", () => { if (playing) setBtn("playing"); });
+  audio.addEventListener("error", fail);
+  btn.addEventListener("click", () => playing ? stop() : play());
+
+  function openSG() { const d = $("sg"); d.open = true; }
+  $("sg").addEventListener("toggle", function () {
+    if (this.open) { if (playing) stop(); const f = $("sgframe"); if (!f.src) f.src = L.playerUrl; }
+  });
 
   $("weekly").innerHTML = L.weekly.map(w => {
     const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -134,7 +180,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 
   function render() {
     const now = new Date(), list = window.liveSchedule(now, 6), next = list[0];
-    const card = $("status");
+    const card = $("status"); current = next;
     if (next) {
       card.classList.toggle("on", next.live);
       $("label").innerHTML = next.live ? '<i class="dot" aria-hidden="true"></i>On the air now' : "Next live show";
@@ -143,9 +189,11 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
       $("when").textContent = next.live ? "Live right now" : (w ? `${w}, ${F.day(next).split(", ").slice(1).join(", ")}` : F.day(next));
       $("time").textContent = `${F.range(next)} Eastern time`;
       $("local").textContent = next.live ? "" : (F.local(next) ? `That's ${F.local(next)}.` : "");
-      $("listenText").textContent = next.live ? "Listen Now" : `Listen on ${L.listenLabel}`;
-      $("under").textContent = next.live ? "Press here, then press play ▶." : "The button works any time. Jacob is on during the times shown.";
-      if (next.url) btn.href = next.url; else btn.href = L.listenUrl;
+      if (btn.classList.contains("playing")) { $("listenText").textContent = "Stop"; $("under").textContent = "Playing now. Press again to stop."; }
+      else if (!playing) {
+        $("listenText").textContent = next.live ? "Listen Now" : `Listen to ${L.listenLabel}`;
+        $("under").textContent = next.live ? "Press once. The sound plays right on this page." : "Works any time. Jacob is on during the times shown; other CommRadio shows play the rest of the week.";
+      }
     }
     $("upcoming").innerHTML = list.map(s => {
       const w = F.when(s, now);

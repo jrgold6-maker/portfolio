@@ -143,6 +143,20 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .pep-play:hover { background: var(--accent); color: #1a1204; }
 .pep iframe { width: 100%; height: 152px; border: 0; border-radius: 12px; display: block; }
 
+/* Writing */
+.longread { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: clamp(22px, 4vw, 44px); text-decoration: none; margin-bottom: 28px; position: relative; overflow: hidden; }
+.longread::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--accent); }
+.longread h3 { font-family: var(--display); font-size: clamp(44px, 6vw, 72px); font-weight: 800; text-transform: uppercase; line-height: .9; margin: 6px 0 0; }
+.longread p { color: var(--muted); margin: 0 0 18px; }
+.longread .go { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.longread:hover .go { text-decoration: underline; }
+.articles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 22px; }
+.art { text-decoration: none; display: flex; flex-direction: column; gap: 10px; }
+.art .thumb { aspect-ratio: 3/2; }
+.art h4 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.05; text-transform: uppercase; margin: 0; }
+.art p { color: var(--muted); font-size: 14.5px; margin: 0; }
+.art:hover h4 { color: var(--accent); }
+
 /* Social */
 .social-cols { display: grid; gap: 48px; }
 .social-col { min-width: 0; }
@@ -209,7 +223,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 @media (max-width: 860px) {
-  .hero .wrap, .feature, .about, .pod { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .feature, .about, .pod, .longread { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -234,6 +248,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <ul>
         <li><a href="#work">Work</a></li>
         <li class="opt"><a href="#podcast">Podcast</a></li>
+        <li class="opt"><a href="#writing">Writing</a></li>
         <li class="opt"><a href="#social">Social</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="opt"><a href="#about">About</a></li>
@@ -298,6 +313,28 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     <div class="wrap pod-list">
       <div class="pod-list-head"><h3>CommRadio Podcasts</h3><span id="podCount"></span></div>
       <div class="pod-grid" id="podGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="writing">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Bylines</p>
+          <h2>Writing</h2>
+        </div>
+      </div>
+      <a class="longread" href="writing/rory-story.html">
+        <div>
+          <p class="eyebrow" style="margin:0">The Signature Piece · Long read</p>
+          <h3>The Rory Story</h3>
+        </div>
+        <div>
+          <p>From missed cuts in his 2010 debut to the 2025 Masters playoff that finally completed his career grand slam: fifteen years of Rory McIlroy's highs and lows.</p>
+          <span class="go">Read the story →</span>
+        </div>
+      </a>
+      <div class="articles" id="articles"></div>
     </div>
   </section>
 
@@ -645,6 +682,25 @@ podGrid.addEventListener("click", ev => {
   const box = b.parentElement;
   box.innerHTML = `<iframe src="https://open.spotify.com/embed/episode/${box.dataset.id}?utm_source=generator&theme=0" title="Spotify episode player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
 });
+
+// Articles (newest first)
+const ARTICLES = [
+  { url: "https://bellisariostudentmedia.psu.edu/story/mlb-city-connects-rankings", outlet: "Student Media", date: "2026-04-25", title: "MLB City Connects Rankings",
+    img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/image001_2026-04-25-175345_lboi.jpg", desc: "Rating every new City Connect uniform of 2026, from home runs to strikeouts." },
+  { url: "https://bellisariostudentmedia.psu.edu/story/houston-open-recap", outlet: "Student Media", date: "2026-04-01", title: "Houston Open Recap",
+    img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/image001-20.jpg", desc: "A long-drive contest at Memorial Park and who built momentum heading into the Masters." },
+  { url: "https://bellisariostudentmedia.psu.edu/story/trae-young-reaction-and-wizards-ceiling", outlet: "Student Media", date: "2026-01-15", title: "Trae Young Reaction and Wizards Ceiling",
+    img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/Trae-Young.jpg", desc: "Breaking down the Trae Young trade and what it means for a 10-28 Washington team." },
+  { url: "https://psucommradio.wpcomstaging.com/2025/04/02/opinion-2025-top-5-mlb-stadium-foods/", outlet: "CommRadio", date: "2025-04-02", title: "Opinion: 2025 Top 5 MLB Stadium Foods",
+    img: "https://psucommradio.wpcomstaging.com/wp-content/uploads/2025/04/cooking.webp", desc: "S'mores quesadillas, Rah Rah Ramen and the rest of the season's most creative ballpark eats." },
+];
+document.getElementById("articles").innerHTML = ARTICLES.map(a => `
+  <a class="art" href="${a.url}" target="_blank" rel="noopener">
+    <div class="thumb"><img src="${a.img}" alt="" loading="lazy"></div>
+    <div class="meta"><span class="sport">${esc(a.outlet)}</span><span>${fmtDate(a.date)}</span></div>
+    <h4>${esc(a.title)}</h4>
+    <p>${esc(a.desc)}</p>
+  </a>`).join("");
 
 // Social posts: paste post links here, best first.
 const X_POSTS = [

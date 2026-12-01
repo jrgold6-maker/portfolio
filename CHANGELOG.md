@@ -49,3 +49,8 @@
 - Added After the Whistle (Nov 20, 2026, Penn State Student Media), the show your Rutgers preview aired in.
 - New show filter (360 Sports, Sports Night, Student Media) alongside the sport filter, plus a Golf category. The Episodes grid now holds 18 videos.
 - Added MLB World Series Preview (Penn State Sports Night, Oct 22, 2024, Analyst), credited as "Jake Gold". Grid now holds 19 videos.
+
+## 2026-12-01 — v11: writing
+- New Writing section (and a Writing menu link) between Podcast and Social.
+- Your Rory McIlroy long read, "The Signature Piece: The Rory Story", now has its own page on the site (writing/rory-story.html), featured at the top of the section. The text is as you wrote it, with the year headers as section headings.
+- Added 4 articles with your byline: MLB City Connects Rankings (Apr 25, 2026), Houston Open Recap (Apr 1, 2026), Trae Young Reaction and Wizards Ceiling (Jan 15, 2026), all Bellisario Student Media; and Opinion: 2025 Top 5 MLB Stadium Foods (CommRadio, Apr 2, 2025). Each opens the original article.

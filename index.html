@@ -119,6 +119,16 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .networks small { width: 100%; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .networks span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .03em; text-transform: uppercase; color: var(--fg); opacity: .85; }
 
+/* Social */
+.social-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.social-col { min-width: 0; }
+.social-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; padding: 14px 16px; margin-bottom: 16px; }
+.social-head b { display: block; font-family: var(--display); font-size: 24px; text-transform: uppercase; line-height: 1; }
+.social-head span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.posts { display: grid; gap: 16px; justify-items: center; }
+.posts > * { max-width: 100% !important; min-width: 0 !important; }
+.posts .twitter-tweet, .posts .instagram-media { margin: 0 !important; }
+
 /* Experience */
 .timeline { display: grid; gap: 0; border-left: 1px solid var(--line); margin-left: 6px; }
 .job { position: relative; padding: 0 0 36px 32px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; }
@@ -175,7 +185,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 .frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 @media (max-width: 860px) {
-  .hero .wrap, .feature, .about { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .feature, .about, .social-cols { grid-template-columns: minmax(0, 1fr); }
   .job { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
@@ -197,6 +207,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     <nav aria-label="Main">
       <ul>
         <li><a href="#work">Work</a></li>
+        <li class="opt"><a href="#social">Social</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="opt"><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -243,6 +254,27 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       </div>
       <a class="feature" id="feature" target="_blank" rel="noopener"></a>
       <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="social">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Off the set</p>
+          <h2>On social</h2>
+        </div>
+      </div>
+      <div class="social-cols">
+        <div class="social-col">
+          <div class="social-head"><div><b>X</b><span>@jgoldofficial</span></div><a class="btn" href="https://x.com/jgoldofficial" target="_blank" rel="noopener">Follow ↗</a></div>
+          <div class="posts" id="xPosts"></div>
+        </div>
+        <div class="social-col">
+          <div class="social-head"><div><b>Instagram</b><span>@jacobgold.official</span></div><a class="btn" href="https://www.instagram.com/jacobgold.official/" target="_blank" rel="noopener">Follow ↗</a></div>
+          <div class="posts" id="igPosts"></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -516,6 +548,17 @@ document.addEventListener("click", ev => {
 document.getElementById("playerClose").addEventListener("click", closePlayer);
 player.addEventListener("click", ev => { if (ev.target === player) closePlayer(); });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !player.hidden) closePlayer(); });
+
+// Social posts: paste post links here, best first.
+const X_POSTS = [];
+const IG_POSTS = [];
+function loadScript(src) { const sc = document.createElement("script"); sc.src = src; sc.async = true; document.body.appendChild(sc); }
+document.getElementById("xPosts").innerHTML = X_POSTS.map(u =>
+  `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="${esc(u.replace("x.com", "twitter.com"))}"></a></blockquote>`).join("");
+document.getElementById("igPosts").innerHTML = IG_POSTS.map(u =>
+  `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:4px;width:100%;max-width:400px"><a href="${esc(u)}"></a></blockquote>`).join("");
+if (X_POSTS.length) loadScript("https://platform.twitter.com/widgets.js");
+if (IG_POSTS.length) loadScript("https://www.instagram.com/embed.js");
 
 // Copy buttons
 document.addEventListener("click", ev => {

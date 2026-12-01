@@ -48,3 +48,4 @@
 - Added 7 Penn State Sports Night segments that name you (Nov 2024 – Mar 2026): Way Too Early MLB Overreactions (Host), 2026 PGA Tour Season Update, MLB Playoff Preview & Predictions (Host), NFL Mock Draft, 4 Nations Face-Off (Host), NFL Divisional Round Predictions, Charlie Brown College Football.
 - Added After the Whistle (Nov 20, 2026, Penn State Student Media), the show your Rutgers preview aired in.
 - New show filter (360 Sports, Sports Night, Student Media) alongside the sport filter, plus a Golf category. The Episodes grid now holds 18 videos.
+- Added MLB World Series Preview (Penn State Sports Night, Oct 22, 2024, Analyst), credited as "Jake Gold". Grid now holds 19 videos.

@@ -56,3 +56,7 @@
 - Added 4 articles with your byline: MLB City Connects Rankings (Apr 25, 2026), Houston Open Recap (Apr 1, 2026), Trae Young Reaction and Wizards Ceiling (Jan 15, 2026), all Bellisario Student Media; and Opinion: 2025 Top 5 MLB Stadium Foods (CommRadio, Apr 2, 2025). Each opens the original article.
 - Added "NFC East 2025 Preview" (from your previous website, Sep 2025) as its own page, writing/nfc-east-2025-preview.html. Text as you wrote it; Upside/Downside labels and the year-end prediction are styled.
 - The article list now lives in data/articles.js, and article pages share writing/article.css, so new pieces are quicker to add.
+
+## 2026-12-01 — v12: published articles from Outlook
+- Searched your Outlook Sent folder for submissions to the CommRadio editorial inboxes, then matched them to the published versions with your byline.
+- Added 10 published articles to Writing: How the PWHL Could Change Hockey's Future, Valspar Tournament Predictions, Genesis Invitational Predictions, NFC East Year in Review (Student Media); Preview: Penn State-Syracuse Series, Penn State Women's Hockey Beats Robert Morris 5-3, Wisconsin Defeats Ohio State for the 2026 NCAA Championship, Top 5 MLB Stadiums to Visit, MLB Opening Day Pitching Matchups to Watch (with Dominick Pizzelanti), The Tampa Bay Rays' Next Move (CommRadio). Writing now lists 15 pieces plus the Rory Story.

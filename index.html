@@ -90,7 +90,8 @@ h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; f
 .credit { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding: 5px 10px; border-radius: 2px; }
 
 /* Filters */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.filters { display: grid; gap: 8px; justify-items: end; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
 .chip { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: all .2s; }
 .chip:hover { color: var(--fg); border-color: var(--muted); }
 .chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
@@ -100,7 +101,7 @@ h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; f
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 22px; }
 .ep { text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
 .thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 3px; background: var(--panel); max-width: 100%; }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s; filter: saturate(.9); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; color: transparent; transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s; filter: saturate(.9); }
 .thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,9,18,.55), transparent 45%); }
 .tc { position: absolute; right: 10px; bottom: 9px; z-index: 1; font-family: var(--mono); font-size: 12px; background: rgba(5,9,18,.82); padding: 2px 7px; border-radius: 2px; font-variant-numeric: tabular-nums; }
 .play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; opacity: 0; transition: opacity .25s; }
@@ -212,6 +213,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   .job { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 560px) {
+  .filters { justify-items: start; }
+  .chip-row { justify-content: flex-start; }
   nav ul { gap: 14px; }
   nav li.opt { display: none; }
   .bars { height: 120px; }
@@ -493,9 +496,17 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 <script>
 // Episodes: add new entries here. role = Jacob's credit when confirmed.
 const EPISODES = [
-  { id: "1248872843", vimeo: true, show: "Bellisario Student Media", date: "2026-11-21", title: "Great Expectations vs. Rutgers", sport: "football", dur: 105, role: "Reporter", featured: true,
+  { id: "1248872843", vimeo: true, show: "Penn State Student Media", date: "2026-11-21", title: "Great Expectations vs. Rutgers", sport: "football", dur: 105, role: "Reporter", featured: true,
     thumb: "https://i.vimeocdn.com/video/2229083808-d07dc9324f27885e9e4b71d2d59451c29c9e97dc03c3f3e21b97a032f0b8b1ca-d_640x360?region=us",
     blurb: "With Penn State 22nd in ESPN's power rankings and riding three straight wins, I break down what to watch for against Rutgers at Beaver Stadium." },
+  { id: "aivsIZRNsKE", show: "Penn State Student Media", date: "2026-11-20", title: "After the Whistle", sport: "football", dur: 1200, role: "Reporter" },
+  { id: "yQ5kiwAt4zM", show: "Penn State Sports Night", date: "2026-03-31", title: "Way Too Early MLB Overreactions", sport: "baseball", dur: 680, role: "Host" },
+  { id: "ecud2vYxBdA", show: "Penn State Sports Night", date: "2026-02-18", title: "2026 PGA Tour Season Update", sport: "golf", dur: 676, role: "Analyst" },
+  { id: "V9JTeCvMKqw", show: "Penn State Sports Night", date: "2025-09-23", title: "MLB Playoff Preview & Predictions", sport: "baseball", dur: 527, role: "Host" },
+  { id: "QlOl0sg7cOo", show: "Penn State Sports Night", date: "2025-04-01", title: "NFL Mock Draft", sport: "football", dur: 753, role: "Analyst" },
+  { id: "8o_P4mOlpgA", show: "Penn State Sports Night", date: "2025-02-18", title: "4 Nations Face-Off", sport: "hockey", dur: 655, role: "Host" },
+  { id: "DfB00Oxj2GE", show: "Penn State Sports Night", date: "2025-01-23", title: "NFL Divisional Round Predictions", sport: "football", dur: 835, role: "Analyst" },
+  { id: "28jHgXncD6E", show: "Penn State Sports Night", date: "2024-11-20", title: "Charlie Brown College Football", sport: "football", dur: 672, role: "Analyst" },
   { id: "zAyRL7WybqU", date: "2026-10-07", title: "Hockey", sport: "hockey", dur: 1813 },
   { id: "j_bFpQqj-ZY", date: "2026-11-09", title: "NCAA Football", sport: "football", dur: 1794 },
   { id: "fAL6a5eApv4", date: "2026-09-24", title: "Studio Short", sport: "clips", dur: 68, short: true },
@@ -506,14 +517,15 @@ const EPISODES = [
   { id: "INV7cXGP77E", date: "2025-10-01", title: "MLB", sport: "baseball", dur: 1827 },
   { id: "Ull44HR0_jM", date: "2024-12-10", title: "Hockey · Fall Finale", sport: "hockey", dur: 1914 },
 ];
-const SPORTS = { all: "All", football: "Football", hockey: "Hockey", baseball: "Baseball", clips: "Clips", other: "Other" };
+const SPORTS = { all: "All sports", football: "Football", hockey: "Hockey", baseball: "Baseball", golf: "Golf", clips: "Clips", other: "Other" };
+const SHOWS = ["All shows", "360 Sports", "Penn State Sports Night", "Penn State Student Media"];
 
 const fmtTC = s => { const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`; };
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
 const url = e => e.vimeo ? `https://vimeo.com/${e.id}` : e.short ? `https://www.youtube.com/shorts/${e.id}` : `https://www.youtube.com/watch?v=${e.id}`;
 const thumb = e => e.thumb || `https://i.ytimg.com/vi/${e.id}/maxresdefault.jpg`;
 const show = e => e.show || "360 Sports";
-function thumbFallback(img) { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = img.src.replace("maxresdefault", "mqdefault"); } }
+function thumbFallback(img) { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = img.src.replace("maxresdefault", "mqdefault").replace("d_640x360", "d_295x166"); } }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
 const eps = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date));
 
@@ -533,19 +545,23 @@ if (f) {
 } else feat.hidden = true;
 
 // Filters + grid
-let current = "all";
-try { current = localStorage.getItem("jg-filter") || "all"; } catch (e) {}
+let current = "all", curShow = "All shows";
+try { current = localStorage.getItem("jg-filter") || "all"; curShow = localStorage.getItem("jg-show") || "All shows"; } catch (e) {}
 const filters = document.getElementById("filters");
 const grid = document.getElementById("grid");
 const counts = eps.reduce((c, e) => (c[e.sport] = (c[e.sport] || 0) + 1, c), { all: eps.length });
+const showCounts = eps.reduce((c, e) => (c[show(e)] = (c[show(e)] || 0) + 1, c), { "All shows": eps.length });
 if (!counts[current]) current = "all";
+if (!showCounts[curShow]) curShow = "All shows";
 
 function renderFilters() {
-  filters.innerHTML = Object.keys(SPORTS).filter(k => counts[k]).map(k =>
-    `<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k === current}">${SPORTS[k]}<small>${counts[k]}</small></button>`).join("");
+  filters.innerHTML = `<div class="chip-row">${SHOWS.filter(k => showCounts[k]).map(k =>
+    `<button class="chip" type="button" data-show="${esc(k)}" aria-pressed="${k === curShow}">${esc(k.replace("Penn State ", ""))}<small>${showCounts[k]}</small></button>`).join("")}</div>
+  <div class="chip-row">${Object.keys(SPORTS).filter(k => counts[k]).map(k =>
+    `<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k === current}">${SPORTS[k]}<small>${counts[k]}</small></button>`).join("")}</div>`;
 }
 function renderGrid() {
-  const list = eps.filter(e => current === "all" || e.sport === current);
+  const list = eps.filter(e => (current === "all" || e.sport === current) && (curShow === "All shows" || show(e) === curShow));
   grid.innerHTML = list.map(e => `
     <a class="ep" href="${url(e)}" target="_blank" rel="noopener">
       <div class="thumb"><img src="${thumb(e)}" alt="${esc(show(e))} ${esc(e.title)}, ${fmtDate(e.date)}" loading="lazy" onerror="thumbFallback(this)"><span class="tc">${fmtTC(e.dur)}</span><span class="play"><i></i></span></div>
@@ -556,8 +572,8 @@ function renderGrid() {
 }
 filters.addEventListener("click", ev => {
   const b = ev.target.closest(".chip"); if (!b) return;
-  current = b.dataset.k;
-  try { localStorage.setItem("jg-filter", current); } catch (e) {}
+  if (b.dataset.show) curShow = b.dataset.show; else current = b.dataset.k;
+  try { localStorage.setItem("jg-filter", current); localStorage.setItem("jg-show", curShow); } catch (e) {}
   renderFilters(); renderGrid();
 });
 renderFilters(); renderGrid();

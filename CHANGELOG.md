@@ -43,3 +43,8 @@
 - Added "Great Expectations for Penn State football against Rutgers" (Bellisario College Student Media, Vimeo, 1:45, Nov 21, 2026) as a Reporter credit; it plays in the in-page player.
 - Made it the featured video, since it shows you on camera; the NHL Contract Frenzy episode stays in the grid with its Audio Operator credit.
 - The site now supports Vimeo videos alongside YouTube.
+
+## 2026-12-01 — v10: Penn State Sports Night
+- Added 7 Penn State Sports Night segments that name you (Nov 2024 – Mar 2026): Way Too Early MLB Overreactions (Host), 2026 PGA Tour Season Update, MLB Playoff Preview & Predictions (Host), NFL Mock Draft, 4 Nations Face-Off (Host), NFL Divisional Round Predictions, Charlie Brown College Football.
+- Added After the Whistle (Nov 20, 2026, Penn State Student Media), the show your Rutgers preview aired in.
+- New show filter (360 Sports, Sports Night, Student Media) alongside the sport filter, plus a Golf category. The Episodes grid now holds 18 videos.

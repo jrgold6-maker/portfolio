@@ -156,6 +156,8 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .art h4 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.05; text-transform: uppercase; margin: 0; }
 .art p { color: var(--muted); font-size: 14.5px; margin: 0; }
 .art:hover h4 { color: var(--accent); }
+.thumb.cover { display: grid; place-items: center; background: linear-gradient(135deg, var(--panel), #18243b); border: 1px solid var(--line); }
+.thumb.cover span { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 4vw, 46px); text-transform: uppercase; line-height: .9; text-align: center; padding: 12px; color: var(--accent); }
 
 /* Social */
 .social-cols { display: grid; gap: 48px; }
@@ -530,6 +532,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   </div>
 </div>
 
+<script src="data/articles.js"></script>
 <script>
 // Episodes: add new entries here. role = Jacob's credit when confirmed.
 const EPISODES = [
@@ -683,21 +686,12 @@ podGrid.addEventListener("click", ev => {
   box.innerHTML = `<iframe src="https://open.spotify.com/embed/episode/${box.dataset.id}?utm_source=generator&theme=0" title="Spotify episode player" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
 });
 
-// Articles (newest first)
-const ARTICLES = [
-  { url: "https://bellisariostudentmedia.psu.edu/story/mlb-city-connects-rankings", outlet: "Student Media", date: "2026-04-25", title: "MLB City Connects Rankings",
-    img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/image001_2026-04-25-175345_lboi.jpg", desc: "Rating every new City Connect uniform of 2026, from home runs to strikeouts." },
-  { url: "https://bellisariostudentmedia.psu.edu/story/houston-open-recap", outlet: "Student Media", date: "2026-04-01", title: "Houston Open Recap",
-    img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/image001-20.jpg", desc: "A long-drive contest at Memorial Park and who built momentum heading into the Masters." },
-  { url: "https://bellisariostudentmedia.psu.edu/story/trae-young-reaction-and-wizards-ceiling", outlet: "Student Media", date: "2026-01-15", title: "Trae Young Reaction and Wizards Ceiling",
-    img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/Trae-Young.jpg", desc: "Breaking down the Trae Young trade and what it means for a 10-28 Washington team." },
-  { url: "https://psucommradio.wpcomstaging.com/2025/04/02/opinion-2025-top-5-mlb-stadium-foods/", outlet: "CommRadio", date: "2025-04-02", title: "Opinion: 2025 Top 5 MLB Stadium Foods",
-    img: "https://psucommradio.wpcomstaging.com/wp-content/uploads/2025/04/cooking.webp", desc: "S'mores quesadillas, Rah Rah Ramen and the rest of the season's most creative ballpark eats." },
-];
+// Articles: listed in data/articles.js
+const ARTICLES = window.ARTICLES || [];
 document.getElementById("articles").innerHTML = ARTICLES.map(a => `
-  <a class="art" href="${a.url}" target="_blank" rel="noopener">
-    <div class="thumb"><img src="${a.img}" alt="" loading="lazy"></div>
-    <div class="meta"><span class="sport">${esc(a.outlet)}</span><span>${fmtDate(a.date)}</span></div>
+  <a class="art" href="${a.url}"${a.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>
+    <div class="thumb${a.img ? "" : " cover"}">${a.img ? `<img src="${a.img}" alt="" loading="lazy">` : `<span>${esc(a.cover || a.title)}</span>`}</div>
+    <div class="meta"><span class="sport">${esc(a.outlet)}</span><span>${a.dateLabel ? esc(a.dateLabel) : fmtDate(a.date)}</span></div>
     <h4>${esc(a.title)}</h4>
     <p>${esc(a.desc)}</p>
   </a>`).join("");

@@ -54,3 +54,5 @@
 - New Writing section (and a Writing menu link) between Podcast and Social.
 - Your Rory McIlroy long read, "The Signature Piece: The Rory Story", now has its own page on the site (writing/rory-story.html), featured at the top of the section. The text is as you wrote it, with the year headers as section headings.
 - Added 4 articles with your byline: MLB City Connects Rankings (Apr 25, 2026), Houston Open Recap (Apr 1, 2026), Trae Young Reaction and Wizards Ceiling (Jan 15, 2026), all Bellisario Student Media; and Opinion: 2025 Top 5 MLB Stadium Foods (CommRadio, Apr 2, 2025). Each opens the original article.
+- Added "NFC East 2025 Preview" (from your previous website, Sep 2025) as its own page, writing/nfc-east-2025-preview.html. Text as you wrote it; Upside/Downside labels and the year-end prediction are styled.
+- The article list now lives in data/articles.js, and article pages share writing/article.css, so new pieces are quicker to add.

@@ -60,3 +60,6 @@
 ## 2026-12-01 — v12: published articles from Outlook
 - Searched your Outlook Sent folder for submissions to the CommRadio editorial inboxes, then matched them to the published versions with your byline.
 - Added 10 published articles to Writing: How the PWHL Could Change Hockey's Future, Valspar Tournament Predictions, Genesis Invitational Predictions, NFC East Year in Review (Student Media); Preview: Penn State-Syracuse Series, Penn State Women's Hockey Beats Robert Morris 5-3, Wisconsin Defeats Ohio State for the 2026 NCAA Championship, Top 5 MLB Stadiums to Visit, MLB Opening Day Pitching Matchups to Watch (with Dominick Pizzelanti), The Tampa Bay Rays' Next Move (CommRadio). Writing now lists 15 pieces plus the Rory Story.
+
+## 2026-12-01 — v13: five more originals
+- Added five pieces from your Word documents and paste, each with its own page under writing/: Top Destinations for Pete Alonso (Nov 2025), MLB: Salary Cap or Salary Floor? (Nov 2025, with Jacob Petrarca), BYU Know It (Oct 2025), I Miss Beau Pribula (Oct 2025), Top 5 NHL Goal Horns (Oct 2025). Text as written; dates are when you submitted them to CommRadio.

@@ -493,14 +493,16 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 <script>
 // Episodes: add new entries here. role = Jacob's credit when confirmed.
 const EPISODES = [
+  { id: "1248872843", vimeo: true, show: "Bellisario Student Media", date: "2026-11-21", title: "Great Expectations vs. Rutgers", sport: "football", dur: 105, role: "Reporter", featured: true,
+    thumb: "https://i.vimeocdn.com/video/2229083808-d07dc9324f27885e9e4b71d2d59451c29c9e97dc03c3f3e21b97a032f0b8b1ca-d_640x360?region=us",
+    blurb: "With Penn State 22nd in ESPN's power rankings and riding three straight wins, I break down what to watch for against Rutgers at Beaver Stadium." },
   { id: "zAyRL7WybqU", date: "2026-10-07", title: "Hockey", sport: "hockey", dur: 1813 },
   { id: "j_bFpQqj-ZY", date: "2026-11-09", title: "NCAA Football", sport: "football", dur: 1794 },
   { id: "fAL6a5eApv4", date: "2026-09-24", title: "Studio Short", sport: "clips", dur: 68, short: true },
   { id: "vsv54SqaoLU", date: "2026-09-21", title: "NFL", sport: "football", dur: 1824 },
   { id: "7GyUH028q1E", date: "2026-03-23", title: "NCAA Hockey", sport: "hockey", dur: 1843 },
   { id: "V2Fitwc6s9Q", date: "2026-01-27", title: "Football", sport: "football", dur: 1791 },
-  { id: "1eycnehn6uc", date: "2025-10-08", title: "NHL · Contract Frenzy", sport: "hockey", dur: 1894, role: "Audio Operator", featured: true,
-    blurb: "Free agency, extensions and the deals reshaping the league. Mics, levels and program mix for the full half-hour." },
+  { id: "1eycnehn6uc", date: "2025-10-08", title: "NHL · Contract Frenzy", sport: "hockey", dur: 1894, role: "Audio Operator" },
   { id: "INV7cXGP77E", date: "2025-10-01", title: "MLB", sport: "baseball", dur: 1827 },
   { id: "Ull44HR0_jM", date: "2024-12-10", title: "Hockey · Fall Finale", sport: "hockey", dur: 1914 },
 ];
@@ -508,8 +510,9 @@ const SPORTS = { all: "All", football: "Football", hockey: "Hockey", baseball: "
 
 const fmtTC = s => { const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`; };
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
-const url = e => e.short ? `https://www.youtube.com/shorts/${e.id}` : `https://www.youtube.com/watch?v=${e.id}`;
-const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+const url = e => e.vimeo ? `https://vimeo.com/${e.id}` : e.short ? `https://www.youtube.com/shorts/${e.id}` : `https://www.youtube.com/watch?v=${e.id}`;
+const thumb = e => e.thumb || `https://i.ytimg.com/vi/${e.id}/maxresdefault.jpg`;
+const show = e => e.show || "360 Sports";
 function thumbFallback(img) { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = img.src.replace("maxresdefault", "mqdefault"); } }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
 const eps = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date));
@@ -520,9 +523,9 @@ const feat = document.getElementById("feature");
 if (f) {
   feat.href = url(f);
   feat.innerHTML = `
-    <div class="thumb"><img src="${thumb(f.id)}" alt="${esc(f.title)} episode thumbnail" onerror="thumbFallback(this)"><span class="tc">${fmtTC(f.dur)}</span><span class="play"><i></i></span></div>
+    <div class="thumb"><img src="${thumb(f)}" alt="${esc(f.title)} episode thumbnail" onerror="thumbFallback(this)"><span class="tc">${fmtTC(f.dur)}</span><span class="play"><i></i></span></div>
     <div class="info">
-      <div class="meta"><span class="sport">Featured · ${SPORTS[f.sport]}</span><span>${fmtDate(f.date)}</span></div>
+      <div class="meta"><span class="sport">Featured · ${esc(show(f))}</span><span>${fmtDate(f.date)}</span></div>
       <h3>${esc(f.title)}</h3>
       <p>${esc(f.blurb || "")}</p>
       ${f.role ? `<span class="credit">Credit · ${esc(f.role)}</span>` : ""}
@@ -545,9 +548,9 @@ function renderGrid() {
   const list = eps.filter(e => current === "all" || e.sport === current);
   grid.innerHTML = list.map(e => `
     <a class="ep" href="${url(e)}" target="_blank" rel="noopener">
-      <div class="thumb"><img src="${thumb(e.id)}" alt="360 Sports ${esc(e.title)}, ${fmtDate(e.date)}" loading="lazy" onerror="thumbFallback(this)"><span class="tc">${fmtTC(e.dur)}</span><span class="play"><i></i></span></div>
+      <div class="thumb"><img src="${thumb(e)}" alt="${esc(show(e))} ${esc(e.title)}, ${fmtDate(e.date)}" loading="lazy" onerror="thumbFallback(this)"><span class="tc">${fmtTC(e.dur)}</span><span class="play"><i></i></span></div>
       <div class="meta"><span class="sport">${SPORTS[e.sport]}</span><span>${fmtDate(e.date)}</span></div>
-      <h4>360 Sports · ${esc(e.title)}</h4>
+      <h4>${esc(show(e))} · ${esc(e.title)}</h4>
       ${e.role ? `<span class="credit">Credit · ${esc(e.role)}</span>` : ""}
     </a>`).join("") || `<p class="empty">Nothing here yet.</p>`;
 }
@@ -565,10 +568,11 @@ let lastFocus = null;
 function openPlayer(e) {
   lastFocus = document.activeElement;
   document.getElementById("playerBox").classList.toggle("vertical", !!e.short);
-  document.getElementById("playerTitle").textContent = `360 Sports · ${e.title} · ${fmtDate(e.date)}`;
+  document.getElementById("playerTitle").textContent = `${show(e)} · ${e.title} · ${fmtDate(e.date)}`;
   document.getElementById("playerLink").href = url(e);
+  document.getElementById("playerLink").textContent = e.vimeo ? "Vimeo ↗" : "YouTube ↗";
   document.getElementById("playerFrame").innerHTML =
-    `<iframe src="https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0" title="${esc(e.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    `<iframe src="${e.vimeo ? `https://player.vimeo.com/video/${e.id}?autoplay=1&dnt=1` : `https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0`}" title="${esc(e.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
   player.hidden = false;
   document.body.style.overflow = "hidden";
   document.getElementById("playerClose").focus();
@@ -582,8 +586,7 @@ function closePlayer() {
 document.addEventListener("click", ev => {
   const a = ev.target.closest("a.ep, a.feature");
   if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
-  const id = new URL(a.href).searchParams.get("v") || a.href.split("/shorts/")[1];
-  const e = eps.find(x => x.id === id);
+  const e = eps.find(x => url(x) === a.href);
   if (e) { ev.preventDefault(); openPlayer(e); }
 });
 document.getElementById("playerClose").addEventListener("click", closePlayer);

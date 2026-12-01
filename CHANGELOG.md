@@ -38,3 +38,8 @@
 
 ## 2026-12-01 — v8: CommRadio podcasts
 - Added 14 CommRadio podcast episodes whose Spotify descriptions name you (11 as "Jacob Gold", 3 as "Jake Gold"), Mar 2025 – Apr 2026, under the Podcast section. Each shows date, your role (Host, Co-host or Analyst), a one-line summary, an in-page Spotify player and a Spotify link.
+
+## 2026-12-01 — v9: Vimeo
+- Added "Great Expectations for Penn State football against Rutgers" (Bellisario College Student Media, Vimeo, 1:45, Nov 21, 2026) as a Reporter credit; it plays in the in-page player.
+- Made it the featured video, since it shows you on camera; the NHL Contract Frenzy episode stays in the grid with its Audio Operator credit.
+- The site now supports Vimeo videos alongside YouTube.

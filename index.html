@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Jacob Gold — Sports Broadcast Production</title>
-<meta name="description" content="Jacob Gold: sports broadcast production and audio at Penn State's 360 Sports. Episodes, clips and experience.">
-<meta property="og:title" content="Jacob Gold — Sports Broadcast Production">
-<meta property="og:description" content="Episodes, clips and experience from Penn State's 360 Sports.">
+<title>Jacob Gold — Sports Broadcaster</title>
+<meta name="description" content="Jacob Gold: on-air host, reporter and producer. Penn State Broadcast Journalism, Class of 2028. Credits with CBS Sports, ESPN, CommRadio and 360 Sports.">
+<meta property="og:title" content="Jacob Gold — Sports Broadcaster">
+<meta property="og:description" content="On-air host, reporter and producer. Episodes, clips and experience.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i.ytimg.com/vi/1eycnehn6uc/maxresdefault.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -114,13 +114,21 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .ep .credit { margin-top: -2px; }
 .empty { color: var(--muted); }
 
+/* Networks strip */
+.networks { margin-top: 34px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 22px; }
+.networks small { width: 100%; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.networks span { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: .03em; text-transform: uppercase; color: var(--fg); opacity: .85; }
+
 /* Experience */
 .timeline { display: grid; gap: 0; border-left: 1px solid var(--line); margin-left: 6px; }
 .job { position: relative; padding: 0 0 36px 32px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; }
 .job::before { content: ""; position: absolute; left: -6px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
 .job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: .06em; padding-top: 2px; }
 .job h3 { font-family: var(--display); font-size: 30px; text-transform: uppercase; line-height: 1; margin: 0 0 4px; }
-.job .org { color: var(--accent); font-weight: 500; margin: 0 0 10px; }
+.job .org { color: var(--accent); font-weight: 500; margin: 0 0 2px; }
+.job .dates { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+.role + .role { margin-top: 20px; }
+.tag { display: inline-block; margin-top: 8px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding: 3px 8px; border-radius: 2px; }
 .job ul { margin: 0; padding-left: 18px; color: var(--muted); max-width: 62ch; }
 .job li + li { margin-top: 6px; }
 
@@ -129,6 +137,12 @@ a:hover .play, a:focus-visible .play { opacity: 1; }
 .about p { color: var(--muted); max-width: 60ch; margin: 0 0 16px; }
 .about p strong { color: var(--fg); font-weight: 500; }
 .skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.edu { border-top: 1px solid var(--line); margin-top: 26px; padding-top: 22px; }
+.edu h3, .skillset h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+.edu p { margin: 0 0 4px; }
+.edu .school { color: var(--fg); font-weight: 500; }
+.skillset { margin-top: 22px; display: grid; gap: 14px; }
+.skillset h4 { font-family: var(--mono); font-size: 11px; font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
 .portrait { display: flex; align-items: center; gap: 18px; margin-bottom: 26px; }
 .portrait img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); box-shadow: 0 0 0 6px var(--panel); }
 .portrait b { display: block; font-family: var(--display); font-size: 28px; font-weight: 700; text-transform: uppercase; line-height: 1; }
@@ -195,23 +209,24 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="slate"><span>Sports broadcast production</span><span>Penn State · Class of 2028</span></div>
+        <div class="slate"><span>Sports broadcaster</span><span>Penn State · Broadcast Journalism ’28</span></div>
         <h1>Jacob<br><span>Gold</span></h1>
-        <p class="lede">Crew on <strong>360 Sports</strong>, Penn State's student-produced sports talk show, covering college football, the NFL, hockey and MLB. I make sure every voice on set reaches the audience clean.</p>
+        <p class="lede">On-air host, reporter and producer. I've worked live national broadcasts for <strong>CBS Sports</strong> and <strong>ESPN</strong>, created and hosted my own weekly league show, and cover Penn State sports for CommRadio, 360 Sports and Penn State Sports Night.</p>
         <div class="ctas">
           <a class="btn primary" href="#work">Watch the work</a>
           <a class="btn" href="#contact">Get in touch</a>
         </div>
+        <div class="networks"><small>Credits include</small><span>CBS Sports</span><span>ESPN</span><span>CommRadio</span><span>360 Sports</span><span>PSN</span><span>Ripken League</span></div>
       </div>
 
       <div class="meter" aria-label="Portfolio at a glance">
-        <div class="meter-head"><span>Program audio · L / R</span><b><i class="tally" aria-hidden="true"></i>On air</b></div>
+        <div class="meter-head"><span>Program audio · Live</span><b><i class="tally" aria-hidden="true"></i>On air</b></div>
         <div class="bars" id="bars" aria-hidden="true"></div>
         <div class="scale" aria-hidden="true"><span>−48</span><span>−36</span><span>−24</span><span>−18</span><span>−12</span><span>−6</span><span>−3</span><span>0</span></div>
         <div class="stats">
-          <div class="stat"><b id="statEps">9</b><span>Productions</span></div>
-          <div class="stat"><b id="statTime">4h 6m</b><span>On air</span></div>
-          <div class="stat"><b>’24–’26</b><span>Seasons</span></div>
+          <div class="stat"><b>35+</b><span>Articles</span></div>
+          <div class="stat"><b>53</b><span>Interviews</span></div>
+          <div class="stat"><b>20+</b><span>Podcasts</span></div>
         </div>
       </div>
     </div>
@@ -241,15 +256,109 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       </div>
       <div class="timeline">
         <article class="job">
-          <div class="when">Fall 2024 – Present</div>
+          <div class="when">Nov 2026</div>
           <div>
-            <h3>Production Crew · Audio Operator</h3>
-            <p class="org">360 Sports — Penn State</p>
+            <h3>CBS Sports</h3>
+            <p class="org">Sideline Assistant to Melanie Collins, NFL on CBS</p>
+            <p class="dates">Philadelphia, PA</p>
             <ul>
-              <li>Runs audio for live-to-tape episodes of a weekly student sports talk show: mic setup, levels and the program mix.</li>
-              <li>Credited on episodes covering NCAA football, the NFL, the NHL, NCAA hockey and MLB across three seasons.</li>
-              <li>Works alongside the director, technical director and producers in a full studio control room.</li>
+              <li>Credentialed to assist sideline reporter Melanie Collins during the live national broadcast of the Philadelphia Eagles vs. Pittsburgh Steelers.</li>
             </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Jan 2025 – Present</div>
+          <div>
+            <h3>CommRadio</h3>
+            <div class="role">
+              <p class="org">Penn State Women's Hockey Insider</p>
+              <p class="dates">Sep 2026 – Present · University Park, PA</p>
+              <ul>
+                <li>Cover Penn State women's hockey through game stories, analysis and player interviews across 5 games and counting.</li>
+                <li>Live-tweet game updates and join on-air team discussions for the CommRadio audience.</li>
+              </ul>
+            </div>
+            <div class="role">
+              <p class="org">Sports Writer, Broadcaster and Podcast Host</p>
+              <p class="dates">Jan 2025 – Present</p>
+              <ul>
+                <li>Wrote 35+ articles on MLB, NHL, college and professional sports, including the 2026 NCAA Women's Frozen Four championship at Pegula Ice Arena.</li>
+                <li>Co-host the "Bench Banter" podcast with Owen Daszko and have appeared on 20+ CommRadio podcasts.</li>
+                <li>Called 3 live Penn State baseball games as both play-by-play and color commentator.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">May – Aug 2026</div>
+          <div>
+            <h3>Cal Ripken Sr. Collegiate Baseball League</h3>
+            <p class="org">Media Production Intern (On-Air Host)</p>
+            <p class="dates">Washington, DC</p>
+            <ul>
+              <li>Pitched, hosted and edited the "Ripken Report," a weekly recap show that ran 8 episodes, including All-Star Game and Championship editions.</li>
+              <li>Conducted 53 interviews with players and coaches across 8 league teams.</li>
+              <li>Collaborated with four media interns on league video and social media content.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Nov 2024 – May 2026</div>
+          <div>
+            <h3>ESPN</h3>
+            <div class="role">
+              <p class="org">On-Air Talent Spotter, PGA Championship</p>
+              <p class="dates">May 2026 · Newtown Square, PA</p>
+              <ul><li>Walked Aronimink Golf Club with on-course reporter Joanna Coe, tracking every shot to deliver real-time information for live coverage.</li></ul>
+            </div>
+            <div class="role">
+              <p class="org">Shadow, SportsCenter with Scott Van Pelt</p>
+              <p class="dates">Jun 2025 · Washington, DC</p>
+              <ul><li>Shadowed host Scott Van Pelt and the production team through show preparation and a live broadcast.</li></ul>
+            </div>
+            <div class="role">
+              <p class="org">College GameDay Runner</p>
+              <p class="dates">Nov 2024 · University Park, PA</p>
+              <ul><li>Supported the production crew during the live broadcast from Penn State, delivering equipment, scripts and messages between the set and the production truck.</li></ul>
+            </div>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Present</div>
+          <div>
+            <h3>Penn State Sports Night</h3>
+            <p class="org">Host and Analyst</p>
+            <p class="dates">University Park, PA</p>
+            <ul>
+              <li>Hosted and delivered analysis on 10+ episodes of a student-produced sports show.</li>
+              <li>Edit segments in post-production for broadcast.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">Sep 2024 – Present</div>
+          <div>
+            <h3>360 Sports</h3>
+            <p class="org">On-Air Personality</p>
+            <p class="dates">University Park, PA</p>
+            <ul>
+              <li>Hosted 7 episodes of a student sports show, delivering analysis on the NFL and college sports.</li>
+              <li>Edit segments in Adobe Premiere Pro for broadcast.</li>
+              <li>Operate camera and audio and build graphics for productions.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job">
+          <div class="when">2020 – 2024</div>
+          <div>
+            <h3>Landon Bears Broadcasting Network</h3>
+            <p class="org">Founder and President</p>
+            <p class="dates">Bethesda, MD</p>
+            <ul>
+              <li>Founded and led the Landon School's student broadcast network for four years.</li>
+              <li>Produced about 20 game broadcasts, leading an average crew of 6 students.</li>
+            </ul>
+            <span class="tag">Leadership</span>
           </div>
         </article>
       </div>
@@ -260,21 +369,32 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     <div class="wrap about">
       <div>
         <p class="eyebrow">About</p>
-        <h2 style="margin-bottom:22px">Behind the board</h2>
+        <h2 style="margin-bottom:22px">On air and behind it</h2>
         <div class="portrait"><img src="img/headshot.jpg" alt="Jacob Gold" width="112" height="112"><div><b>Jacob Gold</b><span>Penn State · Class of 2028</span></div></div>
-        <p>I'm a <strong>Penn State</strong> student, Class of 2028, working in sports media. On 360 Sports I've been part of the crew that takes a show from rundown to air: hosts in their chairs, graphics cued, mics hot at the right moment.</p>
-        <p>This page collects the episodes I've worked on, and it grows as new ones air.</p>
-        <div class="skills">
-          <span>Live audio mixing</span><span>Studio production</span><span>Mic setup &amp; monitoring</span><span>Control room workflow</span><span>Sports storytelling</span>
+        <p>I study <strong>Broadcast Journalism</strong> at Penn State's Bellisario College of Communications. I host, report, write, call games and edit, and I've been building sports broadcasts since I founded my high school's student network in 2020.</p>
+        <p>This page collects my on-air work and grows as new episodes air.</p>
+        <div class="edu">
+          <h3>Education</h3>
+          <p class="school">The Pennsylvania State University</p>
+          <p>Donald P. Bellisario College of Communications</p>
+          <p>B.A., Broadcast Journalism · Expected May 2028</p>
+          <p>Smeal Business Certificate · Dean's List, Spring 2026</p>
+        </div>
+        <div class="skillset">
+          <h3>Skills</h3>
+          <div><h4>Broadcast</h4><div class="skills"><span>On-air hosting</span><span>Reporting</span><span>Play-by-play</span><span>Color commentary</span><span>Interviewing</span><span>Beat reporting</span><span>Scriptwriting</span><span>Camera</span><span>Audio</span></div></div>
+          <div><h4>Software</h4><div class="skills"><span>Premiere Pro</span><span>Audition</span><span>Photoshop</span><span>Ross Inception</span><span>Canva</span><span>Excel</span></div></div>
+          <div><h4>Digital</h4><div class="skills"><span>Article writing</span><span>Podcasting</span><span>Social media</span><span>Graphic design</span></div></div>
         </div>
       </div>
       <div class="signoff" id="contact">
         <p class="eyebrow" style="margin:0">That's a wrap</p>
         <h3>Let's work together</h3>
-        <p>Open to production, audio and sports media opportunities.</p>
+        <p>Seeking a Summer 2027 sports media internship.</p>
         <div class="contact-list">
           <div class="contact-row"><div><small>Email</small><a href="mailto:JRG6474@psu.edu">JRG6474@psu.edu</a></div><button class="copy" type="button" data-copy="JRG6474@psu.edu">Copy</button></div>
           <div class="contact-row"><div><small>Phone</small><a href="tel:+12022719953">(202) 271-9953</a></div><button class="copy" type="button" data-copy="202-271-9953">Copy</button></div>
+          <div class="contact-row"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/jacob-gold-746140299" target="_blank" rel="noopener">jacob-gold-746140299 ↗</a></div></div>
         </div>
         <div class="ctas">
           <a class="btn" href="https://www.youtube.com/@360Sports_PSU" target="_blank" rel="noopener">360 Sports on YouTube ↗</a>
@@ -318,11 +438,6 @@ const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 function thumbFallback(img) { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = img.src.replace("maxresdefault", "mqdefault"); } }
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
 const eps = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date));
-
-// Stats
-const total = eps.reduce((t, e) => t + e.dur, 0);
-document.getElementById("statEps").textContent = eps.length;
-document.getElementById("statTime").textContent = `${Math.floor(total / 3600)}h ${Math.round(total % 3600 / 60)}m`;
 
 // Featured
 const f = eps.find(e => e.featured);

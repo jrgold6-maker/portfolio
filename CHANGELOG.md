@@ -17,3 +17,10 @@
 - Added Class of 2028 to the header and About.
 - Added your email and phone to Contact, with copy buttons.
 - Removed 5 episodes you weren't in: Sep 29, 2026 NCAA Football; Sep 17, 2026 Frenzy; Nov 17, 2025 Football; Oct 15, 2025 MLB; Oct 29, 2024 College Football. The site now lists 9.
+
+## 2026-12-01 — v4: resume content
+- Repositioned the site around on-air work, from your Master Resume: new headline, intro and "Credits include" strip (CBS Sports, ESPN, CommRadio, 360 Sports, PSN, Ripken League).
+- Experience now lists CBS Sports, CommRadio (2 roles), Cal Ripken league, ESPN (3 roles), Penn State Sports Night, 360 Sports and Landon Bears Broadcasting Network.
+- Added Education (B.A. Broadcast Journalism, May 2028; Smeal Business Certificate; Dean's List Spring 2026) and grouped Skills.
+- Hero stats now show 35+ articles, 53 interviews, 20+ podcasts.
+- Added LinkedIn to Contact; contact line now says you're seeking a Summer 2027 sports media internship.

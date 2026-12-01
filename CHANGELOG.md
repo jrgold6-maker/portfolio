@@ -74,3 +74,9 @@
 
 ## v16 (2026-12-01)
 - Added the AP photo for Top Destinations for Pete Alonso (Gregory Bull / AP), on its Writing card and at the top of the article.
+
+## v17 (2026-12-01)
+- New Listen Live page at /portfolio/live/ for family and friends: large type, one big Listen button, the next show with "Today"/"Tomorrow", step-by-step listening instructions, the weekly schedule and upcoming shows. During a show it switches to a red "On the air now" card.
+- Homepage headline banner under the menu shows the next live show (or "On air now" while live) and links to the Live page. "Listen Live" added to the desktop menu.
+- Schedule lives in data/live.js: Bench Banter every Monday, 10–11 AM Eastern. One-time events go in its events list.
+- The Listen button currently opens the CommRadio site; it will point to Jacob's CommRadio player link once he sends it.

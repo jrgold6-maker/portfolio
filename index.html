@@ -46,6 +46,22 @@ nav ul { list-style: none; display: flex; gap: clamp(14px, 3vw, 32px); margin: 0
 nav a { text-decoration: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
 nav a:hover { color: var(--fg); }
 
+/* Live headline banner */
+.livebar { display: block; text-decoration: none; background: var(--panel); border-top: 1px solid var(--line); }
+.livebar .wrap { display: flex; align-items: center; gap: 10px 16px; flex-wrap: wrap; padding-block: 10px; font-size: 15px; }
+.livebar .k { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: inline-flex; align-items: center; gap: 8px; }
+.livebar b { font-family: var(--display); font-size: 20px; letter-spacing: .03em; text-transform: uppercase; font-weight: 700; }
+.livebar .go { margin-left: auto; font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); padding: 7px 12px; border-radius: 2px; white-space: nowrap; }
+.livebar:hover .go { background: var(--accent); color: #1a1204; }
+.livebar.on { background: var(--tally); }
+.livebar.on .k, .livebar.on .go { color: #fff; border-color: #fff; }
+.livebar.on:hover .go { background: #fff; color: var(--tally); }
+.livebar .tally { display: none; }
+.livebar.on .tally { display: inline-block; background: #fff; box-shadow: none; }
+nav a.live { color: var(--accent); }
+.livebar[hidden] { display: none; }
+@media (max-width: 560px) { .livebar .go { margin-left: 0; } }
+
 /* Hero */
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(48px, 9vw, 104px) clamp(40px, 6vw, 72px); }
 .slate { font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -248,6 +264,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     <a class="brand" href="#top"><i class="tally" aria-hidden="true"></i>Jacob Gold</a>
     <nav aria-label="Main">
       <ul>
+        <li class="opt"><a class="live" href="live/">Listen Live</a></li>
         <li><a href="#work">Work</a></li>
         <li class="opt"><a href="#podcast">Podcast</a></li>
         <li class="opt"><a href="#writing">Writing</a></li>
@@ -258,6 +275,9 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       </ul>
     </nav>
   </div>
+  <a class="livebar" id="livebar" href="live/" hidden>
+    <div class="wrap"><span class="k"><i class="tally" aria-hidden="true"></i><span id="liveK">Next live show</span></span><b id="liveT"></b><span id="liveW"></span><span class="go" id="liveGo">How to listen →</span></div>
+  </a>
 </header>
 
 <main id="top">
@@ -533,6 +553,23 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 </div>
 
 <script src="data/articles.js?v=20261201c"></script>
+<script src="data/live.js?v=1"></script>
+<script>
+// Live headline: next (or current) live show from data/live.js
+(function () {
+  const bar = document.getElementById("livebar"); if (!bar || !window.liveSchedule) return;
+  function render() {
+    const now = new Date(), s = window.liveSchedule(now, 1)[0]; if (!s) { bar.hidden = true; return; }
+    const F = window.liveFmt, w = F.when(s, now);
+    bar.hidden = false; bar.classList.toggle("on", s.live);
+    document.getElementById("liveK").textContent = s.live ? "On air now" : "Next live show";
+    document.getElementById("liveT").textContent = s.title;
+    document.getElementById("liveW").textContent = s.live ? `Until ${F.time(s.end)} ET` : `${w ? w + " · " : F.shortDay(s) + " · "}${F.range(s)} ET`;
+    document.getElementById("liveGo").textContent = s.live ? "Listen now →" : "How to listen →";
+  }
+  render(); setInterval(render, 30000);
+})();
+</script>
 <script>
 // Episodes: add new entries here. role = Jacob's credit when confirmed.
 const EPISODES = [

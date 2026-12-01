@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jacob Gold — Sports Broadcast Production</title>
+<meta name="description" content="Jacob Gold: sports broadcast production and audio at Penn State's 360 Sports. Episodes, clips and experience.">
+<meta property="og:title" content="Jacob Gold — Sports Broadcast Production">
+<meta property="og:description" content="Episodes, clips and experience from Penn State's 360 Sports.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://i.ytimg.com/vi/1eycnehn6uc/maxresdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: broadcast control room — a slate hero with a live audio meter, then the episode rundown as a filterable grid, a credits timeline, and a sign-off. Deliberately single dark theme. */
+:root {
+  --bg: #0b1220;          /* control-room navy */
+  --panel: #111a2c;
+  --line: #22304a;
+  --fg: #e8edf6;
+  --muted: #8d9bb4;
+  --accent: #f2b33d;      /* VU amber */
+  --tally: #e5484d;       /* on-air tally */
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+body { margin: 0; -webkit-font-smoothing: antialiased; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.6; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+/* Nav */
+header.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+header.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.tally { width: 9px; height: 9px; border-radius: 50%; background: var(--tally); box-shadow: 0 0 10px var(--tally); }
+nav ul { list-style: none; display: flex; gap: clamp(14px, 3vw, 32px); margin: 0; padding: 0; }
+nav a { text-decoration: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+nav a:hover { color: var(--fg); }
+
+/* Hero */
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(48px, 9vw, 104px) clamp(40px, 6vw, 72px); }
+.slate { font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 18px; }
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(64px, 12vw, 148px); line-height: .86; letter-spacing: -.01em; margin: 18px 0 22px; text-wrap: balance; }
+h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+.lede { font-size: clamp(17px, 2vw, 19px); color: var(--muted); max-width: 52ch; margin: 0 0 30px; }
+.lede strong { color: var(--fg); font-weight: 500; }
+.ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 13px 20px; border: 1px solid var(--line); border-radius: 2px; transition: border-color .2s, background .2s; }
+.btn.primary { background: var(--accent); color: #1a1204; border-color: var(--accent); font-weight: 500; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary:hover { background: #ffc65a; }
+
+/* Meter panel */
+.meter { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 22px 22px 18px; }
+.meter-head { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.meter-head b { color: var(--tally); font-weight: 500; display: inline-flex; align-items: center; gap: 7px; }
+.bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; height: 170px; align-items: end; }
+.bar { height: 100%; display: flex; flex-direction: column-reverse; gap: 3px; }
+.seg { flex: 1; border-radius: 1px; background: #1a2740; transition: background .08s; }
+.seg.on { background: #3fbf7f; }
+.seg.on.hi { background: var(--accent); }
+.seg.on.pk { background: var(--tally); }
+.scale { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; gap: 8px; }
+.stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* Sections */
+section { scroll-margin-top: 70px; }
+.sec { padding-block: clamp(56px, 8vw, 96px); border-top: 1px solid var(--line); }
+.sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 32px; margin-bottom: 34px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 6vw, 64px); line-height: .95; margin: 0; text-wrap: balance; }
+
+/* Featured */
+.feature { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; text-decoration: none; margin-bottom: 40px; }
+.feature .thumb { aspect-ratio: 16/9; }
+.feature .info { padding: clamp(20px, 3vw, 36px); display: flex; flex-direction: column; justify-content: center; gap: 12px; min-width: 0; }
+.feature h3 { font-family: var(--display); font-size: clamp(28px, 3.4vw, 40px); text-transform: uppercase; line-height: 1; margin: 0; }
+.feature p { color: var(--muted); margin: 0; }
+.credit { display: inline-flex; align-self: flex-start; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); padding: 5px 10px; border-radius: 2px; }
+
+/* Filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: all .2s; }
+.chip:hover { color: var(--fg); border-color: var(--muted); }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip small { opacity: .6; margin-left: 4px; }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 28px 22px; }
+.ep { text-decoration: none; display: flex; flex-direction: column; gap: 12px; }
+.thumb { position: relative; aspect-ratio: 16/9; overflow: hidden; border-radius: 3px; background: var(--panel); max-width: 100%; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s cubic-bezier(.2,.7,.2,1), filter .3s; filter: saturate(.9); }
+.thumb::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(5,9,18,.55), transparent 45%); }
+.tc { position: absolute; right: 10px; bottom: 9px; z-index: 1; font-family: var(--mono); font-size: 12px; background: rgba(5,9,18,.82); padding: 2px 7px; border-radius: 2px; font-variant-numeric: tabular-nums; }
+.play { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; opacity: 0; transition: opacity .25s; }
+.play i { width: 58px; height: 58px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; }
+.play i::before { content: ""; border-left: 15px solid #1a1204; border-top: 9px solid transparent; border-bottom: 9px solid transparent; margin-left: 4px; }
+a:hover .thumb img, a:focus-visible .thumb img { transform: scale(1.04); filter: saturate(1.1); }
+a:hover .play, a:focus-visible .play { opacity: 1; }
+.meta { display: flex; justify-content: space-between; gap: 10px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.meta .sport { color: var(--accent); }
+.ep h4 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.05; text-transform: uppercase; margin: 0; }
+.ep .credit { margin-top: -2px; }
+.empty { color: var(--muted); }
+
+/* Experience */
+.timeline { display: grid; gap: 0; border-left: 1px solid var(--line); margin-left: 6px; }
+.job { position: relative; padding: 0 0 36px 32px; display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 8px 32px; }
+.job::before { content: ""; position: absolute; left: -6px; top: 7px; width: 11px; height: 11px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.job .when { font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: .06em; padding-top: 2px; }
+.job h3 { font-family: var(--display); font-size: 30px; text-transform: uppercase; line-height: 1; margin: 0 0 4px; }
+.job .org { color: var(--accent); font-weight: 500; margin: 0 0 10px; }
+.job ul { margin: 0; padding-left: 18px; color: var(--muted); max-width: 62ch; }
+.job li + li { margin-top: 6px; }
+
+/* About + contact */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
+.about p { color: var(--muted); max-width: 60ch; margin: 0 0 16px; }
+.about p strong { color: var(--fg); font-weight: 500; }
+.skills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.skills span { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; border: 1px solid var(--line); padding: 6px 12px; border-radius: 2px; }
+.signoff { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 16px; align-self: start; }
+.signoff h3 { font-family: var(--display); font-size: clamp(32px, 4vw, 44px); line-height: 1; text-transform: uppercase; margin: 0; }
+.signoff p { margin: 0; color: var(--muted); }
+
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+
+/* Player */
+.player { position: fixed; inset: 0; z-index: 50; background: rgba(4,7,14,.92); backdrop-filter: blur(6px); display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.player-box { width: min(1100px, 100%); display: flex; flex-direction: column; gap: 12px; }
+.player-box.vertical { width: min(420px, 100%); }
+.player-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.player-top a { color: var(--accent); text-decoration: none; }
+.close { background: none; border: 1px solid var(--line); color: var(--fg); font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 2px; cursor: pointer; }
+.close:hover { border-color: var(--accent); }
+.frame { position: relative; aspect-ratio: 16/9; max-height: 80vh; background: #000; border-radius: 3px; overflow: hidden; }
+.vertical .frame { aspect-ratio: 9/16; }
+.frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .feature, .about { grid-template-columns: minmax(0, 1fr); }
+  .job { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  nav ul { gap: 14px; }
+  nav li.opt { display: none; }
+  .bars { height: 120px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><i class="tally" aria-hidden="true"></i>Jacob Gold</a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li class="opt"><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="slate"><span>Sports broadcast production</span><span>Penn State · 360 Sports</span></div>
+        <h1>Jacob<br><span>Gold</span></h1>
+        <p class="lede">Crew on <strong>360 Sports</strong>, Penn State's student-produced sports talk show, covering college football, the NFL, hockey and MLB. I make sure every voice on set reaches the audience clean.</p>
+        <div class="ctas">
+          <a class="btn primary" href="#work">Watch the work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="meter" aria-label="Portfolio at a glance">
+        <div class="meter-head"><span>Program audio · L / R</span><b><i class="tally" aria-hidden="true"></i>On air</b></div>
+        <div class="bars" id="bars" aria-hidden="true"></div>
+        <div class="scale" aria-hidden="true"><span>−48</span><span>−36</span><span>−24</span><span>−18</span><span>−12</span><span>−6</span><span>−3</span><span>0</span></div>
+        <div class="stats">
+          <div class="stat"><b id="statEps">14</b><span>Productions</span></div>
+          <div class="stat"><b id="statTime">6h 32m</b><span>On air</span></div>
+          <div class="stat"><b>’24–’26</b><span>Seasons</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">The rundown</p>
+          <h2>Episodes &amp; clips</h2>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Filter by sport"></div>
+      </div>
+      <a class="feature" id="feature" target="_blank" rel="noopener"></a>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow">Credits</p>
+          <h2>Experience</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <article class="job">
+          <div class="when">Fall 2024 – Present</div>
+          <div>
+            <h3>Production Crew · Audio Operator</h3>
+            <p class="org">360 Sports — Penn State</p>
+            <ul>
+              <li>Runs audio for live-to-tape episodes of a weekly student sports talk show: mic setup, levels and the program mix.</li>
+              <li>Credited on episodes covering NCAA football, NFL, NHL, NCAA hockey and MLB across three seasons.</li>
+              <li>Works alongside the director, technical director and producers in a full studio control room.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 style="margin-bottom:22px">Behind the board</h2>
+        <p>I'm a student at <strong>Penn State</strong> working in sports media. On 360 Sports I've been part of the crew that takes a show from rundown to air: hosts in their chairs, graphics cued, mics hot at the right moment.</p>
+        <p>This page collects the episodes I've worked on, and it grows as new ones air.</p>
+        <div class="skills">
+          <span>Live audio mixing</span><span>Studio production</span><span>Mic setup &amp; monitoring</span><span>Control room workflow</span><span>Sports storytelling</span>
+        </div>
+      </div>
+      <div class="signoff" id="contact">
+        <p class="eyebrow" style="margin:0">That's a wrap</p>
+        <h3>Let's work together</h3>
+        <p>Open to production, audio and sports media opportunities.</p>
+        <div class="ctas">
+          <a class="btn primary" href="https://www.youtube.com/@360Sports_PSU" target="_blank" rel="noopener">360 Sports on YouTube ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><span>© 2026 Jacob Gold</span><span id="updated">Updated Nov 2026</span></div>
+</footer>
+
+<div class="player" id="player" hidden role="dialog" aria-modal="true" aria-label="Video player">
+  <div class="player-box" id="playerBox">
+    <div class="player-top"><span id="playerTitle"></span><span style="display:flex;gap:16px;align-items:center"><a id="playerLink" href="#" target="_blank" rel="noopener">YouTube ↗</a><button class="close" id="playerClose" type="button">Close ✕</button></span></div>
+    <div class="frame" id="playerFrame"></div>
+  </div>
+</div>
+
+<script>
+// Episodes: add new entries here. role = Jacob's credit when confirmed.
+const EPISODES = [
+  { id: "1tvtx_1YfDo", date: "2026-09-29", title: "NCAA Football", sport: "football", dur: 1848 },
+  { id: "zAyRL7WybqU", date: "2026-10-07", title: "Hockey", sport: "hockey", dur: 1813 },
+  { id: "j_bFpQqj-ZY", date: "2026-11-09", title: "NCAA Football", sport: "football", dur: 1794 },
+  { id: "fAL6a5eApv4", date: "2026-09-24", title: "Studio Short", sport: "clips", dur: 68, short: true },
+  { id: "vsv54SqaoLU", date: "2026-09-21", title: "NFL", sport: "football", dur: 1824 },
+  { id: "wn9PMpusLmw", date: "2026-09-17", title: "Frenzy", sport: "other", dur: 1799 },
+  { id: "7GyUH028q1E", date: "2026-03-23", title: "NCAA Hockey", sport: "hockey", dur: 1843 },
+  { id: "V2Fitwc6s9Q", date: "2026-01-27", title: "Football", sport: "football", dur: 1791 },
+  { id: "mKMl3JJAcmE", date: "2025-11-17", title: "Football", sport: "football", dur: 1820 },
+  { id: "OrNIBGpTCLs", date: "2025-10-15", title: "MLB", sport: "baseball", dur: 1589 },
+  { id: "1eycnehn6uc", date: "2025-10-08", title: "NHL · Contract Frenzy", sport: "hockey", dur: 1894, role: "Audio Operator", featured: true,
+    blurb: "Free agency, extensions and the deals reshaping the league. Mics, levels and program mix for the full half-hour." },
+  { id: "INV7cXGP77E", date: "2025-10-01", title: "MLB", sport: "baseball", dur: 1827 },
+  { id: "Ull44HR0_jM", date: "2024-12-10", title: "Hockey · Fall Finale", sport: "hockey", dur: 1914 },
+  { id: "wsxya_TAw24", date: "2024-10-29", title: "College Football", sport: "football", dur: 1698 },
+];
+const SPORTS = { all: "All", football: "Football", hockey: "Hockey", baseball: "Baseball", clips: "Clips", other: "Other" };
+
+const fmtTC = s => { const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`; };
+const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const url = e => e.short ? `https://www.youtube.com/shorts/${e.id}` : `https://www.youtube.com/watch?v=${e.id}`;
+const thumb = id => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+function thumbFallback(img) { if (!img.dataset.fb) { img.dataset.fb = 1; img.src = img.src.replace("maxresdefault", "mqdefault"); } }
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" })[c]);
+const eps = [...EPISODES].sort((a, b) => b.date.localeCompare(a.date));
+
+// Stats
+const total = eps.reduce((t, e) => t + e.dur, 0);
+document.getElementById("statEps").textContent = eps.length;
+document.getElementById("statTime").textContent = `${Math.floor(total / 3600)}h ${Math.round(total % 3600 / 60)}m`;
+
+// Featured
+const f = eps.find(e => e.featured);
+const feat = document.getElementById("feature");
+if (f) {
+  feat.href = url(f);
+  feat.innerHTML = `
+    <div class="thumb"><img src="${thumb(f.id)}" alt="${esc(f.title)} episode thumbnail" onerror="thumbFallback(this)"><span class="tc">${fmtTC(f.dur)}</span><span class="play"><i></i></span></div>
+    <div class="info">
+      <div class="meta"><span class="sport">Featured · ${SPORTS[f.sport]}</span><span>${fmtDate(f.date)}</span></div>
+      <h3>${esc(f.title)}</h3>
+      <p>${esc(f.blurb || "")}</p>
+      ${f.role ? `<span class="credit">Credit · ${esc(f.role)}</span>` : ""}
+    </div>`;
+} else feat.hidden = true;
+
+// Filters + grid
+let current = "all";
+try { current = localStorage.getItem("jg-filter") || "all"; } catch (e) {}
+const filters = document.getElementById("filters");
+const grid = document.getElementById("grid");
+const counts = eps.reduce((c, e) => (c[e.sport] = (c[e.sport] || 0) + 1, c), { all: eps.length });
+if (!counts[current]) current = "all";
+
+function renderFilters() {
+  filters.innerHTML = Object.keys(SPORTS).filter(k => counts[k]).map(k =>
+    `<button class="chip" type="button" id="chip-${k}" data-k="${k}" aria-pressed="${k === current}">${SPORTS[k]}<small>${counts[k]}</small></button>`).join("");
+}
+function renderGrid() {
+  const list = eps.filter(e => current === "all" || e.sport === current);
+  grid.innerHTML = list.map(e => `
+    <a class="ep" href="${url(e)}" target="_blank" rel="noopener">
+      <div class="thumb"><img src="${thumb(e.id)}" alt="360 Sports ${esc(e.title)}, ${fmtDate(e.date)}" loading="lazy" onerror="thumbFallback(this)"><span class="tc">${fmtTC(e.dur)}</span><span class="play"><i></i></span></div>
+      <div class="meta"><span class="sport">${SPORTS[e.sport]}</span><span>${fmtDate(e.date)}</span></div>
+      <h4>360 Sports · ${esc(e.title)}</h4>
+      ${e.role ? `<span class="credit">Credit · ${esc(e.role)}</span>` : ""}
+    </a>`).join("") || `<p class="empty">Nothing here yet.</p>`;
+}
+filters.addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  current = b.dataset.k;
+  try { localStorage.setItem("jg-filter", current); } catch (e) {}
+  renderFilters(); renderGrid();
+});
+renderFilters(); renderGrid();
+
+// In-page player
+const player = document.getElementById("player");
+let lastFocus = null;
+function openPlayer(e) {
+  lastFocus = document.activeElement;
+  document.getElementById("playerBox").classList.toggle("vertical", !!e.short);
+  document.getElementById("playerTitle").textContent = `360 Sports · ${e.title} · ${fmtDate(e.date)}`;
+  document.getElementById("playerLink").href = url(e);
+  document.getElementById("playerFrame").innerHTML =
+    `<iframe src="https://www.youtube-nocookie.com/embed/${e.id}?autoplay=1&rel=0" title="${esc(e.title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  player.hidden = false;
+  document.body.style.overflow = "hidden";
+  document.getElementById("playerClose").focus();
+}
+function closePlayer() {
+  player.hidden = true;
+  document.getElementById("playerFrame").innerHTML = "";
+  document.body.style.overflow = "";
+  lastFocus?.focus();
+}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest("a.ep, a.feature");
+  if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey) return;
+  const id = new URL(a.href).searchParams.get("v") || a.href.split("/shorts/")[1];
+  const e = eps.find(x => x.id === id);
+  if (e) { ev.preventDefault(); openPlayer(e); }
+});
+document.getElementById("playerClose").addEventListener("click", closePlayer);
+player.addEventListener("click", ev => { if (ev.target === player) closePlayer(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !player.hidden) closePlayer(); });
+
+// Audio meter
+const bars = document.getElementById("bars"), SEGS = 16, N = 8;
+bars.innerHTML = Array.from({ length: N }, () => `<div class="bar">${Array.from({ length: SEGS }, (_, i) =>
+  `<span class="seg${i >= SEGS - 2 ? " pk" : i >= SEGS - 5 ? " hi" : ""}"></span>`).join("")}</div>`).join("");
+const cols = [...bars.children].map(b => [...b.children]);
+const levels = new Array(N).fill(0).map((_, i) => 6 + (i * 5) % 7);
+function draw() {
+  cols.forEach((segs, i) => segs.forEach((s, j) => s.classList.toggle("on", j < levels[i])));
+}
+draw();
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduce) {
+  let t = 0;
+  setInterval(() => {
+    t += 0.22;
+    for (let i = 0; i < N; i++) {
+      const target = 7 + Math.sin(t + i * 0.8) * 3 + Math.sin(t * 2.3 + i) * 2 + Math.random() * 3;
+      levels[i] = Math.max(2, Math.min(SEGS, Math.round(levels[i] * 0.4 + target * 0.6)));
+    }
+    draw();
+  }, 110);
+}
+</script>
+</body>
+</html>

@@ -127,3 +127,8 @@
 
 ## v29 (2026-12-02)
 - Harry Lyles Jr. promo now introduces him as ESPN.com staff writer and longtime co-host of Countdown to GameDay, with his ESPN press photo (img/guests/harry-lyles-jr.jpg, credited "Photo: ESPN Images") and a "Follow Harry on X" button. Promos support img, imgCredit and link fields.
+
+## v30 (2026-12-02)
+- New Play page (jgoldmedia.com/play) with four games: Know Jacob? (10 career questions from a bank of 14, with a fan rank), Daily Sports Trivia (5 questions a day from a 50-question bank, same set for everyone, with a streak counter), Headline Scramble (unscramble Jacob's headlines in 90 seconds; solved titles link to the real piece) and CFP Pick'em (bracket opens once the field is set Sunday; picks save on the device). Every game has a share button.
+- Homepage: "Play" section with game tiles and a Play link in the desktop menu; site search finds the games.
+- data/trivia.js holds both question banks; data/bracket.js holds the CFP bracket.

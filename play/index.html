@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Play — Jacob Gold</title>
+<meta name="description" content="Sports games from Jacob Gold: Know Jacob? trivia, daily sports trivia, Headline Scramble and a College Football Playoff Pick'em.">
+<meta property="og:title" content="Play — Jacob Gold">
+<meta property="og:description" content="Trivia, a daily sports quiz, Headline Scramble and a College Football Playoff Pick'em.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../img/icon.jpg">
+<link rel="apple-touch-icon" href="../img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #0b1220; --panel: #111a2c; --panel2: #162238; --line: #22304a; --fg: #e8edf6; --muted: #8d9bb4; --accent: #f2b33d; --tally: #e5484d; --ok: #3fbf7f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; }
+.top a { text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top a:hover { color: var(--fg); }
+.top b { font-family: var(--display); font-size: 21px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 10vw, 88px); line-height: .9; margin: 28px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 22px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; margin: 0 -16px 22px; padding-inline: 16px; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 9px 15px; cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.tab[aria-selected="true"] { background: var(--accent); color: #1a1204; border-color: var(--accent); font-weight: 500; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 40px; }
+.panel h2 { font-family: var(--display); font-size: clamp(30px, 5vw, 42px); text-transform: uppercase; line-height: 1; margin: 0 0 6px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 4px; padding: 12px 18px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1204; font-weight: 500; }
+.btn.primary:hover { background: #ffc65a; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.bar { height: 6px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 4px 0 16px; }
+.bar i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .06em; }
+.q { font-size: clamp(19px, 3vw, 23px); font-weight: 600; line-height: 1.3; margin: 6px 0 16px; }
+.choices { display: grid; gap: 10px; }
+.choice { text-align: left; background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; cursor: pointer; font-size: 16.5px; }
+.choice:hover:not([disabled]) { border-color: var(--accent); }
+.choice.right { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 18%, var(--panel2)); }
+.choice.wrong { border-color: var(--tally); background: color-mix(in srgb, var(--tally) 16%, var(--panel2)); }
+.choice[disabled] { cursor: default; }
+.fact { margin: 14px 0 0; color: var(--muted); font-size: 15px; min-height: 1.5em; }
+.result { text-align: center; padding: 10px 0; }
+.result .big { font-family: var(--display); font-weight: 800; font-size: clamp(64px, 14vw, 110px); line-height: 1; color: var(--accent); }
+.result .rank { font-family: var(--display); font-size: clamp(26px, 5vw, 36px); text-transform: uppercase; margin: 4px 0 8px; }
+.result .row { justify-content: center; }
+.streak { display: inline-flex; gap: 8px; align-items: center; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; margin-bottom: 14px; }
+.streak b { color: var(--accent); }
+/* Scramble */
+.scr { font-family: var(--display); font-weight: 800; font-size: clamp(34px, 8vw, 58px); letter-spacing: .08em; text-transform: uppercase; line-height: 1.05; margin: 8px 0 6px; word-spacing: .3em; overflow-wrap: anywhere; }
+.hint { font-family: var(--mono); font-size: 13px; color: var(--muted); letter-spacing: .06em; min-height: 1.4em; }
+.ans { display: flex; gap: 10px; margin-top: 14px; }
+.ans input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--line); color: var(--fg); border-radius: 4px; padding: 13px 14px; font-size: 17px; font-family: var(--body); }
+.ans input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.timer { font-family: var(--display); font-size: 30px; font-weight: 700; color: var(--accent); }
+.timer.low { color: var(--tally); }
+.solved { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 6px; text-align: left; }
+.solved li { border-top: 1px solid var(--line); padding-top: 6px; font-size: 15px; }
+.solved a { color: var(--accent); }
+.flash { animation: flash .5s; }
+@keyframes flash { 0% { background: color-mix(in srgb, var(--ok) 30%, transparent); } 100% { background: transparent; } }
+.shake { animation: shake .3s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+@media (prefers-reduced-motion: reduce) { .flash, .shake { animation: none; } }
+/* Bracket */
+.bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 8px; }
+.round h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.round .games { display: grid; gap: 14px; align-content: space-around; height: calc(100% - 26px); }
+.game { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: var(--panel2); }
+.slot { display: flex; width: 100%; gap: 8px; align-items: center; text-align: left; background: none; border: 0; padding: 9px 10px; cursor: pointer; font-size: 14.5px; }
+.slot + .slot { border-top: 1px solid var(--line); }
+.slot .sd { font-family: var(--mono); font-size: 11px; color: var(--muted); width: 18px; flex: none; }
+.slot.tbd { color: var(--muted); cursor: default; font-style: italic; }
+.slot.picked { background: color-mix(in srgb, var(--accent) 22%, transparent); font-weight: 600; }
+.champ { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: 6px; font-family: var(--display); font-size: 26px; text-transform: uppercase; }
+.pending { text-align: center; padding: 20px 0 6px; }
+.count { font-family: var(--display); font-size: clamp(40px, 9vw, 64px); font-weight: 800; color: var(--accent); line-height: 1; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: 14px; z-index: 9; }
+footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
+<main class="wrap">
+  <h1>Play</h1>
+  <p class="lede">Sports games from Jacob Gold. Test yourself, then share your score.</p>
+  <div class="tabs" role="tablist" aria-label="Games">
+    <button class="tab" role="tab" data-tab="know">Know Jacob?</button>
+    <button class="tab" role="tab" data-tab="daily">Daily Trivia</button>
+    <button class="tab" role="tab" data-tab="scramble">Headline Scramble</button>
+    <button class="tab" role="tab" data-tab="bracket">CFP Pick'em</button>
+  </div>
+
+  <section class="panel" id="know" hidden></section>
+  <section class="panel" id="daily" hidden></section>
+  <section class="panel" id="scramble" hidden></section>
+  <section class="panel" id="bracket" hidden></section>
+</main>
+<footer class="wrap">Scores and picks are saved on this device only. <a href="../live/">Listen to Jacob live</a> · <a href="../index.html">See the portfolio</a></footer>
+
+<script src="../data/trivia.js?v=1"></script>
+<script src="../data/articles.js?v=20261201c"></script>
+<script src="../data/bracket.js?v=1"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const store = { get(k, d) { try { const v = localStorage.getItem("jg-" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+                  set(k, v) { try { localStorage.setItem("jg-" + k, JSON.stringify(v)); } catch (e) {} } };
+  function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
+  function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor((r || Math.random)() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
+  async function share(text) {
+    const url = location.href.split("#")[0] + location.hash;
+    try { if (navigator.share) { await navigator.share({ title: "Play — Jacob Gold", text, url }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(text + " " + url); toast("Copied! Paste it anywhere."); } catch (e) { toast(text); }
+  }
+  const todayET = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
+
+  // ---------- Quiz engine (Know Jacob? and Daily Trivia) ----------
+  function quiz(box, { title, kicker, sub, questions, ranks, onDone, header }) {
+    let i = 0, score = 0; const hdr = () => typeof header === "function" ? header() : (header || "");
+    const order = questions.map(q => { const idx = shuffle(q.c.map((_, k) => k)); return { q: q.q, c: idx.map(k => q.c[k]), a: idx.indexOf(q.a), f: q.f }; });
+    function step() {
+      if (i >= order.length) return finish();
+      const q = order[i];
+      box.innerHTML = `${hdr()}<p class="k">${esc(kicker)}</p><h2>${esc(title)}</h2>
+        <div class="meta"><span>Question ${i + 1} of ${order.length}</span><span>Score ${score}</span></div>
+        <div class="bar"><i style="width:${i / order.length * 100}%"></i></div>
+        <p class="q">${esc(q.q)}</p>
+        <div class="choices">${q.c.map((c, k) => `<button class="choice" type="button" data-k="${k}">${esc(c)}</button>`).join("")}</div>
+        <p class="fact" aria-live="polite"></p><div class="row" hidden><button class="btn primary next" type="button">${i + 1 < order.length ? "Next question →" : "See my score →"}</button></div>`;
+      box.querySelectorAll(".choice").forEach(b => b.addEventListener("click", () => {
+        const k = +b.dataset.k, ok = k === q.a; if (ok) score++;
+        box.querySelectorAll(".choice").forEach(x => { x.disabled = true; if (+x.dataset.k === q.a) x.classList.add("right"); });
+        if (!ok) b.classList.add("wrong");
+        box.querySelector(".fact").textContent = (ok ? "Correct! " : "Not quite. ") + (q.f || "");
+        box.querySelector(".row").hidden = false; box.querySelector(".next").focus();
+        box.querySelector(".meta span:last-child").textContent = "Score " + score;
+      }));
+      box.querySelector(".next").addEventListener("click", () => { i++; step(); });
+    }
+    function finish() {
+      const r = ranks.find(x => score >= x.min) || ranks[ranks.length - 1];
+      if (onDone) onDone(score, order.length);
+      box.innerHTML = `${hdr()}<div class="result"><p class="k">${esc(kicker)}</p><div class="big">${score}/${order.length}</div><div class="rank">${esc(r.label)}</div><p class="sub">${esc(r.text)}</p>
+        <div class="row"><button class="btn primary sh" type="button">Share my score</button>${sub ? `<button class="btn again" type="button">${esc(sub)}</button>` : ""}</div></div>`;
+      box.querySelector(".sh").addEventListener("click", () => share(`I scored ${score}/${order.length} on ${title} at jgoldmedia.com: ${r.label}.`));
+      const again = box.querySelector(".again"); if (again) again.addEventListener("click", () => start[box.id]());
+    }
+    step();
+  }
+
+  const start = {
+    know() {
+      quiz($("know"), {
+        kicker: "Know Jacob?", title: "How well do you know Jacob?", sub: "Play again",
+        questions: shuffle(window.KNOW_JACOB).slice(0, 10),
+        ranks: [{ min: 10, label: "Certified Gold Fan", text: "Perfect. You could be Jacob's producer." },
+                { min: 8, label: "Front-row regular", text: "You've clearly been tuning in." },
+                { min: 5, label: "Solid listener", text: "Not bad. Catch up on the portfolio and try again." },
+                { min: 0, label: "Rookie season", text: "Time to binge the Ripken Report and Bench Banter." }]
+      });
+    },
+    daily() {
+      const day = todayET(), seed = +day.replace(/-/g, ""), r = rng(seed);
+      const qs = shuffle(window.SPORTS_TRIVIA, r).slice(0, 5);
+      const st = store.get("daily", { last: null, streak: 0, best: 0, scores: {} });
+      const yest = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(Date.now() - 864e5));
+      const streakNow = () => { const s = store.get("daily", { last: null, streak: 0, best: 0, scores: {} }); return { n: s.last === day || s.last === yest ? s.streak : 0, best: s.best }; };
+      const header = () => { const s = streakNow(); return `<span class="streak">Streak <b>${s.n}</b> day${s.n === 1 ? "" : "s"} · Best <b>${s.best}</b></span>`; };
+      const live = streakNow().n;
+      if (st.scores[day] !== undefined) {
+        $("daily").innerHTML = `${header()}<div class="result"><p class="k">Daily Trivia · ${esc(day)}</p><div class="big">${st.scores[day]}/5</div><div class="rank">Done for today</div><p class="sub">A new set of 5 questions unlocks at midnight Eastern.</p><div class="row"><button class="btn primary sh" type="button">Share my score</button></div></div>`;
+        $("daily").querySelector(".sh").addEventListener("click", () => share(`I scored ${st.scores[day]}/5 on today's Daily Sports Trivia at jgoldmedia.com. Streak: ${live}.`));
+        return;
+      }
+      quiz($("daily"), {
+        kicker: "Daily Trivia · " + day, title: "Today's 5 sports questions", header, questions: qs,
+        ranks: [{ min: 5, label: "Hall of Famer", text: "A perfect day. Come back tomorrow to keep your streak alive." },
+                { min: 4, label: "All-Star", text: "So close. New questions tomorrow." },
+                { min: 2, label: "Starter", text: "Solid. A new set unlocks at midnight Eastern." },
+                { min: 0, label: "Practice squad", text: "Tomorrow's a new game." }],
+        onDone(score) {
+          const s = store.get("daily", { last: null, streak: 0, best: 0, scores: {} });
+          s.streak = (s.last === yest ? s.streak : 0) + 1; s.last = day; s.best = Math.max(s.best, s.streak); s.scores[day] = score;
+          store.set("daily", s);
+        }
+      });
+    },
+    scramble() {
+      const box = $("scramble");
+      const pool = [];
+      (window.ARTICLES || []).forEach(a => { const t = a.title.replace(/^(Opinion|Preview):\s*/i, ""); if (t.length <= 28) pool.push({ t, url: a.url.startsWith("http") ? a.url : "../" + a.url, kind: "Article" }); });
+      [["The Rory Story", "../writing/rory-story.html"], ["Bench Banter", "../index.html#podcast"], ["Ripken Report", "../index.html#work"], ["Penn State Sports Night", "../index.html#work"], ["Great Expectations", "../index.html#work"], ["After the Whistle", "../index.html#work"]]
+        .forEach(([t, url]) => pool.push({ t, url, kind: t === "The Rory Story" ? "Article" : "Show" }));
+      const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+      const scr = w => { if (w.length < 3 || /\d/.test(w)) return w; let s; let n = 0; do { s = shuffle(w.split("")).join(""); } while (s.toLowerCase() === w.toLowerCase() && ++n < 10); return s; };
+      const best = store.get("scramble-best", 0);
+      box.innerHTML = `<p class="k">Headline Scramble</p><h2>Unscramble Jacob's headlines</h2><p class="sub">Every word's letters are mixed up. Solve as many titles as you can in 90 seconds. Hints cost a point.</p>
+        <p class="sub">Your best: <b>${best}</b> points</p><div class="row"><button class="btn primary go" type="button">Start</button></div>`;
+      box.querySelector(".go").addEventListener("click", play);
+      function play() {
+        const deck = shuffle(pool); let k = 0, pts = 0, hints = 0, left = 90, solved = [];
+        box.innerHTML = `<div class="meta"><span class="timer" id="tmr">1:30</span><span>Points <b id="pts">0</b></span></div>
+          <p class="k" id="kind"></p><div class="scr" id="scr"></div><div class="hint" id="hnt"></div>
+          <form class="ans" id="ansf" autocomplete="off"><input id="ans" placeholder="Type the headline" aria-label="Your answer" enterkeyhint="go"><button class="btn primary" type="submit">Go</button></form>
+          <div class="row"><button class="btn" id="hintb" type="button">Hint (−1)</button><button class="btn" id="skip" type="button">Skip</button></div>`;
+        const show = () => { const c = deck[k % deck.length]; $("kind").textContent = c.kind; $("scr").textContent = c.t.split(" ").map(scr).join(" "); $("hnt").textContent = ""; hints = 0; $("ans").value = ""; $("ans").focus(); };
+        show();
+        const t = setInterval(() => { left--; $("tmr").textContent = `${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`; $("tmr").classList.toggle("low", left <= 10); if (left <= 0) { clearInterval(t); end(); } }, 1000);
+        $("ansf").addEventListener("submit", ev => {
+          ev.preventDefault(); const c = deck[k % deck.length];
+          if (norm($("ans").value) === norm(c.t)) { pts += Math.max(1, 3 - hints); solved.push(c); $("pts").textContent = pts; $("scr").classList.remove("flash"); void $("scr").offsetWidth; $("scr").classList.add("flash"); k++; show(); }
+          else { $("ansf").classList.remove("shake"); void $("ansf").offsetWidth; $("ansf").classList.add("shake"); }
+        });
+        $("hintb").addEventListener("click", () => { const c = deck[k % deck.length]; hints++; const words = c.t.split(" "); $("hnt").textContent = words.map(w => w.slice(0, Math.min(hints, w.length)) + "·".repeat(Math.max(0, w.length - hints))).join("  "); });
+        $("skip").addEventListener("click", () => { k++; show(); });
+        function end() {
+          const b = Math.max(store.get("scramble-best", 0), pts); store.set("scramble-best", b);
+          box.innerHTML = `<div class="result"><p class="k">Time!</p><div class="big">${pts}</div><div class="rank">${solved.length} headline${solved.length === 1 ? "" : "s"} solved</div><p class="sub">Your best: ${b} points</p>
+            ${solved.length ? `<ul class="solved">${solved.map(c => `<li>${esc(c.t)} · <a href="${esc(c.url)}"${c.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${c.kind === "Article" ? "Read it" : "Watch it"} →</a></li>`).join("")}</ul>` : ""}
+            <div class="row"><button class="btn primary sh" type="button">Share my score</button><button class="btn again" type="button">Play again</button></div></div>`;
+          box.querySelector(".sh").addEventListener("click", () => share(`I scored ${pts} points on Headline Scramble at jgoldmedia.com. Beat that.`));
+          box.querySelector(".again").addEventListener("click", play);
+        }
+      }
+    },
+    bracket() {
+      const B = window.BRACKET || {}, box = $("bracket");
+      if (B.status === "pending" || !(B.rounds || []).length) {
+        box.innerHTML = `<div class="pending"><p class="k">CFP Pick'em</p><h2>${esc(B.title || "College Football Playoff")}</h2><p class="sub">${esc(B.revealText || "The bracket is coming soon.")}</p><div class="count" id="cd"></div>
+          <div class="row" style="justify-content:center"><a class="btn primary" href="../live/" target="_blank" rel="noopener">Hear the breakdown on Bench Banter →</a></div></div>`;
+        const tick = () => { if (!B.reveal) return; const [d, t] = B.reveal.split("T"); const [y, m, dd] = d.split("-").map(Number); const [h, mi] = t.split(":").map(Number);
+          const guess = Date.UTC(y, m - 1, dd, h + 5, mi); const ms = guess - Date.now(); const el = $("cd"); if (!el) return;
+          if (ms <= 0) { el.textContent = "Any minute now"; return; }
+          const D = Math.floor(ms / 864e5), H = Math.floor(ms % 864e5 / 36e5), M = Math.floor(ms % 36e5 / 6e4); el.textContent = `${D}d ${H}h ${M}m`; };
+        tick(); clearInterval(window.__cd); window.__cd = setInterval(tick, 30000);
+        return;
+      }
+      const key = "bracket-" + (B.id || B.title), picks = store.get(key, {}), locked = B.status === "locked";
+      const games = {}; B.rounds.forEach(r => r.games.forEach(g => games[g.id] = g));
+      const team = slot => slot.team ? { team: slot.team, seed: slot.seed } : slot.from ? winner(slot.from) : null;
+      function winner(id) { const g = games[id], p = picks[id]; if (!g || !p) return null; return team(g[p]); }
+      // A changed pick clears later picks that had advanced the old winner
+      function clearAfter(id) { Object.values(games).forEach(g => ["a", "b"].forEach(s => { if (g[s].from === id && picks[g.id] === s) { delete picks[g.id]; clearAfter(g.id); } })); }
+      function clean() { let changed = true; while (changed) { changed = false; Object.keys(picks).forEach(id => { const g = games[id]; if (!g) { delete picks[id]; changed = true; return; } if (!team(g[picks[id]])) { delete picks[id]; changed = true; } }); } }
+      function draw() {
+        clean(); store.set(key, picks);
+        const last = B.rounds[B.rounds.length - 1].games[0], ch = winner(last.id);
+        box.innerHTML = `<p class="k">CFP Pick'em</p><h2>${esc(B.title)}</h2><p class="sub">${locked ? "Picks are locked. Here's your bracket." : "Tap a team to send them through. Your picks save on this device."}</p>
+          <div class="bracket">${B.rounds.map(r => `<div class="round"><h3>${esc(r.name)}</h3><div class="games">${r.games.map(g => `<div class="game">${["a", "b"].map(s => { const t = team(g[s]); return `<button type="button" class="slot${t ? "" : " tbd"}${picks[g.id] === s ? " picked" : ""}" data-g="${g.id}" data-s="${s}" ${!t || locked ? "disabled" : ""}><span class="sd">${t && t.seed ? t.seed : ""}</span>${t ? esc(t.team) : "Winner of " + esc(g[s].from || "")}</button>`; }).join("")}</div>`).join("")}</div></div>`).join("")}</div>
+          ${ch ? `<div class="champ">🏆 Your champion: ${esc(ch.team)}</div>` : ""}
+          <div class="row">${ch ? `<button class="btn primary sh" type="button">Share my pick</button>` : ""}${!locked ? `<button class="btn reset" type="button">Clear picks</button>` : ""}<a class="btn" href="../live/" target="_blank" rel="noopener">Listen to Bench Banter →</a></div>`;
+        box.querySelectorAll(".slot:not([disabled])").forEach(b => b.addEventListener("click", () => {
+          const g = b.dataset.g; if (picks[g] !== b.dataset.s) { picks[g] = b.dataset.s; clearAfter(g); } draw();
+        }));
+        const sh = box.querySelector(".sh"); if (sh) sh.addEventListener("click", () => share(`My College Football Playoff champion: ${ch.team}. Make your picks at jgoldmedia.com/play`));
+        const rs = box.querySelector(".reset"); if (rs) rs.addEventListener("click", () => { if (confirm("Clear all your picks?")) { Object.keys(picks).forEach(k => delete picks[k]); draw(); } });
+      }
+      draw();
+    }
+  };
+
+  // ---------- Tabs ----------
+  const tabs = [...document.querySelectorAll(".tab")];
+  function open(id) {
+    if (!start[id]) id = "know";
+    tabs.forEach(t => t.setAttribute("aria-selected", t.dataset.tab === id ? "true" : "false"));
+    ["know", "daily", "scramble", "bracket"].forEach(p => { $(p).hidden = p !== id; });
+    if (!$(id).dataset.started) { $(id).dataset.started = "1"; start[id](); }
+    if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+  }
+  tabs.forEach(t => t.addEventListener("click", () => open(t.dataset.tab)));
+  open((location.hash || "#know").slice(1));
+})();
+</script>
+</body>
+</html>

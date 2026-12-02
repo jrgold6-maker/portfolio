@@ -141,6 +141,15 @@ header.nav nav { margin-left: auto; }
 .promo-card .ctas { clear: both; }
 @media (max-width: 640px) { .promo .wrap { padding-block: 16px 0; } .promo-img { float: none; width: 150px; margin: 0 0 16px; } .promo-img figcaption { text-align: left; } }
 
+/* Games */
+.games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 14px; }
+.game-tile { display: flex; flex-direction: column; gap: 8px; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; transition: border-color .2s, transform .2s; }
+.game-tile:hover { border-color: var(--accent); transform: translateY(-2px); }
+.game-tile b { font-family: var(--display); font-size: 26px; text-transform: uppercase; line-height: 1; }
+.game-tile span { color: var(--muted); font-size: 14.5px; flex: 1; }
+.game-tile i { font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .game-tile:hover { transform: none; } }
+
 /* Hero */
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(48px, 9vw, 104px) clamp(40px, 6vw, 72px); }
 .slate { font-family: var(--mono); font-size: 12.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 18px; }
@@ -441,6 +450,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <li class="opt"><a href="#podcast">Podcast</a></li>
         <li class="opt"><a href="#writing">Writing</a></li>
         <li class="opt"><a href="#social">Social</a></li>
+        <li class="opt"><a href="play/">Play</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="opt"><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -578,6 +588,18 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
           <div class="social-head"><div><b>X</b><span>@jgoldofficial</span></div><a class="btn" href="https://x.com/jgoldofficial" target="_blank" rel="noopener">Follow ↗</a></div>
           <div class="posts" id="xPosts"></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="play">
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">Games</p><h2>Play</h2></div><a class="btn" href="play/">All games →</a></div>
+      <div class="games-grid">
+        <a class="game-tile" href="play/#know"><b>Know Jacob?</b><span>10 questions about Jacob's career. How well do you know him?</span><i>Play →</i></a>
+        <a class="game-tile" href="play/#daily"><b>Daily Sports Trivia</b><span>5 new questions every day. Keep your streak alive.</span><i>Play →</i></a>
+        <a class="game-tile" href="play/#scramble"><b>Headline Scramble</b><span>Unscramble Jacob's headlines before the clock runs out.</span><i>Play →</i></a>
+        <a class="game-tile" href="play/#bracket"><b>CFP Pick'em</b><span>Pick the College Football Playoff, round by round.</span><i>Play →</i></a>
       </div>
     </div>
   </section>
@@ -1110,6 +1132,6 @@ if (!reduce) {
   }, 110);
 }
 </script>
-<script src="data/search.js?v=1"></script>
+<script src="data/search.js?v=2"></script>
 </body>
 </html>

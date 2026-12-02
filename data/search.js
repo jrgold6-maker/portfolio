@@ -50,6 +50,9 @@
    ["About Jacob", "about", "about bio education penn state skills"],
    ["Contact Jacob", "contact", "contact email phone message hire internship form"]]
     .forEach(([t, id, words]) => add({ type: "Page", title: t, sub: "Section on this page", text: words, go: () => jump(id) }));
+  [["Know Jacob? trivia", "know", "game quiz trivia about jacob career"], ["Daily Sports Trivia", "daily", "game quiz trivia daily sports questions streak"],
+   ["Headline Scramble", "scramble", "game word puzzle scramble headlines"], ["CFP Pick'em", "bracket", "game college football playoff bracket picks pickem predictions"]]
+    .forEach(([t, id, words]) => add({ type: "Game", title: t, sub: "Play on jgoldmedia.com", text: words + " play", href: "play/#" + id }));
   add({ type: "Page", title: "Listen Live", sub: "Live shows, schedule and alerts", text: "live listen watch radio alerts notifications schedule", href: "live/", newTab: true });
 
   function jump(id) { close(); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -68,8 +71,8 @@
   }
 
   // ---- Search ----
-  const ORDER = ["Live", "Video", "Podcast", "Article", "Experience", "Page"];
-  const LABEL = { Live: "Live shows", Video: "Videos", Podcast: "Podcasts", Article: "Articles", Experience: "Experience", Page: "On this site" };
+  const ORDER = ["Live", "Video", "Podcast", "Article", "Game", "Experience", "Page"];
+  const LABEL = { Live: "Live shows", Video: "Videos", Podcast: "Podcasts", Article: "Articles", Experience: "Experience", Game: "Games", Page: "On this site" };
   function snippet(o, words) {
     if (!o.full) return "";
     const i = Math.min(...words.map(w => { const k = o.full.indexOf(w); return k < 0 ? Infinity : k; }));

@@ -36,7 +36,7 @@ window.LIVE = {
 
   events: [
     { title: "360 Sports", start: "2026-12-02T17:50", end: "2026-12-02T18:20", note: "Jacob hosts, live on the 360 Sports YouTube channel",
-      youtube: "UC9QcXGiPFrzhSI8AwrJyUnA", watchUrl: "https://www.youtube.com/@360Sports_PSU/streams" },
+      youtube: "UC9QcXGiPFrzhSI8AwrJyUnA", video: "mlkE7ZXurFg", watchUrl: "https://www.youtube.com/@360Sports_PSU/streams" },
   ]
 };
 

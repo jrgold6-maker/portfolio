@@ -148,3 +148,6 @@
 - New Photos gallery at jgoldmedia.com/photos: an "All" view showing every album one after another, plus a tab for each album (Sports Photography, CBS Sports, ESPN, CommRadio, Cal Ripken League, Penn State Sports Night, 360 Sports, Landon Bears Broadcasting, Behind the Scenes). Tap a photo to open it full screen with its caption, swipe or use the arrow keys to move through the album. Albums with no photos stay hidden.
 - Homepage: a Photos section with a cover card for each album (right after Play), and a "See N photos →" link under each Experience entry that has an album. Both stay hidden until the first photos are added. Site search finds the albums and photo captions.
 - data/photos.js holds the album list and the photos.
+
+## v35 (2026-12-02)
+- Tonight's 360 Sports (5:50 PM ET): the site now plays the exact stream (youtube.com/live/mlkE7ZXurFg) instead of the channel's old 9/22 placeholder, and "How to watch" opens that stream.

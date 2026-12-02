@@ -101,3 +101,6 @@
 ## v22 (2026-12-02)
 - Scheduled: 360 Sports, Wednesday Dec 2, 5:50–6:20 PM ET, Jacob hosting on YouTube.
 - YouTube live shows: from 10 minutes before the start until 15 minutes after the scheduled end, the homepage shows a "Live now" video player at the top and the Live page plays the video inside the status card (big red "Watch on YouTube" button before then). The banner says "Watch now". Events take youtube: "<channel id>" (plays the channel's current livestream) or video: "<video id>" (plays one exact stream).
+
+## v23 (2026-12-02)
+- "How to watch / How to listen" in the live banner, the "Listen Live" menu link and the phone tab bar's Live button now open the Live page in a new tab, so visitors can switch back and forth. During a YouTube show, "Watch now" still jumps to the player on the same page.

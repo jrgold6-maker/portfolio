@@ -374,7 +374,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     <a class="brand" href="#top"><i class="tally" aria-hidden="true"></i>Jacob Gold</a>
     <nav aria-label="Main">
       <ul>
-        <li class="opt"><a class="live" href="live/">Listen Live</a></li>
+        <li class="opt"><a class="live" href="live/" target="_blank" rel="noopener">Listen Live</a></li>
         <li><a href="#work">Work</a></li>
         <li class="opt"><a href="#podcast">Podcast</a></li>
         <li class="opt"><a href="#writing">Writing</a></li>
@@ -385,7 +385,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       </ul>
     </nav>
   </div>
-  <a class="livebar" id="livebar" href="live/" hidden>
+  <a class="livebar" id="livebar" href="live/" target="_blank" rel="noopener" hidden>
     <div class="wrap"><span class="k"><i class="tally" aria-hidden="true"></i><span id="liveK">Next live show</span></span><b id="liveT"></b><span id="liveW"></span><span class="go" id="liveGo">How to listen →</span></div>
   </a>
 </header>
@@ -696,7 +696,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>Watch</a>
   <a href="#podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
   <a href="#writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Read</a>
-  <a class="live" href="live/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live</a>
+  <a class="live" href="live/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live</a>
   <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Contact</a>
 </nav>
 <script src="data/articles.js?v=20261201c"></script>
@@ -721,9 +721,9 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       document.getElementById("onairK").textContent = s.live ? "Live now" : "Starting soon";
       document.getElementById("onairT").textContent = s.title;
       document.getElementById("onairLink").href = s.watchUrl || `https://www.youtube.com/channel/${s.youtube}/live`;
-      bar.href = "#onair";
+      bar.href = "#onair"; bar.removeAttribute("target");
       if (!fr.firstChild) fr.innerHTML = `<iframe src="${window.liveVideoSrc(s.youtube, s.video)}" title="${s.title.replace(/"/g, "")} live video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    } else { fr.innerHTML = ""; bar.href = "live/"; }
+    } else { fr.innerHTML = ""; bar.href = "live/"; bar.target = "_blank"; }
   }
   render(); setInterval(render, 30000);
 })();

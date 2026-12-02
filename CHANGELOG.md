@@ -97,3 +97,7 @@
 ## v21 (2026-12-02)
 - Link previews now show the Jgold Media logo (1200×630, img/og-logo.jpg) instead of a 360 Sports thumbnail, on the homepage, Live page and articles without their own photo. The JG mark is the browser-tab and home-screen icon (img/icon.jpg) on every page.
 - Contact: phone number and email removed from the site. New contact form (Web3Forms) asks for name (optional), email and/or phone (at least one required), an optional reason and an optional message, and emails the details to Jacob. Includes a spam honeypot; replies go straight to the sender's email when given.
+
+## v22 (2026-12-02)
+- Scheduled: 360 Sports, Wednesday Dec 2, 5:50–6:20 PM ET, Jacob hosting on YouTube.
+- YouTube live shows: from 10 minutes before the start until 15 minutes after the scheduled end, the homepage shows a "Live now" video player at the top and the Live page plays the video inside the status card (big red "Watch on YouTube" button before then). The banner says "Watch now". Events take youtube: "<channel id>" (plays the channel's current livestream) or video: "<video id>" (plays one exact stream).

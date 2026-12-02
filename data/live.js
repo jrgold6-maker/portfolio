@@ -4,6 +4,8 @@
 // To add a one-time event, add a line to "events":
 //   { title: "Penn State Women's Hockey vs. Ohio State", start: "2026-12-05T19:00", end: "2026-12-05T21:30", note: "Play-by-play on CommRadio" },
 // To skip a week of a weekly show, add the date to its "skip" list.
+// For a show on YouTube, add  youtube: "<channel id>"  — the channel's live video then plays
+// on the homepage and the Live page from 10 minutes before the start until it ends.
 window.LIVE = {
   // CommRadio's live stream (the same one its SGPlayer plays) and the player itself
   streamUrl: "https://commradio.streamguys1.com/live",
@@ -18,6 +20,8 @@ window.LIVE = {
   ],
 
   events: [
+    { title: "360 Sports", start: "2026-12-02T17:50", end: "2026-12-02T18:20", note: "Jacob hosts, live on the 360 Sports YouTube channel",
+      youtube: "UC9QcXGiPFrzhSI8AwrJyUnA", watchUrl: "https://www.youtube.com/@360Sports_PSU/streams" },
   ]
 };
 
@@ -52,10 +56,18 @@ window.LIVE = {
         out.push({ title: w.title, note: w.note, pastUrl: w.pastUrl, weekly: true, start: fromString(`${iso}T${w.start}`), end: fromString(`${iso}T${w.end}`) });
       });
     }
-    L.events.forEach(e => out.push({ title: e.title, note: e.note, url: e.url, start: fromString(e.start), end: fromString(e.end) }));
-    return out.filter(s => s.end > now).sort((a, b) => a.start - b.start).slice(0, count)
-      .map(s => Object.assign(s, { live: s.start <= now }));
+    L.events.forEach(e => out.push({ title: e.title, note: e.note, url: e.url, youtube: e.youtube, video: e.video, watchUrl: e.video ? `https://www.youtube.com/watch?v=${e.video}` : e.watchUrl, start: fromString(e.start), end: fromString(e.end) }));
+    // Video shows keep the player up 15 minutes past the scheduled end in case they run long
+    const until = s => s.youtube ? new Date(+s.end + 15 * 6e4) : s.end;
+    return out.filter(s => until(s) > now).sort((a, b) => a.start - b.start).slice(0, count)
+      .map(s => Object.assign(s, { live: s.start <= now, soon: !!s.youtube && s.start > now && s.start - now <= 10 * 6e4 }));
   };
+
+  // YouTube player for a channel's current livestream
+  // (an event's  video: "<YouTube video id>"  plays that exact stream instead of the channel's)
+  window.liveVideoSrc = (id, video) => video
+    ? `https://www.youtube.com/embed/${encodeURIComponent(video)}?autoplay=1&mute=1&playsinline=1&rel=0`
+    : `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(id)}&autoplay=1&mute=1&playsinline=1&rel=0`;
 
   // "Monday, December 7"  /  "10:00 – 11:00 AM"
   const dayF = new Intl.DateTimeFormat("en-US", { timeZone: TZ, weekday: "long", month: "long", day: "numeric" });

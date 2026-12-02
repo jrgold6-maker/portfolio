@@ -20,6 +20,7 @@
   --navy: #0b1220; --accent: #f2b33d; --accent-ink: #1a1204; --live: #c4161c; --live-bg: #fdecec;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: "Atkinson Hyperlegible", Verdana, Arial, sans-serif; font-size: 22px; line-height: 1.5; }
 a { color: inherit; }
@@ -62,6 +63,12 @@ button.listen { font-family: inherit; cursor: pointer; }
 .sq { width: 26px; height: 26px; background: currentColor; flex: none; border-radius: 3px; }
 .listen .sq { display: none; } .listen.playing .sq { display: block; } .listen.playing .tri { display: none; }
 .err { color: var(--live); font-weight: 700; }
+.vid { margin-top: 22px; }
+.vid .frame { position: relative; aspect-ratio: 16/9; background: #000; border-radius: 12px; overflow: hidden; }
+.vid iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+a.listen.yt { background: #c4161c; color: #fff; border-color: #7a0d11; }
+a.listen.yt:hover { background: #a51217; }
+ul.list .tag.yt { background: var(--navy); }
 details.sg { margin-top: 22px; border-top: 2px solid var(--line); padding-top: 14px; }
 details.sg summary { font-size: 20px; cursor: pointer; text-decoration: underline; color: var(--muted); }
 details.sg iframe { display: block; width: 100%; max-width: 440px; height: 600px; border: 0; margin: 16px auto 0; border-radius: 12px; background: #000; }
@@ -92,7 +99,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 
 <main class="wrap">
   <h1>Listen to Jacob Live</h1>
-  <p class="sub">Jacob's live shows play on Penn State CommRadio. Press the big button to listen right here.</p>
+  <p class="sub">Jacob's live shows play on Penn State CommRadio and YouTube. Press the big button to listen or watch right here.</p>
 
   <section class="card" id="status" aria-live="polite">
     <p class="label" id="label">Next live show</p>
@@ -100,6 +107,11 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     <p class="when" id="when">Every Monday</p>
     <p class="time" id="time">10:00 – 11:00 AM Eastern time</p>
     <p class="small" id="local"></p>
+    <div class="vid" id="vid" hidden>
+      <div class="frame" id="vidFrame"></div>
+      <a class="listen yt" id="ytLink" href="https://www.youtube.com/@360Sports_PSU/streams" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span><span id="ytText">Watch on YouTube</span></a>
+      <p class="under" id="vidUnder"></p>
+    </div>
     <button class="listen" id="listen" type="button"><span class="tri" aria-hidden="true"></span><span class="sq" aria-hidden="true"></span><span id="listenText">Listen to CommRadio</span></button>
     <p class="under" id="under">The sound plays right on this page.</p>
     <audio id="radio" preload="none"></audio>
@@ -130,7 +142,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 </main>
 <footer class="wrap">All times are Eastern time (State College, PA). This page updates by itself.</footer>
 
-<script src="../data/live.js?v=2"></script>
+<script src="../data/live.js?v=3"></script>
 <script>
 (function () {
   const L = window.LIVE, F = window.liveFmt, $ = id => document.getElementById(id);
@@ -181,12 +193,27 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
   function render() {
     const now = new Date(), list = window.liveSchedule(now, 6), next = list[0];
     const card = $("status"); current = next;
+    const video = !!(next && next.youtube);
+    $("vid").hidden = !video;
+    ["listen", "under", "sg"].forEach(id => { $(id).hidden = video; });
+    if (video) {
+      if (playing) stop();
+      const showing = next.live || next.soon, fr = $("vidFrame");
+      $("ytLink").href = next.watchUrl || `https://www.youtube.com/channel/${next.youtube}/live`;
+      fr.hidden = !showing;
+      if (showing && !fr.firstChild) fr.innerHTML = `<iframe src="${window.liveVideoSrc(next.youtube, next.video)}" title="${esc(next.title)} live video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      if (!showing) fr.innerHTML = "";
+      $("ytText").textContent = showing ? "Open on YouTube" : "Watch on YouTube";
+      $("vidUnder").textContent = next.live ? "The video plays right here. If there's no sound, tap the speaker icon on the video."
+        : next.soon ? "The show is about to start. The video will begin right here."
+        : "The video will play right here on this page when the show starts.";
+    } else { $("vidFrame").innerHTML = ""; }
     if (next) {
       card.classList.toggle("on", next.live);
-      $("label").innerHTML = next.live ? '<i class="dot" aria-hidden="true"></i>On the air now' : "Next live show";
+      $("label").innerHTML = next.live ? '<i class="dot" aria-hidden="true"></i>On the air now' : next.soon ? "Starting soon" : "Next live show";
       $("show").textContent = next.title;
       const w = F.when(next, now);
-      $("when").textContent = next.live ? "Live right now" : (w ? `${w}, ${F.day(next).split(", ").slice(1).join(", ")}` : F.day(next));
+      $("when").textContent = next.live ? (video ? "Live right now on YouTube" : "Live right now") : (w ? `${w}, ${F.day(next).split(", ").slice(1).join(", ")}` : F.day(next));
       $("time").textContent = `${F.range(next)} Eastern time`;
       $("local").textContent = next.live ? "" : (F.local(next) ? `That's ${F.local(next)}.` : "");
       if (btn.classList.contains("playing")) { $("listenText").textContent = "Stop"; $("under").textContent = "Playing now. Press again to stop."; }
@@ -197,7 +224,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     }
     $("upcoming").innerHTML = list.map(s => {
       const w = F.when(s, now);
-      return `<li><span class="d">${w ? w + " · " : ""}${esc(F.day(s))}${s.live ? '<span class="tag">LIVE NOW</span>' : ""}</span>` +
+      return `<li><span class="d">${w ? w + " · " : ""}${esc(F.day(s))}${s.live ? '<span class="tag">LIVE NOW</span>' : ""}${s.youtube ? '<span class="tag yt">VIDEO</span>' : ""}</span>` +
         `<span class="t">${esc(s.title)}, ${esc(F.range(s))} Eastern</span>` +
         (s.note && !s.weekly ? `<span class="small">${esc(s.note)}</span>` : "") + `</li>`;
     }).join("") || "<li>No shows scheduled right now. Check back soon.</li>";

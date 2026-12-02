@@ -8,7 +8,7 @@ window.OneSignalDeferred = window.OneSignalDeferred || [];
   const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   const standalone = navigator.standalone === true || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
   const needsHomeScreen = isIOS && !standalone;
-  let OS = null, busy = false;
+  let OS = null, busy = false, failed = false;
 
   const btns = () => [...document.querySelectorAll("[data-alerts]")];
   function setLabel(text, on) {
@@ -20,6 +20,7 @@ window.OneSignalDeferred = window.OneSignalDeferred || [];
   function showHelp(show) { document.querySelectorAll("[data-alerts-help]").forEach(h => { h.hidden = !show; }); }
   function update() {
     if (needsHomeScreen) { setLabel("Get alerts"); return; }
+    if (failed) { setLabel("Alerts coming soon"); return; }
     if (!OS) { setLabel("Get alerts"); return; }
     if (!OS.Notifications.isPushSupported()) { setLabel("Alerts not available here"); return; }
     const on = OS.User.PushSubscription.optedIn && OS.Notifications.permission;
@@ -30,7 +31,8 @@ window.OneSignalDeferred = window.OneSignalDeferred || [];
     ev.preventDefault();
     if (busy) return;
     if (needsHomeScreen) { showHelp(true); const h = document.querySelector("[data-alerts-help]"); h && h.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-    if (!OS) { setLabel("Loading…"); return; }
+    if (failed) { alert("Alerts aren't switched on yet. Please check back soon."); return; }
+    if (!OS) { setLabel("Loading…"); setTimeout(update, 4000); return; }
     if (!OS.Notifications.isPushSupported()) { showHelp(isIOS); return; }
     busy = true;
     try {
@@ -52,9 +54,12 @@ window.OneSignalDeferred = window.OneSignalDeferred || [];
   if (!needsHomeScreen) {
     const s = document.createElement("script");
     s.src = "https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js"; s.defer = true;
+    s.onerror = () => { failed = true; update(); };
     document.head.appendChild(s);
     OneSignalDeferred.push(async function (OneSignal) {
-      await OneSignal.init({ appId: APP_ID, serviceWorkerPath: "/OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/" }, notifyButton: { enable: false } });
+      try {
+        await OneSignal.init({ appId: APP_ID, serviceWorkerPath: "/OneSignalSDKWorker.js", serviceWorkerParam: { scope: "/" }, notifyButton: { enable: false } });
+      } catch (e) { failed = true; update(); return; }
       OS = OneSignal; update();
       OneSignal.User.PushSubscription.addEventListener("change", update);
       OneSignal.Notifications.addEventListener("permissionChange", update);

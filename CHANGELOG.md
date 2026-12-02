@@ -111,3 +111,7 @@
 ## v25 (2026-12-02)
 - Phone and browser alerts (OneSignal, app c6e3971d…): "🔔 Get alerts" button on the homepage hero and a large "Get an alert before Jacob goes live" box on the Live page. Tapping it asks permission and subscribes; tapping again offers to turn alerts off. iPhone/iPad visitors get simple Add to Home Screen steps first (Apple requires it for web alerts).
 - Added OneSignalSDKWorker.js, data/alerts.js, and web app manifests (Home Screen names "Jgold Media" and "Jacob Live", JG icon).
+
+## v26 (2026-12-02)
+- Alerts: if OneSignal can't start (for example, web push not yet switched on in the OneSignal dashboard), the button now says "Alerts coming soon" instead of hanging on "Loading…".
+- Alert wording now says subscribers hear about every live show and every new article, podcast, episode and clip.

@@ -115,3 +115,7 @@
 ## v26 (2026-12-02)
 - Alerts: if OneSignal can't start (for example, web push not yet switched on in the OneSignal dashboard), the button now says "Alerts coming soon" instead of hanging on "Loading…".
 - Alert wording now says subscribers hear about every live show and every new article, podcast, episode and clip.
+
+## v27 (2026-12-02)
+- Site search: a Search button in the header (magnifying glass on phones and tablets) opens a search box that finds videos, podcast episodes, articles (including words inside every article hosted on this site), experience, upcoming live shows and page sections, with matching words highlighted. Videos open in the player, podcast results start that episode, articles open. Keyboard: "/" or Cmd/Ctrl+K. Each article page has a "Search" link in its top bar.
+- Header: on 641–1100px screens the Search button shows as an icon, and under 900px the menu keeps Listen Live, Work, Experience and Contact.

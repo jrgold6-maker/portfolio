@@ -140,3 +140,6 @@
 
 ## v32 (2026-12-02)
 - Games are easier to reach: the phone tab bar at the bottom now has a Play tab (game controller icon) between Read and Live that jumps straight to the games section. The Play link in the top menu now jumps to the games section too, and stays visible on tablets and smaller laptops (it used to hide below 900px wide).
+
+## v33 (2026-12-02)
+- The Play (games) section now sits right after the videos on the homepage, instead of near the bottom below Social. The top menu and the phone tab bar list Play second to match the page order (Watch · Play · Listen · Read · Live · Contact).

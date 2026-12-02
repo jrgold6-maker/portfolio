@@ -89,3 +89,7 @@
 ## v19 (2026-12-02)
 - Custom domain: the site now lives at https://jgoldmedia.com (CNAME file + GitHub Pages custom domain). Old jrgold6-maker.github.io/portfolio links redirect automatically.
 - Share images and the Live page address updated to jgoldmedia.com (jgoldmedia.com/live).
+
+## v20 (2026-12-02)
+- Added 7 Ripken Report episodes (Cal Ripken Sr. Collegiate Baseball League, summer 2026) as their own show filter, credited Host & Editor: Episodes 1–4, All-Star Game Edition, Playoff Edition and Championship Episode.
+- Phone layout (iPhone and other phone-size screens, chosen automatically by screen width): bottom tab bar (Watch, Listen, Read, Live, Contact), one-line live banner, header no longer pinned, shorter hero, two-column video grid, compact article list, swipeable filter rows, and "Show all" buttons for videos (8), podcasts (4), articles (6) and social posts (2). The phone page is about 60% shorter. Desktop is unchanged.

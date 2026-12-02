@@ -251,6 +251,83 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   nav li.opt { display: none; }
   .bars { height: 120px; }
 }
+/* ---------- Phone layout (iPhone and other phone-size screens) ---------- */
+.more { display: none; }
+.tabbar { display: none; }
+@media (max-width: 640px) {
+  header.nav { position: relative; }
+  header.nav nav { display: none; }
+  header.nav .wrap { padding-block: 12px; }
+  section { scroll-margin-top: 12px; }
+  body { padding-bottom: calc(66px + env(safe-area-inset-bottom, 0px)); }
+
+  .livebar .wrap { flex-wrap: nowrap; gap: 8px; padding-block: 8px; font-size: 13px; white-space: nowrap; overflow: hidden; }
+  .livebar .k { font-size: 10.5px; flex: none; }
+  .livebar .k #liveK { display: none; }
+  .livebar .tally { display: inline-block; }
+  .livebar:not(.on) .tally { background: var(--accent); box-shadow: none; }
+  .livebar b { font-size: 16px; flex: none; }
+  .livebar #liveW { overflow: hidden; text-overflow: ellipsis; min-width: 0; color: var(--muted); }
+  .livebar.on #liveW { color: #fff; }
+  .livebar .go { display: none; }
+  .livebar .wrap::after { content: "→"; margin-left: auto; padding-left: 6px; color: var(--accent); }
+  .livebar.on .wrap::after { color: #fff; }
+
+  .hero .wrap { padding-block: 28px 32px; gap: 24px; }
+  h1 { font-size: clamp(56px, 19vw, 84px); margin: 12px 0 16px; }
+  .lede { font-size: 16.5px; margin-bottom: 22px; }
+  .ctas .btn { flex: 1 1 auto; justify-content: center; }
+  .networks { margin-top: 24px; gap: 6px 16px; }
+  .networks span { font-size: 17px; }
+  .meter-head, .bars, .scale { display: none; }
+  .meter { padding: 14px 16px; }
+  .stats { border-top: 0; margin-top: 0; padding-top: 0; }
+
+  .sec { padding-block: 44px; }
+  .sec-head { margin-bottom: 22px; }
+  h2 { font-size: clamp(36px, 11vw, 48px); }
+  .feature { margin-bottom: 24px; }
+  .chip { padding: 7px 11px; font-size: 11px; }
+  .filters { display: block; width: 100%; min-width: 0; }
+  .filters .chip-row + .chip-row { margin-top: 8px; }
+  .chip-row { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + 32px); box-sizing: border-box; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .chip-row::-webkit-scrollbar { display: none; }
+  .chip { flex: none; }
+
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .ep { gap: 7px; }
+  .ep h4 { font-size: 16px; line-height: 1.1; }
+  .ep .meta { font-size: 10px; letter-spacing: .04em; }
+  .ep .meta .sport { display: none; }
+  .ep .credit { font-size: 9.5px; padding: 3px 6px; letter-spacing: .06em; }
+  .ep .tc { font-size: 10.5px; right: 6px; bottom: 6px; }
+  .play { display: none; }
+
+  .articles { grid-template-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .art { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 14px; row-gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .art .thumb { grid-row: 1 / 4; aspect-ratio: 4/3; align-self: start; }
+  .art .thumb.cover span { font-size: 18px; padding: 6px; }
+  .art .meta { font-size: 10px; letter-spacing: .04em; }
+  .art h4 { font-size: 18px; }
+  .art p { display: none; }
+
+  .pod iframe { height: 232px; }
+  .pep { padding: 14px; }
+  .pep h4 { font-size: 20px; }
+
+  .more { display: flex; width: 100%; justify-content: center; margin-top: 20px; padding: 14px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 3px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+  .more:hover { border-color: var(--accent); }
+  #grid.clip > .ep:nth-child(n+9), #articles.clip > .art:nth-child(n+7), #podGrid.clip > .pep:nth-child(n+5), .posts.clip > :nth-child(n+3) { display: none; }
+
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line); padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; text-decoration: none; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .tabbar a svg { width: 23px; height: 23px; }
+  .tabbar a.live { color: var(--accent); }
+  .tabbar a.here { color: var(--fg); }
+  .player { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+}
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
@@ -552,6 +629,13 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   </div>
 </div>
 
+<nav class="tabbar" aria-label="Quick links">
+  <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>Watch</a>
+  <a href="#podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
+  <a href="#writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Read</a>
+  <a class="live" href="live/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg>Live</a>
+  <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Contact</a>
+</nav>
 <script src="data/articles.js?v=20261201c"></script>
 <script src="data/live.js?v=2"></script>
 <script>
@@ -577,6 +661,13 @@ const EPISODES = [
     thumb: "https://i.vimeocdn.com/video/2229083808-d07dc9324f27885e9e4b71d2d59451c29c9e97dc03c3f3e21b97a032f0b8b1ca-d_640x360?region=us",
     blurb: "With Penn State 22nd in ESPN's power rankings and riding three straight wins, I break down what to watch for against Rutgers at Beaver Stadium." },
   { id: "aivsIZRNsKE", show: "Penn State Student Media", date: "2026-11-20", title: "After the Whistle", sport: "football", dur: 1200, role: "Reporter" },
+  { id: "2ZBSY-T-epc", show: "Ripken Report", date: "2026-08-04", title: "Championship Episode", sport: "baseball", dur: 1257, role: "Host & Editor" },
+  { id: "regi6n7u74U", show: "Ripken Report", date: "2026-07-30", title: "Playoff Edition", sport: "baseball", dur: 2320, role: "Host & Editor" },
+  { id: "pZTUFLQqWj8", show: "Ripken Report", date: "2026-07-09", title: "All-Star Game Edition", sport: "baseball", dur: 2153, role: "Host & Editor" },
+  { id: "Z8MMQ7c-pwA", show: "Ripken Report", date: "2026-06-30", title: "Episode 4", sport: "baseball", dur: 1059, role: "Host & Editor" },
+  { id: "B5OgpMTGcyE", show: "Ripken Report", date: "2026-06-23", title: "Episode 3", sport: "baseball", dur: 777, role: "Host & Editor" },
+  { id: "nC9wQ1Qd3AA", show: "Ripken Report", date: "2026-06-16", title: "Episode 2", sport: "baseball", dur: 598, role: "Host & Editor" },
+  { id: "egbSweik3JA", show: "Ripken Report", date: "2026-06-09", title: "Episode 1", sport: "baseball", dur: 798, role: "Host & Editor" },
   { id: "yQ5kiwAt4zM", show: "Penn State Sports Night", date: "2026-03-31", title: "Way Too Early MLB Overreactions", sport: "baseball", dur: 680, role: "Host" },
   { id: "ecud2vYxBdA", show: "Penn State Sports Night", date: "2026-02-18", title: "2026 PGA Tour Season Update", sport: "golf", dur: 676, role: "Analyst" },
   { id: "V9JTeCvMKqw", show: "Penn State Sports Night", date: "2025-09-23", title: "MLB Playoff Preview & Predictions", sport: "baseball", dur: 527, role: "Host" },
@@ -596,7 +687,7 @@ const EPISODES = [
   { id: "Ull44HR0_jM", date: "2024-12-10", title: "Hockey · Fall Finale", sport: "hockey", dur: 1914 },
 ];
 const SPORTS = { all: "All sports", football: "Football", hockey: "Hockey", baseball: "Baseball", golf: "Golf", clips: "Clips", other: "Other" };
-const SHOWS = ["All shows", "360 Sports", "Penn State Sports Night", "Penn State Student Media"];
+const SHOWS = ["All shows", "360 Sports", "Ripken Report", "Penn State Sports Night", "Penn State Student Media"];
 
 const fmtTC = s => { const m = Math.floor(s / 60), r = s % 60; return `${String(m).padStart(2,"0")}:${String(r).padStart(2,"0")}`; };
 const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
@@ -632,6 +723,21 @@ const showCounts = eps.reduce((c, e) => (c[show(e)] = (c[show(e)] || 0) + 1, c),
 if (!counts[current]) current = "all";
 if (!showCounts[curShow]) curShow = "All shows";
 
+// Phone layout: show the first few of each list with a "Show all" button
+function clipList(id, n, noun) {
+  const box = document.getElementById(id); if (!box) return;
+  let btn = box.nextElementSibling && box.nextElementSibling.classList.contains("more") ? box.nextElementSibling : null;
+  if (!btn) {
+    btn = document.createElement("button"); btn.type = "button"; btn.className = "more";
+    btn.addEventListener("click", () => { box.classList.remove("clip"); btn.hidden = true; box.dataset.open = "1"; });
+    box.after(btn);
+  }
+  const total = box.children.length;
+  const open = box.dataset.open === "1";
+  box.classList.toggle("clip", !open && total > n);
+  btn.hidden = open || total <= n;
+  btn.textContent = `Show all ${total} ${noun}`;
+}
 function renderFilters() {
   filters.innerHTML = `<div class="chip-row">${SHOWS.filter(k => showCounts[k]).map(k =>
     `<button class="chip" type="button" data-show="${esc(k)}" aria-pressed="${k === curShow}">${esc(k.replace("Penn State ", ""))}<small>${showCounts[k]}</small></button>`).join("")}</div>
@@ -647,11 +753,13 @@ function renderGrid() {
       <h4>${esc(show(e))} · ${esc(e.title)}</h4>
       ${e.role ? `<span class="credit">Credit · ${esc(e.role)}</span>` : ""}
     </a>`).join("") || `<p class="empty">Nothing here yet.</p>`;
+  clipList("grid", 8, "videos");
 }
 filters.addEventListener("click", ev => {
   const b = ev.target.closest(".chip"); if (!b) return;
   if (b.dataset.show) curShow = b.dataset.show; else current = b.dataset.k;
   try { localStorage.setItem("jg-filter", current); localStorage.setItem("jg-show", curShow); } catch (e) {}
+  delete grid.dataset.open;
   renderFilters(); renderGrid();
 });
 renderFilters(); renderGrid();
@@ -753,6 +861,7 @@ document.getElementById("xPosts").innerHTML = X_POSTS.map(u =>
   `<blockquote class="twitter-tweet" data-theme="dark" data-dnt="true"><a href="${esc(u.replace("x.com", "twitter.com"))}"></a></blockquote>`).join("");
 document.getElementById("igPosts").innerHTML = IG_POSTS.map(u =>
   `<blockquote class="instagram-media" data-instgrm-permalink="${esc(u)}" data-instgrm-version="14" style="background:#fff;border:0;border-radius:4px;width:100%;max-width:400px"><a href="${esc(u)}"></a></blockquote>`).join("");
+clipList("podGrid", 4, "episodes"); clipList("articles", 6, "articles"); clipList("xPosts", 2, "posts"); clipList("igPosts", 2, "posts");
 if (X_POSTS.length) loadScript("https://platform.twitter.com/widgets.js");
 if (IG_POSTS.length) loadScript("https://www.instagram.com/embed.js");
 

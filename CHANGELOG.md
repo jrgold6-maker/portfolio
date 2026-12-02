@@ -104,3 +104,6 @@
 
 ## v23 (2026-12-02)
 - "How to watch / How to listen" in the live banner, the "Listen Live" menu link and the phone tab bar's Live button now open the Live page in a new tab, so visitors can switch back and forth. During a YouTube show, "Watch now" still jumps to the player on the same page.
+
+## v24 (2026-12-02)
+- Every live-event link now opens the Live page in a new tab, including "Watch now" / "Listen now" during a show. The homepage video player for YouTube shows stays where it is.

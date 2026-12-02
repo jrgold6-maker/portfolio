@@ -721,9 +721,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       document.getElementById("onairK").textContent = s.live ? "Live now" : "Starting soon";
       document.getElementById("onairT").textContent = s.title;
       document.getElementById("onairLink").href = s.watchUrl || `https://www.youtube.com/channel/${s.youtube}/live`;
-      bar.href = "#onair"; bar.removeAttribute("target");
       if (!fr.firstChild) fr.innerHTML = `<iframe src="${window.liveVideoSrc(s.youtube, s.video)}" title="${s.title.replace(/"/g, "")} live video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
-    } else { fr.innerHTML = ""; bar.href = "live/"; bar.target = "_blank"; }
+    } else { fr.innerHTML = ""; }
   }
   render(); setInterval(render, 30000);
 })();

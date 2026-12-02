@@ -1,0 +1,10 @@
+{
+  "name": "Jacob Gold Live",
+  "short_name": "Jacob Live",
+  "start_url": "/live/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0b1220",
+  "icons": [{ "src": "/img/icon.jpg", "sizes": "180x180", "type": "image/jpeg" }]
+}

@@ -107,3 +107,7 @@
 
 ## v24 (2026-12-02)
 - Every live-event link now opens the Live page in a new tab, including "Watch now" / "Listen now" during a show. The homepage video player for YouTube shows stays where it is.
+
+## v25 (2026-12-02)
+- Phone and browser alerts (OneSignal, app c6e3971d…): "🔔 Get alerts" button on the homepage hero and a large "Get an alert before Jacob goes live" box on the Live page. Tapping it asks permission and subscribes; tapping again offers to turn alerts off. iPhone/iPad visitors get simple Add to Home Screen steps first (Apple requires it for web alerts).
+- Added OneSignalSDKWorker.js, data/alerts.js, and web app manifests (Home Screen names "Jgold Media" and "Jacob Live", JG icon).

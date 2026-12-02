@@ -17,6 +17,8 @@
 <meta name="twitter:image" content="https://jgoldmedia.com/img/og-logo.jpg">
 <link rel="icon" href="img/icon.jpg">
 <link rel="apple-touch-icon" href="img/icon.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Jgold Media">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -78,6 +80,13 @@ nav a.live { color: var(--accent); }
 .onair-head h2 { font-size: clamp(30px, 5vw, 44px); }
 .onair-head a { font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
 .onair .frame { max-width: 960px; width: 100%; }
+
+/* Alerts */
+.btn.alerts { cursor: pointer; background: transparent; color: var(--fg); font: inherit; font-family: var(--mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.btn.alerts.alerts-on { border-color: #3fbf7f; color: #3fbf7f; }
+.alerts-help { margin-top: 16px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 3px; padding: 14px 16px; font-size: 15px; max-width: 52ch; }
+.alerts-help ol { margin: 8px 0; padding-left: 20px; }
+.alerts-help p { margin: 0; color: var(--muted); }
 
 /* Hero */
 .hero .wrap { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(48px, 9vw, 104px) clamp(40px, 6vw, 72px); }
@@ -406,6 +415,12 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <div class="ctas">
           <a class="btn primary" href="#work">Watch the work</a>
           <a class="btn" href="#contact">Get in touch</a>
+          <button class="btn alerts" type="button" data-alerts>🔔 <span data-alerts-label>Get alerts</span></button>
+        </div>
+        <div class="alerts-help" data-alerts-help hidden>
+          <b>On an iPhone or iPad, one quick step first:</b>
+          <ol><li>Tap the <strong>Share</strong> button (the square with an arrow) in Safari.</li><li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li><li>Open <strong>Jgold Media</strong> from your Home Screen and tap <strong>Get alerts</strong> there.</li></ol>
+          <p>You'll get a notice 30 minutes before each live show and when Jacob posts new work.</p>
         </div>
         <div class="networks"><small>Credits include</small><span>CBS Sports</span><span>ESPN</span><span>CommRadio</span><span>360 Sports</span><span>PSN</span><span>Ripken League</span></div>
       </div>
@@ -701,6 +716,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 </nav>
 <script src="data/articles.js?v=20261201c"></script>
 <script src="data/live.js?v=3"></script>
+<script src="data/alerts.js?v=1"></script>
 <script>
 // Live headline: next (or current) live show from data/live.js
 (function () {

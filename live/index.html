@@ -11,6 +11,8 @@
 <meta name="theme-color" content="#0b1220">
 <link rel="icon" href="../img/icon.jpg">
 <link rel="apple-touch-icon" href="../img/icon.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Jacob Live">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -82,6 +84,13 @@ ol.steps li::before { content: counter(s); width: 56px; height: 56px; border-rad
 .week p { margin: 0; }
 .week .show { font-size: 32px; margin: 0 0 4px; }
 
+.alerts-box { margin-top: 40px; border: 3px solid var(--navy); border-radius: 18px; padding: clamp(22px, 5vw, 32px); }
+.alerts-box h2 { margin-top: 0; }
+.alerts-box p { margin: 0 0 8px; }
+.listen.alertbtn { background: var(--navy); color: #fff; border-color: var(--navy); margin-top: 14px; font-family: inherit; cursor: pointer; }
+.listen.alertbtn:hover { background: #1c2740; }
+.listen.alertbtn.alerts-on { background: #1d7a4a; border-color: #1d7a4a; }
+.ios-steps { margin-top: 18px; background: var(--panel); border-radius: 14px; padding: 16px 18px; }
 ul.list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); }
 ul.list li { padding: 16px 0; border-bottom: 2px solid var(--line); display: grid; gap: 2px; }
 ul.list .d { font-weight: 700; font-size: 24px; }
@@ -121,6 +130,21 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     </details>
   </section>
 
+  <section class="alerts-box">
+    <h2>Get an alert before Jacob goes live</h2>
+    <p>Get a notice on your phone or computer 30 minutes before each show, and when Jacob posts something new.</p>
+    <button class="listen alertbtn" type="button" data-alerts>🔔 <span data-alerts-label>Get alerts</span></button>
+    <div class="ios-steps" data-alerts-help hidden>
+      <p><strong>On an iPhone or iPad, do this first:</strong></p>
+      <ol class="steps">
+        <li><span>Tap the <strong>Share</strong> button (the square with an arrow) at the bottom of Safari.</span></li>
+        <li><span>Tap <strong>Add to Home Screen</strong>, then tap <strong>Add</strong>.</span></li>
+        <li><span>Open <strong>Jacob Live</strong> from your Home Screen and tap <strong>Get alerts</strong> there.</span></li>
+      </ol>
+    </div>
+    <p class="small">You can turn alerts off any time by tapping the same button.</p>
+  </section>
+
   <h2>How to listen</h2>
   <ol class="steps">
     <li>Press the big yellow button above.</li>
@@ -143,6 +167,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 <footer class="wrap">All times are Eastern time (State College, PA). This page updates by itself.</footer>
 
 <script src="../data/live.js?v=3"></script>
+<script src="../data/alerts.js?v=1"></script>
 <script>
 (function () {
   const L = window.LIVE, F = window.liveFmt, $ = id => document.getElementById(id);

@@ -1,0 +1,10 @@
+{
+  "name": "Jgold Media",
+  "short_name": "Jgold Media",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [{ "src": "/img/icon.jpg", "sizes": "180x180", "type": "image/jpeg" }]
+}

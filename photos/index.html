@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Photos — Jacob Gold</title>
+<meta name="description" content="Photos from Jacob Gold's experiences at CBS Sports, ESPN, CommRadio and more, plus his sports photography.">
+<meta property="og:title" content="Photos — Jacob Gold">
+<meta property="og:description" content="Behind the scenes at CBS Sports, ESPN, CommRadio and more, plus Jacob's sports photography.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../img/icon.jpg">
+<link rel="apple-touch-icon" href="../img/icon.jpg">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Jgold Media">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #0b1220; --panel: #111a2c; --panel2: #162238; --line: #22304a; --fg: #e8edf6; --muted: #8d9bb4; --accent: #f2b33d;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; }
+.top a { text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top a:hover { color: var(--fg); }
+.top b { font-family: var(--display); font-size: 21px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 10vw, 88px); line-height: .9; margin: 28px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 22px; max-width: 640px; }
+.tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 26px; padding: 0 16px 4px; scrollbar-width: none; position: sticky; top: 0; z-index: 5; background: var(--bg); padding-block: 10px; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { flex: none; background: none; border: 1px solid var(--line); color: var(--muted); border-radius: 999px; padding: 9px 15px; cursor: pointer; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.tab span { opacity: .7; margin-left: 4px; }
+.tab:hover { color: var(--fg); }
+.tab[aria-current="true"] { background: var(--accent); color: #1a1204; border-color: var(--accent); font-weight: 500; }
+.album { margin: 0 0 48px; scroll-margin-top: 70px; }
+.album-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.album-head h2 { font-family: var(--display); font-size: clamp(28px, 5vw, 40px); text-transform: uppercase; line-height: 1; margin: 0; }
+.album-head p { margin: 4px 0 0; color: var(--muted); font-size: 14.5px; }
+.album-head a { flex: none; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.grid { columns: 3 260px; column-gap: 12px; }
+.ph { display: block; width: 100%; margin: 0 0 12px; padding: 0; border: 0; background: var(--panel); border-radius: 6px; overflow: hidden; cursor: zoom-in; break-inside: avoid; position: relative; }
+.ph img { display: block; width: 100%; height: auto; transition: transform .35s, opacity .35s; }
+.ph:hover img { transform: scale(1.03); }
+.ph figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px; text-align: left; font-size: 13.5px; line-height: 1.35; background: linear-gradient(transparent, rgba(4,7,14,.85)); opacity: 0; transition: opacity .25s; }
+.ph:hover figcaption, .ph:focus-visible figcaption { opacity: 1; }
+@media (hover: none) { .ph figcaption { display: none; } }
+@media (max-width: 640px) { .grid { columns: 2; column-gap: 8px; } .ph { margin-bottom: 8px; border-radius: 4px; } }
+.empty { background: var(--panel); border: 1px dashed var(--line); border-radius: 8px; padding: 40px 20px; text-align: center; color: var(--muted); margin-bottom: 48px; }
+.empty b { display: block; font-family: var(--display); font-size: 30px; text-transform: uppercase; color: var(--fg); margin-bottom: 6px; }
+/* Lightbox */
+.lb { position: fixed; inset: 0; z-index: 50; background: rgba(4,7,14,.96); display: grid; grid-template-rows: auto 1fr auto; }
+.lb-top { display: flex; justify-content: space-between; align-items: center; padding: max(10px, env(safe-area-inset-top, 0px)) 14px 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lb-x { background: none; border: 0; font-size: 34px; line-height: 1; cursor: pointer; padding: 4px 8px; color: var(--fg); }
+.lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; touch-action: pan-y; }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; }
+.lb-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--line); background: rgba(11,18,32,.7); cursor: pointer; font-size: 26px; display: grid; place-items: center; }
+.lb-nav:hover { border-color: var(--accent); }
+.lb-prev { left: 14px; } .lb-next { right: 14px; }
+@media (max-width: 640px) { .lb-nav { display: none; } }
+.lb-cap { padding: 12px 18px calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 820px; margin: 0 auto; width: 100%; text-align: center; }
+.lb-cap p { margin: 0 0 4px; font-size: 16px; }
+.lb-cap small { font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
+footer a { color: var(--fg); }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><b>Jacob Gold</b><a href="../index.html">← Portfolio</a></div></div>
+<main class="wrap">
+  <h1>Photos</h1>
+  <p class="lede">Behind the scenes from the places I've worked, and photos I've taken at games over the years.</p>
+  <nav class="tabs" id="tabs" aria-label="Albums"></nav>
+  <div id="view"></div>
+</main>
+<footer class="wrap">Photos by Jacob Gold unless noted. Please ask before using them. <a href="../index.html#contact">Contact Jacob</a> · <a href="../index.html">See the portfolio</a></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <div class="lb-top"><span id="lbCount"></span><button class="lb-x" id="lbX" type="button" aria-label="Close">×</button></div>
+  <div class="lb-stage" id="lbStage">
+    <img id="lbImg" alt="">
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">‹</button>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">›</button>
+  </div>
+  <div class="lb-cap"><p id="lbCap"></p><small id="lbMeta"></small></div>
+</div>
+
+<script src="../data/photos.js?v=1"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const ALBUMS = (window.PHOTO_ALBUMS || []).map(a => ({ ...a, photos: (window.PHOTOS || []).filter(p => p.album === a.id) })).filter(a => a.photos.length);
+  const src = p => `../img/photos/${p.album}/${p.file}`, thumb = p => `../img/photos/${p.album}/t/${p.file}`;
+  const fmt = d => { if (!d) return ""; const [y, m] = d.split("-"); return m ? new Date(+y, +m - 1, 1).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : y; };
+  const album = id => ALBUMS.find(a => a.id === id);
+  const total = ALBUMS.reduce((n, a) => n + a.photos.length, 0);
+  let current = [];   // photos in the open view, in order, for the lightbox
+
+  function tile(p) {
+    const i = current.push(p) - 1;
+    return `<button class="ph" type="button" data-i="${i}"><img src="${thumb(p)}" alt="${esc(p.caption)}" width="${p.w || ""}" height="${p.h || ""}" loading="lazy" decoding="async">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</button>`;
+  }
+  function section(a, limit) {
+    const list = limit ? a.photos.slice(0, limit) : a.photos;
+    return `<section class="album" id="a-${a.id}"><div class="album-head"><div><h2>${esc(a.title)}</h2><p>${esc(a.sub)} · ${a.photos.length} photo${a.photos.length === 1 ? "" : "s"}</p></div>${limit && a.photos.length > limit ? `<a href="#${a.id}">See all ${a.photos.length} →</a>` : ""}</div><div class="grid">${list.map(tile).join("")}</div></section>`;
+  }
+  function render() {
+    const [id, n] = location.hash.slice(1).split("/");
+    const a = album(id);
+    $("tabs").innerHTML = `<a class="tab" href="#all" aria-current="${!a}">All<span>${total}</span></a>` + ALBUMS.map(x => `<a class="tab" href="#${x.id}" aria-current="${a === x}">${esc(x.title)}<span>${x.photos.length}</span></a>`).join("");
+    current = [];
+    if (!ALBUMS.length) { $("view").innerHTML = `<div class="empty"><b>Photos coming soon</b>Jacob is picking his favorites from CBS Sports, ESPN, CommRadio and years of games.</div>`; return; }
+    $("view").innerHTML = a ? section(a) : ALBUMS.map(x => section(x, 6)).join("");
+    const on = $("tabs").querySelector('[aria-current="true"]'); on && on.scrollIntoView({ block: "nearest", inline: "center" });
+    if (n !== undefined && current[+n - 1]) open(+n - 1);
+  }
+
+  // Lightbox
+  let at = 0;
+  function show() {
+    const p = current[at], a = album(p.album);
+    $("lbImg").src = src(p); $("lbImg").alt = p.caption || a.title;
+    $("lbCap").textContent = p.caption || ""; $("lbCap").hidden = !p.caption;
+    $("lbMeta").textContent = [a.title, fmt(p.date), p.credit].filter(Boolean).join(" · ");
+    $("lbCount").textContent = `${at + 1} / ${current.length}`;
+    [current[at + 1], current[at - 1]].forEach(q => { if (q) new Image().src = src(q); });
+  }
+  function open(i) { at = i; $("lb").hidden = false; document.body.style.overflow = "hidden"; show(); $("lbX").focus(); }
+  function close() { $("lb").hidden = true; document.body.style.overflow = ""; const b = document.querySelector(`.ph[data-i="${at}"]`); b && b.focus(); }
+  const step = d => { at = (at + d + current.length) % current.length; show(); };
+  $("view").addEventListener("click", e => { const b = e.target.closest(".ph"); if (b) open(+b.dataset.i); });
+  $("lbX").onclick = close; $("lbPrev").onclick = () => step(-1); $("lbNext").onclick = () => step(1);
+  $("lbStage").addEventListener("click", e => { if (e.target === $("lbStage")) close(); });
+  document.addEventListener("keydown", e => { if ($("lb").hidden) return; if (e.key === "Escape") close(); if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+  let x0 = null;
+  $("lbStage").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+  $("lbStage").addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) step(dx < 0 ? 1 : -1); });
+
+  window.addEventListener("hashchange", () => { if (!$("lb").hidden) close(); render(); window.scrollTo({ top: 0 }); });
+  render();
+})();
+</script>
+<script src="../data/install.js?v=1"></script>
+</body>
+</html>

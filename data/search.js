@@ -53,6 +53,10 @@
   [["Know Jacob? trivia", "know", "game quiz trivia about jacob career"], ["Daily Sports Trivia", "daily", "game quiz trivia daily sports questions streak"],
    ["Headline Scramble", "scramble", "game word puzzle scramble headlines"], ["CFP Pick'em", "bracket", "game college football playoff bracket picks pickem predictions"]]
     .forEach(([t, id, words]) => add({ type: "Game", title: t, sub: "Play on jgoldmedia.com", text: words + " play", href: "play/#" + id }));
+  (window.PHOTO_ALBUMS || []).forEach(a => {
+    const ps = (window.PHOTOS || []).filter(p => p.album === a.id); if (!ps.length) return;
+    add({ type: "Photos", title: `Photos · ${a.title}`, sub: `${a.sub} · ${ps.length} photo${ps.length === 1 ? "" : "s"}`, text: "photos pictures gallery " + ps.map(p => p.caption).join(" "), href: "photos/#" + a.id });
+  });
   add({ type: "Page", title: "Listen Live", sub: "Live shows, schedule and alerts", text: "live listen watch radio alerts notifications schedule", href: "live/", newTab: true });
 
   function jump(id) { close(); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
@@ -71,8 +75,8 @@
   }
 
   // ---- Search ----
-  const ORDER = ["Live", "Video", "Podcast", "Article", "Game", "Experience", "Page"];
-  const LABEL = { Live: "Live shows", Video: "Videos", Podcast: "Podcasts", Article: "Articles", Experience: "Experience", Game: "Games", Page: "On this site" };
+  const ORDER = ["Live", "Video", "Podcast", "Article", "Photos", "Game", "Experience", "Page"];
+  const LABEL = { Live: "Live shows", Video: "Videos", Podcast: "Podcasts", Article: "Articles", Experience: "Experience", Game: "Games", Photos: "Photos", Page: "On this site" };
   function snippet(o, words) {
     if (!o.full) return "";
     const i = Math.min(...words.map(w => { const k = o.full.indexOf(w); return k < 0 ? Infinity : k; }));

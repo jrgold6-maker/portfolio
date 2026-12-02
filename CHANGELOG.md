@@ -137,3 +137,6 @@
 - Add to Home Screen tutorial for first-time phone visitors: a picture-by-picture guide that slides up from the bottom a few seconds after someone opens the site on a phone (once every 14 days if they tap "Maybe later"). Steps match the phone and browser: iPhone Safari, iPhone Chrome/Edge/Firefox, Android, and the in-app browsers inside Instagram, X, TikTok and others (it tells people to open in Safari or Chrome first). Every guide ends with "Open from your Home Screen" and "Tap Get alerts, then Allow".
 - New shareable page jgoldmedia.com/app with the same steps plus iPhone / Android buttons, so it can be texted to family.
 - On iPhone, tapping "Get alerts" in a regular browser tab now opens the guide (Apple only allows alerts from the Home Screen app). "Show me step by step" links added under the alert help on the homepage and Live page, and an "Add to Home Screen" link in the footer.
+
+## v32 (2026-12-02)
+- Games are easier to reach: the phone tab bar at the bottom now has a Play tab (game controller icon) between Read and Live that jumps straight to the games section. The Play link in the top menu now jumps to the games section too, and stays visible on tablets and smaller laptops (it used to hide below 900px wide).

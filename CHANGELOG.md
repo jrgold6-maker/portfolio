@@ -93,3 +93,7 @@
 ## v20 (2026-12-02)
 - Added 7 Ripken Report episodes (Cal Ripken Sr. Collegiate Baseball League, summer 2026) as their own show filter, credited Host & Editor: Episodes 1–4, All-Star Game Edition, Playoff Edition and Championship Episode.
 - Phone layout (iPhone and other phone-size screens, chosen automatically by screen width): bottom tab bar (Watch, Listen, Read, Live, Contact), one-line live banner, header no longer pinned, shorter hero, two-column video grid, compact article list, swipeable filter rows, and "Show all" buttons for videos (8), podcasts (4), articles (6) and social posts (2). The phone page is about 60% shorter. Desktop is unchanged.
+
+## v21 (2026-12-02)
+- Link previews now show the Jgold Media logo (1200×630, img/og-logo.jpg) instead of a 360 Sports thumbnail, on the homepage, Live page and articles without their own photo. The JG mark is the browser-tab and home-screen icon (img/icon.jpg) on every page.
+- Contact: phone number and email removed from the site. New contact form (Web3Forms) asks for name (optional), email and/or phone (at least one required), an optional reason and an optional message, and emails the details to Jacob. Includes a spam honeypot; replies go straight to the sender's email when given.

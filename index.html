@@ -8,7 +8,15 @@
 <meta property="og:title" content="Jacob Gold — Sports Broadcaster">
 <meta property="og:description" content="On-air host, reporter and producer. Episodes, clips and experience.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://i.ytimg.com/vi/1eycnehn6uc/maxresdefault.jpg">
+<meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jgold Media logo">
+<meta property="og:url" content="https://jgoldmedia.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<link rel="icon" href="img/icon.jpg">
+<link rel="apple-touch-icon" href="img/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -251,6 +259,22 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   nav li.opt { display: none; }
   .bars { height: 120px; }
 }
+/* Contact form */
+.cform { display: grid; gap: 14px; }
+.cform label { display: grid; gap: 6px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cform .opt { text-transform: none; letter-spacing: 0; opacity: .75; }
+.cform input, .cform select, .cform textarea { font-size: 16px; line-height: 1.4; font-family: var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 3px; padding: 11px 12px; width: 100%; min-width: 0; letter-spacing: normal; text-transform: none; }
+.cform textarea { resize: vertical; min-height: 96px; }
+.cform input:focus, .cform select:focus, .cform textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.cform .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.cform .hint { margin: -4px 0 0; font-size: 13.5px; color: var(--muted); }
+.cform .hint.err, .cform-status.err { color: #ff7b7f; }
+.cform-status { margin: 0; font-size: 15px; min-height: 1.4em; }
+.cform-status.ok { color: #3fbf7f; }
+.cform .btn { justify-content: center; cursor: pointer; border: 0; }
+.cform .btn[disabled] { opacity: .6; cursor: wait; }
+.cform .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 420px) { .cform .pair { grid-template-columns: minmax(0, 1fr); } }
 /* ---------- Phone layout (iPhone and other phone-size screens) ---------- */
 .more { display: none; }
 .tabbar { display: none; }
@@ -603,9 +627,33 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <p class="eyebrow" style="margin:0">That's a wrap</p>
         <h3>Let's work together</h3>
         <p>Seeking a Summer 2027 sports media internship.</p>
+        <form class="cform" id="cform" novalidate>
+          <input type="hidden" name="access_key" value="ebeeaaa7-c39b-4f48-b1dd-8288b237bbeb">
+          <input type="hidden" name="subject" value="New message from jgoldmedia.com">
+          <input type="hidden" name="from_name" value="jgoldmedia.com contact form">
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label><span>Your name <span class="opt">(optional)</span></span><input name="name" type="text" autocomplete="name" maxlength="100"></label>
+          <div class="pair">
+            <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" maxlength="200"></label>
+            <label><span>Phone</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></label>
+          </div>
+          <p class="hint" id="cformHint">Leave an email or a phone number (or both) so Jacob can get back to you.</p>
+          <label><span>Reason <span class="opt">(optional)</span></span>
+            <select name="reason">
+              <option value="">Choose one…</option>
+              <option>Job or internship</option>
+              <option>Media or interview request</option>
+              <option>Booking (host, announcer, emcee)</option>
+              <option>Collaboration</option>
+              <option>Just saying hi</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label><span>Message <span class="opt">(optional)</span></span><textarea name="message" rows="4" maxlength="3000"></textarea></label>
+          <button class="btn primary" type="submit" id="cformBtn">Send message</button>
+          <p class="cform-status" id="cformStatus" role="status" aria-live="polite"></p>
+        </form>
         <div class="contact-list">
-          <div class="contact-row"><div><small>Email</small><a href="mailto:JRG6474@psu.edu">JRG6474@psu.edu</a></div><button class="copy" type="button" data-copy="JRG6474@psu.edu">Copy</button></div>
-          <div class="contact-row"><div><small>Phone</small><a href="tel:+12022719953">(202) 271-9953</a></div><button class="copy" type="button" data-copy="202-271-9953">Copy</button></div>
           <div class="contact-row"><div><small>LinkedIn</small><a href="https://www.linkedin.com/in/jacob-gold-746140299" target="_blank" rel="noopener">jacob-gold-746140299 ↗</a></div></div>
           <div class="contact-row"><div><small>X</small><a href="https://x.com/jgoldofficial" target="_blank" rel="noopener">@jgoldofficial ↗</a></div></div>
           <div class="contact-row"><div><small>Instagram</small><a href="https://www.instagram.com/jacobgold.official/" target="_blank" rel="noopener">@jacobgold.official ↗</a></div></div>
@@ -864,6 +912,34 @@ document.getElementById("igPosts").innerHTML = IG_POSTS.map(u =>
 clipList("podGrid", 4, "episodes"); clipList("articles", 6, "articles"); clipList("xPosts", 2, "posts"); clipList("igPosts", 2, "posts");
 if (X_POSTS.length) loadScript("https://platform.twitter.com/widgets.js");
 if (IG_POSTS.length) loadScript("https://www.instagram.com/embed.js");
+
+// Contact form → Web3Forms → emails Jacob
+(function () {
+  const f = document.getElementById("cform"); if (!f) return;
+  const hint = document.getElementById("cformHint"), st = document.getElementById("cformStatus"), btn = document.getElementById("cformBtn");
+  f.addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = f.email.value.trim(), phone = f.phone.value.trim();
+    st.className = "cform-status"; st.textContent = "";
+    if (!email && !phone) { hint.classList.add("err"); hint.textContent = "Please add an email or a phone number so Jacob can reply."; f.email.focus(); return; }
+    if (email && !f.email.checkValidity()) { hint.classList.add("err"); hint.textContent = "That email address doesn't look right."; f.email.focus(); return; }
+    if (phone && phone.replace(/\D/g, "").length < 7) { hint.classList.add("err"); hint.textContent = "That phone number looks too short."; f.phone.focus(); return; }
+    hint.classList.remove("err"); hint.textContent = "Leave an email or a phone number (or both) so Jacob can get back to you.";
+    const data = Object.fromEntries(new FormData(f));
+    if (!data.botcheck) delete data.botcheck;
+    if (data.reason) data.subject = `New message from jgoldmedia.com: ${data.reason}`;
+    if (email) data.replyto = email;
+    btn.disabled = true; btn.textContent = "Sending…";
+    try {
+      const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || j.success === false) throw new Error(j.message || "Send failed");
+      f.reset(); st.classList.add("ok"); st.textContent = "Thanks! Your message is on its way. Jacob will get back to you soon.";
+    } catch (e) {
+      st.classList.add("err"); st.textContent = "Sorry, that didn't send. Please try again, or reach Jacob on LinkedIn below.";
+    } finally { btn.disabled = false; btn.textContent = "Send message"; }
+  });
+})();
 
 // Copy buttons
 document.addEventListener("click", ev => {

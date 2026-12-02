@@ -85,3 +85,7 @@
 - The Listen Live button now plays CommRadio's live stream right on the page (the same StreamGuys stream CommRadio's SGPlayer uses). Press once to play, again to stop. The show name shows on phone lock screens.
 - CommRadio's own SGPlayer is embedded underneath as a backup ("No sound? Use CommRadio's own player instead"). It opens by itself if the stream can't start.
 - How-to-listen steps updated to match.
+
+## v19 (2026-12-02)
+- Custom domain: the site now lives at https://jgoldmedia.com (CNAME file + GitHub Pages custom domain). Old jrgold6-maker.github.io/portfolio links redirect automatically.
+- Share images and the Live page address updated to jgoldmedia.com (jgoldmedia.com/live).

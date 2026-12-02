@@ -20,15 +20,17 @@ window.LIVE = {
       note: "Jacob's sports talk podcast, live on CommRadio",
       pastUrl: "https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0", skip: [],
       specials: {
-        "2026-12-07": { title: "Bench Banter with Harry Lyles Jr.", guest: "Harry Lyles Jr.", note: "Special guest Harry Lyles Jr. breaks down the College Football Playoff bracket" }
+        "2026-12-07": { title: "Bench Banter with Harry Lyles Jr.", guest: "Harry Lyles Jr.", note: "Special guest ESPN's Harry Lyles Jr. breaks down the College Football Playoff bracket" }
       } }
   ],
 
   promos: [
     { from: "2026-12-01T00:00", until: "2026-12-07T11:00",
       kicker: "Special guest · Monday, Dec 7",
-      headline: "Harry Lyles Jr. joins Bench Banter",
-      text: "The College Football Playoff bracket drops Sunday. Monday morning, Harry Lyles Jr. joins Jacob to break it all down: who got in, who got snubbed and who can win it all.",
+      headline: "ESPN's Harry Lyles Jr. joins Bench Banter",
+      text: "The College Football Playoff bracket drops Sunday. Monday morning, Harry Lyles Jr., ESPN.com staff writer and longtime co-host of Countdown to GameDay, joins Jacob to break it all down: who got in, who got snubbed and who can win it all.",
+      img: "/img/guests/harry-lyles-jr.jpg", imgAlt: "Harry Lyles Jr.", imgCredit: "Photo: ESPN Images",
+      link: "https://x.com/harrylylesjr", linkText: "Follow Harry on X",
       when: "Monday, Dec 7 · 10–11 AM ET · Live on CommRadio" }
   ],
 

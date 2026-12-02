@@ -124,3 +124,6 @@
 - Special guest promo: Harry Lyles Jr. joins Bench Banter Monday, Dec 7 (10–11 AM ET) to break down the College Football Playoff bracket. Big announcement card at the top of the homepage and on the Live page (with How to listen and Get alerts), shown until the show ends. That Monday's listing reads "Bench Banter with Harry Lyles Jr." with a SPECIAL GUEST tag, and the banner turns gold.
 - data/live.js: weekly shows support one-off "specials" by date, and "promos" for announcements with a start and end time.
 - Alerts campaign: announcement sent Wed Dec 2; reminders scheduled Sun Dec 6 7 PM ("The bracket is set"), Mon 9:30 AM (30 minutes) and Mon 10 AM (live now). Tonight's 360 Sports alert re-created so it reaches all subscribers.
+
+## v29 (2026-12-02)
+- Harry Lyles Jr. promo now introduces him as ESPN.com staff writer and longtime co-host of Countdown to GameDay, with his ESPN press photo (img/guests/harry-lyles-jr.jpg, credited "Photo: ESPN Images") and a "Follow Harry on X" button. Promos support img, imgCredit and link fields.

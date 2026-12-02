@@ -98,6 +98,8 @@ ol.steps li::before { content: counter(s); width: 56px; height: 56px; border-rad
 .promo-t { font-size: 21px; }
 .promo-w { font-size: 21px; font-weight: 700; margin-top: 12px !important; }
 ul.list .tag.sp { background: #7a5300; }
+.promo::after { content: ""; display: block; clear: both; }
+.promo img.promo-img { float: right; width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent); margin: 0 0 10px 16px; }
 ul.list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); }
 ul.list li { padding: 16px 0; border-bottom: 2px solid var(--line); display: grid; gap: 2px; }
 ul.list .d { font-weight: 700; font-size: 24px; }
@@ -118,6 +120,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
   <p class="sub">Jacob's live shows play on Penn State CommRadio and YouTube. Press the big button to listen or watch right here.</p>
 
   <section class="promo" id="promo" hidden>
+    <img class="promo-img" id="promoImg" alt="" width="120" height="120" hidden>
     <p class="promo-k">⭐ <span id="promoK"></span></p>
     <p class="promo-h" id="promoH"></p>
     <p class="promo-t" id="promoT"></p>
@@ -180,7 +183,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 </main>
 <footer class="wrap">All times are Eastern time (State College, PA). This page updates by itself.</footer>
 
-<script src="../data/live.js?v=4"></script>
+<script src="../data/live.js?v=5"></script>
 <script src="../data/alerts.js?v=2"></script>
 <script>
 (function () {
@@ -273,6 +276,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
   function promo() {
     const p = window.livePromo && window.livePromo(new Date()), box = $("promo"); box.hidden = !p; if (!p) return;
     $("promoK").textContent = p.kicker; $("promoH").textContent = p.headline; $("promoT").textContent = p.text; $("promoW").textContent = p.when;
+    const im = $("promoImg"); im.hidden = !p.img; if (p.img) { im.src = p.img; im.alt = p.imgAlt || ""; }
   }
   promo(); setInterval(promo, 60000);
 })();

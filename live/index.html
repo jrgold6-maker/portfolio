@@ -91,6 +91,13 @@ ol.steps li::before { content: counter(s); width: 56px; height: 56px; border-rad
 .listen.alertbtn:hover { background: #1c2740; }
 .listen.alertbtn.alerts-on { background: #1d7a4a; border-color: #1d7a4a; }
 .ios-steps { margin-top: 18px; background: var(--panel); border-radius: 14px; padding: 16px 18px; }
+.icymi { display: grid; grid-template-columns: 200px 1fr; gap: 20px; align-items: center; border: 3px solid var(--fg); border-radius: 18px; padding: clamp(18px, 4vw, 26px); background: var(--panel); margin: 0 0 22px; }
+.icymi img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; background: #000; }
+.icymi p { margin: 0; }
+.icymi .k { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 18px; color: var(--muted); }
+.icymi .h { font-size: clamp(26px, 5vw, 32px); font-weight: 700; line-height: 1.15; margin: 4px 0 2px !important; }
+.icymi .listen { margin-top: 14px; min-height: 68px; font-size: clamp(22px, 5vw, 28px); }
+@media (max-width: 600px) { .icymi { grid-template-columns: 1fr; } }
 .promo { background: #fff6dd; border: 3px solid var(--accent); border-radius: 18px; padding: clamp(20px, 5vw, 30px); margin: 0 0 22px; }
 .promo p { margin: 0; }
 .promo-k { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 19px; color: #7a5300; }
@@ -125,6 +132,12 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     <p class="promo-h" id="promoH"></p>
     <p class="promo-t" id="promoT"></p>
     <p class="promo-w" id="promoW"></p>
+  </section>
+
+  <section class="icymi" id="icymi" hidden>
+    <img id="icymiImg" alt="">
+    <div><p class="k">Missed it?</p><p class="h" id="icymiH"></p><p class="small" id="icymiW"></p>
+      <a class="listen" id="icymiGo" target="_blank" rel="noopener"><span class="tri" aria-hidden="true"></span>Watch the replay</a></div>
   </section>
 
   <section class="card" id="status" aria-live="polite">
@@ -184,7 +197,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 </main>
 <footer class="wrap">All times are Eastern time (State College, PA). This page updates by itself.</footer>
 
-<script src="../data/live.js?v=6"></script>
+<script src="../data/live.js?v=7"></script>
 <script src="../data/alerts.js?v=3"></script>
 <script src="../data/install.js?v=1"></script>
 <script>
@@ -281,6 +294,12 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     const im = $("promoImg"); im.hidden = !p.img; if (p.img) { im.src = p.img; im.alt = p.imgAlt || ""; }
   }
   promo(); setInterval(promo, 60000);
+  function icymi() {
+    const r = window.liveRecent && window.liveRecent(new Date(), 7)[0], box = $("icymi"); box.hidden = !r; if (!r) return;
+    $("icymiH").textContent = r.title; $("icymiW").textContent = `${F.day(r)} · the full show is on YouTube`;
+    $("icymiImg").src = `https://i.ytimg.com/vi/${r.replay}/hqdefault.jpg`; $("icymiGo").href = `https://www.youtube.com/watch?v=${r.replay}`;
+  }
+  icymi(); setInterval(icymi, 60000);
 })();
 </script>
 </body>

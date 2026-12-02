@@ -4,6 +4,7 @@
 // To add a one-time event, add a line to "events":
 //   { title: "Penn State Women's Hockey vs. Ohio State", start: "2026-12-05T19:00", end: "2026-12-05T21:30", note: "Play-by-play on CommRadio" },
 // To skip a week of a weekly show, add the date to its "skip" list.
+// After a show, add  replay: "<YouTube video id>"  to its event: an "In case you missed it" card shows for 7 days.
 // For a show on YouTube, add  youtube: "<channel id>"  — the channel's live video then plays
 // on the homepage and the Live page from 10 minutes before the start until it ends.
 // A weekly show can have a one-off "special" for a date (new title, guest, topic).
@@ -83,6 +84,14 @@ window.LIVE = {
   window.livePromo = function (now) {
     now = now || new Date();
     return (window.LIVE.promos || []).find(p => fromString(p.from) <= now && now < fromString(p.until)) || null;
+  };
+
+  // "In case you missed it": events with  replay: "<YouTube video id>"  that ended in the last few days, newest first
+  window.liveRecent = function (now, days) {
+    now = now || new Date(); days = days || 7;
+    return (window.LIVE.events || []).filter(e => e.replay && fromString(e.end) <= now && now - fromString(e.end) < days * 864e5)
+      .map(e => ({ title: e.title, note: e.note, replay: e.replay, replayNote: e.replayNote, start: fromString(e.start), end: fromString(e.end) }))
+      .sort((a, b) => b.end - a.end);
   };
 
   // YouTube player for a channel's current livestream

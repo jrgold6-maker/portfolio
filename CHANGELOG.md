@@ -151,3 +151,6 @@
 
 ## v35 (2026-12-02)
 - Tonight's 360 Sports (5:50 PM ET): the site now plays the exact stream (youtube.com/live/mlkE7ZXurFg) instead of the channel's old 9/22 placeholder, and "How to watch" opens that stream.
+
+## v36 (2026-12-02)
+- "In case you missed it": after a live show, its replay gets a card for 7 days. On the homepage it sits right above Episodes & Clips (thumbnail, show and date, "Watch the replay" opens it in the site's player). On the Live page a big "Missed it? Watch the replay" box opens it on YouTube. To use it, add  replay: "<YouTube video id>"  to the event in data/live.js.

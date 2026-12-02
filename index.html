@@ -128,6 +128,17 @@ header.nav nav { margin-left: auto; }
 
 /* Promo (special guests and big shows) */
 .promo .wrap { padding-block: 22px 6px; }
+.icymi .wrap { padding-block: 8px 0; }
+.icymi-card { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(16px, 3vw, 32px); align-items: center; width: 100%; text-align: left; cursor: pointer; border: 1px solid var(--line); border-radius: 6px; padding: clamp(14px, 2.4vw, 20px); background: var(--panel); color: inherit; font: inherit; text-decoration: none; transition: border-color .2s; }
+.icymi-card:hover { border-color: var(--accent); }
+.icymi-card .thumb { position: relative; aspect-ratio: 16 / 9; border-radius: 4px; overflow: hidden; background: #000; }
+.icymi-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.icymi-card .thumb .play { opacity: 1; }
+.icymi-k { margin: 0 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.icymi-card h2 { font-family: var(--display); font-size: clamp(30px, 4.6vw, 46px); text-transform: uppercase; line-height: .95; margin: 0 0 8px; }
+.icymi-card p.t { color: var(--muted); margin: 0 0 14px; }
+.icymi-card .btn { pointer-events: none; }
+@media (max-width: 640px) { .icymi-card { grid-template-columns: 1fr; } }
 .promo-card { position: relative; overflow: hidden; border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--line)); border-radius: 6px; padding: clamp(22px, 4vw, 36px); background: radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%), var(--panel); }
 .promo-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: var(--accent); }
 .promo-k { margin: 0 0 8px; font-family: var(--mono); font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; }
@@ -529,6 +540,10 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     </div>
   </section>
 
+  <section class="icymi" id="icymi" hidden aria-label="In case you missed it">
+    <div class="wrap"><a class="icymi-card" id="icymiCard" href="#work"></a></div>
+  </section>
+
   <section class="sec" id="work">
     <div class="wrap">
       <div class="sec-head">
@@ -838,7 +853,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>Contact</a>
 </nav>
 <script src="data/articles.js?v=20261201c"></script>
-<script src="data/live.js?v=6"></script>
+<script src="data/live.js?v=7"></script>
 <script src="data/alerts.js?v=3"></script>
 <script src="data/install.js?v=1"></script>
 <script>
@@ -1151,6 +1166,19 @@ if (!reduce) {
     draw();
   }, 110);
 }
+</script>
+<script>
+// In case you missed it: the latest live show's replay, for 7 days after it airs (events with replay in data/live.js)
+(function () {
+  const r = window.liveRecent && window.liveRecent(new Date(), 7)[0]; if (!r) return;
+  const e = eps.find(x => x.id === r.replay), card = document.getElementById("icymiCard");
+  const day = r.start.toLocaleDateString("en-US", { timeZone: "America/New_York", weekday: "long", month: "short", day: "numeric" });
+  card.href = e ? url(e) : `https://www.youtube.com/watch?v=${r.replay}`;
+  card.innerHTML = `<div class="thumb"><img src="${e ? thumb(e) : `https://i.ytimg.com/vi/${r.replay}/maxresdefault.jpg`}" alt="" onerror="thumbFallback(this)">${e && e.dur ? `<span class="tc">${fmtTC(e.dur)}</span>` : ""}<span class="play"><i></i></span></div>` +
+    `<div><p class="icymi-k">In case you missed it · ${esc(day)}</p><h2>${esc(e ? `${show(e)} · ${e.title}` : r.title)}</h2><p class="t">${esc(r.replayNote || (e && e.blurb) || "Catch the full show.")}</p><span class="btn primary">▶ Watch the replay</span></div>`;
+  card.addEventListener("click", ev => { if (e && typeof openPlayer === "function" && !ev.metaKey && !ev.ctrlKey) { ev.preventDefault(); openPlayer(e); } });
+  document.getElementById("icymi").hidden = false;
+})();
 </script>
 <script src="data/photos.js?v=1"></script>
 <script>

@@ -119,3 +119,8 @@
 ## v27 (2026-12-02)
 - Site search: a Search button in the header (magnifying glass on phones and tablets) opens a search box that finds videos, podcast episodes, articles (including words inside every article hosted on this site), experience, upcoming live shows and page sections, with matching words highlighted. Videos open in the player, podcast results start that episode, articles open. Keyboard: "/" or Cmd/Ctrl+K. Each article page has a "Search" link in its top bar.
 - Header: on 641–1100px screens the Search button shows as an icon, and under 900px the menu keeps Listen Live, Work, Experience and Contact.
+
+## v28 (2026-12-02)
+- Special guest promo: Harry Lyles Jr. joins Bench Banter Monday, Dec 7 (10–11 AM ET) to break down the College Football Playoff bracket. Big announcement card at the top of the homepage and on the Live page (with How to listen and Get alerts), shown until the show ends. That Monday's listing reads "Bench Banter with Harry Lyles Jr." with a SPECIAL GUEST tag, and the banner turns gold.
+- data/live.js: weekly shows support one-off "specials" by date, and "promos" for announcements with a start and end time.
+- Alerts campaign: announcement sent Wed Dec 2; reminders scheduled Sun Dec 6 7 PM ("The bracket is set"), Mon 9:30 AM (30 minutes) and Mon 10 AM (live now). Tonight's 360 Sports alert re-created so it reaches all subscribers.

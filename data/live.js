@@ -6,6 +6,8 @@
 // To skip a week of a weekly show, add the date to its "skip" list.
 // For a show on YouTube, add  youtube: "<channel id>"  — the channel's live video then plays
 // on the homepage and the Live page from 10 minutes before the start until it ends.
+// A weekly show can have a one-off "special" for a date (new title, guest, topic).
+// "promos" put a big announcement on the homepage and the Live page between "from" and "until".
 window.LIVE = {
   // CommRadio's live stream (the same one its SGPlayer plays) and the player itself
   streamUrl: "https://commradio.streamguys1.com/live",
@@ -16,7 +18,18 @@ window.LIVE = {
   weekly: [
     { title: "Bench Banter", day: 1 /* 0 = Sunday, 1 = Monday */, start: "10:00", end: "11:00",
       note: "Jacob's sports talk podcast, live on CommRadio",
-      pastUrl: "https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0", skip: [] }
+      pastUrl: "https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0", skip: [],
+      specials: {
+        "2026-12-07": { title: "Bench Banter with Harry Lyles Jr.", guest: "Harry Lyles Jr.", note: "Special guest Harry Lyles Jr. breaks down the College Football Playoff bracket" }
+      } }
+  ],
+
+  promos: [
+    { from: "2026-12-01T00:00", until: "2026-12-07T11:00",
+      kicker: "Special guest · Monday, Dec 7",
+      headline: "Harry Lyles Jr. joins Bench Banter",
+      text: "The College Football Playoff bracket drops Sunday. Monday morning, Harry Lyles Jr. joins Jacob to break it all down: who got in, who got snubbed and who can win it all.",
+      when: "Monday, Dec 7 · 10–11 AM ET · Live on CommRadio" }
   ],
 
   events: [
@@ -53,7 +66,8 @@ window.LIVE = {
       const iso = `${y}-${pad(m)}-${pad(d)}`;
       L.weekly.forEach(w => {
         if (w.day !== dow || (w.skip || []).includes(iso)) return;
-        out.push({ title: w.title, note: w.note, pastUrl: w.pastUrl, weekly: true, start: fromString(`${iso}T${w.start}`), end: fromString(`${iso}T${w.end}`) });
+        const sp = (w.specials || {})[iso] || {};
+        out.push({ title: sp.title || w.title, note: sp.note || w.note, guest: sp.guest, special: !!sp.title, pastUrl: w.pastUrl, weekly: true, start: fromString(`${iso}T${w.start}`), end: fromString(`${iso}T${w.end}`) });
       });
     }
     L.events.forEach(e => out.push({ title: e.title, note: e.note, url: e.url, youtube: e.youtube, video: e.video, watchUrl: e.video ? `https://www.youtube.com/watch?v=${e.video}` : e.watchUrl, start: fromString(e.start), end: fromString(e.end) }));
@@ -61,6 +75,12 @@ window.LIVE = {
     const until = s => s.youtube ? new Date(+s.end + 15 * 6e4) : s.end;
     return out.filter(s => until(s) > now).sort((a, b) => a.start - b.start).slice(0, count)
       .map(s => Object.assign(s, { live: s.start <= now, soon: !!s.youtube && s.start > now && s.start - now <= 10 * 6e4 }));
+  };
+
+  // The announcement to show right now, if any
+  window.livePromo = function (now) {
+    now = now || new Date();
+    return (window.LIVE.promos || []).find(p => fromString(p.from) <= now && now < fromString(p.until)) || null;
   };
 
   // YouTube player for a channel's current livestream

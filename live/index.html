@@ -91,6 +91,13 @@ ol.steps li::before { content: counter(s); width: 56px; height: 56px; border-rad
 .listen.alertbtn:hover { background: #1c2740; }
 .listen.alertbtn.alerts-on { background: #1d7a4a; border-color: #1d7a4a; }
 .ios-steps { margin-top: 18px; background: var(--panel); border-radius: 14px; padding: 16px 18px; }
+.promo { background: #fff6dd; border: 3px solid var(--accent); border-radius: 18px; padding: clamp(20px, 5vw, 30px); margin: 0 0 22px; }
+.promo p { margin: 0; }
+.promo-k { font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 19px; color: #7a5300; }
+.promo-h { font-size: clamp(32px, 7vw, 44px); font-weight: 700; line-height: 1.1; margin: 8px 0 10px !important; }
+.promo-t { font-size: 21px; }
+.promo-w { font-size: 21px; font-weight: 700; margin-top: 12px !important; }
+ul.list .tag.sp { background: #7a5300; }
 ul.list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--line); }
 ul.list li { padding: 16px 0; border-bottom: 2px solid var(--line); display: grid; gap: 2px; }
 ul.list .d { font-weight: 700; font-size: 24px; }
@@ -109,6 +116,13 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 <main class="wrap">
   <h1>Listen to Jacob Live</h1>
   <p class="sub">Jacob's live shows play on Penn State CommRadio and YouTube. Press the big button to listen or watch right here.</p>
+
+  <section class="promo" id="promo" hidden>
+    <p class="promo-k">⭐ <span id="promoK"></span></p>
+    <p class="promo-h" id="promoH"></p>
+    <p class="promo-t" id="promoT"></p>
+    <p class="promo-w" id="promoW"></p>
+  </section>
 
   <section class="card" id="status" aria-live="polite">
     <p class="label" id="label">Next live show</p>
@@ -166,7 +180,7 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
 </main>
 <footer class="wrap">All times are Eastern time (State College, PA). This page updates by itself.</footer>
 
-<script src="../data/live.js?v=3"></script>
+<script src="../data/live.js?v=4"></script>
 <script src="../data/alerts.js?v=2"></script>
 <script>
 (function () {
@@ -249,13 +263,18 @@ footer { padding: 36px 0 calc(48px + env(safe-area-inset-bottom, 0px)); font-siz
     }
     $("upcoming").innerHTML = list.map(s => {
       const w = F.when(s, now);
-      return `<li><span class="d">${w ? w + " · " : ""}${esc(F.day(s))}${s.live ? '<span class="tag">LIVE NOW</span>' : ""}${s.youtube ? '<span class="tag yt">VIDEO</span>' : ""}</span>` +
+      return `<li><span class="d">${w ? w + " · " : ""}${esc(F.day(s))}${s.live ? '<span class="tag">LIVE NOW</span>' : ""}${s.youtube ? '<span class="tag yt">VIDEO</span>' : ""}${s.special ? '<span class="tag sp">SPECIAL GUEST</span>' : ""}</span>` +
         `<span class="t">${esc(s.title)}, ${esc(F.range(s))} Eastern</span>` +
         (s.note && !s.weekly ? `<span class="small">${esc(s.note)}</span>` : "") + `</li>`;
     }).join("") || "<li>No shows scheduled right now. Check back soon.</li>";
   }
   render();
   setInterval(render, 30000);
+  function promo() {
+    const p = window.livePromo && window.livePromo(new Date()), box = $("promo"); box.hidden = !p; if (!p) return;
+    $("promoK").textContent = p.kicker; $("promoH").textContent = p.headline; $("promoT").textContent = p.text; $("promoW").textContent = p.when;
+  }
+  promo(); setInterval(promo, 60000);
 })();
 </script>
 </body>

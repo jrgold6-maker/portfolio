@@ -132,3 +132,8 @@
 - New Play page (jgoldmedia.com/play) with four games: Know Jacob? (10 career questions from a bank of 14, with a fan rank), Daily Sports Trivia (5 questions a day from a 50-question bank, same set for everyone, with a streak counter), Headline Scramble (unscramble Jacob's headlines in 90 seconds; solved titles link to the real piece) and CFP Pick'em (bracket opens once the field is set Sunday; picks save on the device). Every game has a share button.
 - Homepage: "Play" section with game tiles and a Play link in the desktop menu; site search finds the games.
 - data/trivia.js holds both question banks; data/bracket.js holds the CFP bracket.
+
+## v31 (2026-12-02)
+- Add to Home Screen tutorial for first-time phone visitors: a picture-by-picture guide that slides up from the bottom a few seconds after someone opens the site on a phone (once every 14 days if they tap "Maybe later"). Steps match the phone and browser: iPhone Safari, iPhone Chrome/Edge/Firefox, Android, and the in-app browsers inside Instagram, X, TikTok and others (it tells people to open in Safari or Chrome first). Every guide ends with "Open from your Home Screen" and "Tap Get alerts, then Allow".
+- New shareable page jgoldmedia.com/app with the same steps plus iPhone / Android buttons, so it can be texted to family.
+- On iPhone, tapping "Get alerts" in a regular browser tab now opens the guide (Apple only allows alerts from the Home Screen app). "Show me step by step" links added under the alert help on the homepage and Live page, and an "Add to Home Screen" link in the footer.

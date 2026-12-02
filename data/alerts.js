@@ -30,6 +30,7 @@ window.OneSignalDeferred = window.OneSignalDeferred || [];
   async function click(ev) {
     ev.preventDefault();
     if (busy) return;
+    if (needsHomeScreen && window.showInstallGuide) { window.showInstallGuide(); return; }
     if (needsHomeScreen) { showHelp(true); const h = document.querySelector("[data-alerts-help]"); h && h.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
     if (failed) { alert("Alerts aren't switched on yet. Please check back soon."); return; }
     if (!OS) { setLabel("Loading…"); setTimeout(update, 4000); return; }

@@ -115,8 +115,10 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 </main>
 <footer class="wrap">Scores and picks are saved on this device only. <a href="../live/">Listen to Jacob live</a> · <a href="../index.html">See the portfolio</a></footer>
 
-<script src="../data/trivia.js?v=2"></script>
+<script src="../data/trivia.js?v=3"></script>
 <script src="../data/articles.js?v=20261201c"></script>
+<script src="../data/episodes.js?v=1"></script>
+<script src="../data/stats.js?v=1"></script>
 <script src="../data/bracket.js?v=1"></script>
 <script src="../data/install.js?v=1"></script>
 <script>
@@ -132,6 +134,19 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     const url = location.href.split("#")[0] + location.hash;
     try { if (navigator.share) { await navigator.share({ title: "Play — Jacob Gold", text, url }); return; } } catch (e) { return; }
     try { await navigator.clipboard.writeText(text + " " + url); toast("Copied! Paste it anywhere."); } catch (e) { toast(text); }
+  }
+  // Questions tied to a resume number (data/stats.js): the answer is the current number, the wrong choices are built around it
+  function statQ(q) {
+    if (!q.stat) return q;
+    const v = window.resumeStat && window.resumeStat(q.stat); if (!v) return null;
+    const n = v.n, plus = v.text.endsWith("+"), fmt = x => x + (plus ? "+" : "") + (q.unit || "");
+    let seed = 7; for (const ch of q.q) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
+    const pool = [];
+    [0.3, 0.5, 0.7, 1.4, 1.8, 2.5, 3.5].forEach(m => { const x = Math.max(1, Math.round(n * m)); if (x !== n && !pool.includes(x)) pool.push(x); });
+    for (let k = 1; pool.length < 3; k++) [n + k, n - k].forEach(x => { if (x > 0 && x !== n && !pool.includes(x)) pool.push(x); });
+    const t = s => String(s || "").replace(/\{n\}/g, fmt(n));
+    const nums = [n, ...shuffle(pool, rng(seed)).slice(0, 3)].sort((a, b) => a - b);
+    return { q: t(q.q), c: nums.map(fmt), a: nums.indexOf(n), f: t(q.f) };
   }
   const todayET = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 
@@ -172,7 +187,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   const start = {
     know() {
       // 5 new questions a day, same for everyone. Each pass shuffles the whole bank and deals it out 5 a day, so nothing repeats until every question has been used.
-      const bank = window.KNOW_JACOB, PER = 5, perCycle = Math.max(1, Math.floor(bank.length / PER));
+      const bank = window.KNOW_JACOB.map(statQ).filter(Boolean), PER = 5, perCycle = Math.max(1, Math.floor(bank.length / PER));
       const day = todayET(), dayNum = Math.round((Date.parse(day) - Date.parse("2026-01-01")) / 864e5);
       const cycle = Math.floor(dayNum / perCycle), slot = ((dayNum % perCycle) + perCycle) % perCycle;
       const qs = shuffle(bank, rng(7919 + cycle * 104729)).slice(slot * PER, slot * PER + PER);

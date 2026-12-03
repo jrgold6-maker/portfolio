@@ -164,3 +164,9 @@
 ## v39 (2026-12-02)
 - Know Jacob? is now a daily game: 5 new questions every day, the same set for everyone, with a streak counter. The bank grew from 14 to 64 questions (all from Jacob's experience, articles, podcasts and shows), and the game works through the whole bank before repeating, so about 12 days of new questions per pass, reshuffled each pass. After today's set, a "Bonus round" gives 5 extra questions that don't count toward the streak.
 - Homepage game tile and site search updated to match.
+
+## v40 (2026-12-03)
+- Resume numbers now update themselves. New file data/stats.js keeps one count per stat (360 Sports episodes hosted, Penn State Sports Night episodes, articles, podcasts, women's hockey games covered, baseball games called). Each count starts from the number on the resume, and adding a new episode, article or podcast to the site raises it. The homepage hero and Experience numbers and the Know Jacob? questions all read from this file.
+- Episodes 360 Sports hosted now reads 8, counting the Dec 2 "Frenzy".
+- Know Jacob? number questions ("How many 360 Sports episodes has Jacob hosted?" and five others) build their answer and choices from the live count, so they stay correct as the resume grows.
+- Episode and podcast lists moved from index.html into data/episodes.js so the homepage and the game share them.

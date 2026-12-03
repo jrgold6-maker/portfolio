@@ -1,4 +1,6 @@
 // Question banks for jgoldmedia.com/play.  a = index of the correct choice.
+// A question with  stat: "<key>"  uses a resume number from data/stats.js instead of fixed choices: the answer
+// and the wrong choices are built from the current number, and {n} in the question or fact becomes that number.
 // Know Jacob? and Daily Trivia each draw 5 questions per day (same 5 for everyone that day).
 // Know Jacob? works through the whole KNOW_JACOB bank before repeating, so add questions any time.
 window.KNOW_JACOB = [
@@ -15,7 +17,7 @@ window.KNOW_JACOB = [
   { q: "What was Jacob's job at ESPN College GameDay when it came to Penn State in November 2024?", c: ["Camera operator", "Runner", "Sign judge", "Producer"], a: 1, f: "Delivering equipment, scripts and messages between the set and the production truck." },
   { q: "Jacob studies Broadcast Journalism at Penn State. When does he graduate?", c: ["2026", "2027", "2028", "2029"], a: 2, f: "Class of 2028, Bellisario College of Communications." },
   { q: "Which championship did Jacob cover for CommRadio at Pegula Ice Arena?", c: ["2026 NCAA Women's Frozen Four", "2025 Big Ten Tournament", "2026 World Juniors", "2025 Stanley Cup Final"], a: 0, f: "Wisconsin beat Ohio State for the title." },
-  { q: "How many episodes did Jacob host for 360 Sports?", c: ["3", "7", "12", "20"], a: 1, f: "NFL and college sports analysis." },
+  { stat: "hosted360", q: "How many episodes of 360 Sports has Jacob hosted?", f: "{n} so far, with analysis on the NFL and college sports." },
   { q: "Jacob's high school broadcast network belonged to which school?", c: ["Landon School", "Georgetown Prep", "Gonzaga College High School", "DeMatha Catholic"], a: 0, f: "The Landon Bears Broadcasting Network, in Bethesda, MD." },
   { q: "In what year did Jacob found the Landon Bears Broadcasting Network?", c: ["2018", "2019", "2020", "2021"], a: 2, f: "He led it from 2020 to 2024." },
   { q: "About how many game broadcasts did the Landon Bears Broadcasting Network produce under Jacob?", c: ["5", "20", "50", "100"], a: 1, f: "About 20, with an average crew of 6 students." },
@@ -26,11 +28,12 @@ window.KNOW_JACOB = [
   { q: "Where was Jacob's Cal Ripken Sr. Collegiate Baseball League internship based?", c: ["Baltimore", "Washington, DC", "Richmond", "Philadelphia"], a: 1, f: "Summer 2026, as Media Production Intern and on-air host." },
   { q: "How many other media interns did Jacob work with in the Ripken League?", c: ["2", "4", "6", "10"], a: 1, f: "Four, on league video and social media content." },
   { q: "Besides hosting, what else did Jacob do for the Ripken Report?", c: ["Edited it", "Composed the theme music", "Played in the league", "Sold the sponsorships"], a: 0, f: "He pitched, hosted and edited the show." },
-  { q: "How many live Penn State baseball games has Jacob called for CommRadio?", c: ["1", "3", "8", "15"], a: 1, f: "Three, as both play-by-play and color commentator." },
-  { q: "On how many CommRadio podcasts has Jacob appeared?", c: ["5+", "10+", "20+", "50+"], a: 2, f: "More than 20, plus his own show, Bench Banter." },
-  { q: "About how many articles has Jacob written for CommRadio and student media?", c: ["10+", "20+", "35+", "100+"], a: 2, f: "35+ on MLB, NHL, college and pro sports." },
+  { stat: "baseballCalls", q: "How many live Penn State baseball games has Jacob called for CommRadio?", f: "{n}, as both play-by-play and color commentator." },
+  { stat: "podcasts", q: "On how many CommRadio podcasts has Jacob appeared?", f: "{n} so far, plus his own show, Bench Banter." },
+  { stat: "articles", q: "About how many articles has Jacob written for CommRadio and student media?", f: "{n} on MLB, NHL, college and pro sports." },
   { q: "Which editing software does Jacob use to cut 360 Sports segments?", c: ["Final Cut Pro", "Adobe Premiere Pro", "DaVinci Resolve", "iMovie"], a: 1, f: "He also runs camera and audio and builds graphics." },
-  { q: "How many Penn State Sports Night episodes has Jacob hosted or analyzed?", c: ["3+", "10+", "25+", "50+"], a: 1, f: "10+ episodes of the student-produced show." },
+  { stat: "psn", q: "How many Penn State Sports Night episodes has Jacob hosted or analyzed?", f: "{n} episodes of the student-produced show." },
+  { stat: "hockeyGames", q: "As CommRadio's women's hockey insider, how many Penn State games has Jacob covered this season?", f: "{n} and counting, with game stories, analysis and player interviews." },
   { q: "Which certificate is Jacob earning alongside his Broadcast Journalism degree?", c: ["Smeal Business Certificate", "Sports Management Certificate", "Data Analytics Certificate", "Spanish Certificate"], a: 0, f: "From Penn State's Smeal College of Business." },
   { q: "Which semester did Jacob make the Dean's List?", c: ["Fall 2024", "Spring 2025", "Fall 2025", "Spring 2026"], a: 3, f: "Spring 2026." },
   { q: "Jacob studies in which Penn State college?", c: ["Bellisario College of Communications", "Smeal College of Business", "Eberly College of Science", "College of the Liberal Arts"], a: 0, f: "The Donald P. Bellisario College of Communications." },

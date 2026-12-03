@@ -193,3 +193,10 @@
 - Headline Scramble now earns +5 for the day's round (it was +2 a round, up to 3 rounds), so daily points stay about the same.
 - Fresh start: at Jacob's request, everyone's points, streaks and prize claims were reset to zero when this rule started. Accounts were kept.
 - Database changes saved in supabase/rewards-5-daily.sql.
+
+## v44 (2026-12-03)
+- Photos are live: 164 photos in six albums: CBS Sports (12), ESPN (23), Cal Ripken League (10), CommRadio (4), 360 Sports (3) and Sports Photography (112). Work albums come first.
+- Jacob chose no captions. Screen readers get a plain label such as "ESPN photo 3".
+- Picked from 203 uploads. 39 were left out: duplicates, shots blocked by netting, blurry or dark shots, selfies with other people, and photos of TV screens or Instagram stories.
+- Location data and camera details are removed from every published photo. The full-size originals were never published.
+- The homepage Photos section and the "See photos" links on the CBS Sports, ESPN, CommRadio, Cal Ripken League and 360 Sports entries now show up.

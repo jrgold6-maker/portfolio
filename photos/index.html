@@ -93,7 +93,7 @@ footer a { color: var(--fg); }
   <div class="lb-cap"><p id="lbCap"></p><small id="lbMeta"></small></div>
 </div>
 
-<script src="../data/photos.js?v=1"></script>
+<script src="../data/photos.js?v=2"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -107,7 +107,7 @@ footer a { color: var(--fg); }
 
   function tile(p) {
     const i = current.push(p) - 1;
-    return `<button class="ph" type="button" data-i="${i}"><img src="${thumb(p)}" alt="${esc(p.caption)}" width="${p.w || ""}" height="${p.h || ""}" loading="lazy" decoding="async">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</button>`;
+    return `<button class="ph" type="button" data-i="${i}"><img src="${thumb(p)}" alt="${esc(p.caption || `${album(p.album).title} photo ${i + 1}`)}" width="${p.w || ""}" height="${p.h || ""}" loading="lazy" decoding="async">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</button>`;
   }
   function section(a, limit) {
     const list = limit ? a.photos.slice(0, limit) : a.photos;

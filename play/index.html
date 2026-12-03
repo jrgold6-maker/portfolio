@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Play — Jacob Gold</title>
-<meta name="description" content="Sports games from Jacob Gold: Know Jacob? trivia, daily sports trivia, Headline Scramble and a College Football Playoff Pick'em.">
+<meta name="description" content="Sports games from Jacob Gold: daily Know Jacob? trivia, daily sports trivia, Headline Scramble and a College Football Playoff Pick'em.">
 <meta property="og:title" content="Play — Jacob Gold">
 <meta property="og:description" content="Trivia, a daily sports quiz, Headline Scramble and a College Football Playoff Pick'em.">
 <meta property="og:type" content="website">
@@ -115,7 +115,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 </main>
 <footer class="wrap">Scores and picks are saved on this device only. <a href="../live/">Listen to Jacob live</a> · <a href="../index.html">See the portfolio</a></footer>
 
-<script src="../data/trivia.js?v=1"></script>
+<script src="../data/trivia.js?v=2"></script>
 <script src="../data/articles.js?v=20261201c"></script>
 <script src="../data/bracket.js?v=1"></script>
 <script src="../data/install.js?v=1"></script>
@@ -136,7 +136,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   const todayET = () => new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date());
 
   // ---------- Quiz engine (Know Jacob? and Daily Trivia) ----------
-  function quiz(box, { title, kicker, sub, questions, ranks, onDone, header }) {
+  function quiz(box, { title, kicker, sub, questions, ranks, onDone, header, again: againFn }) {
     let i = 0, score = 0; const hdr = () => typeof header === "function" ? header() : (header || "");
     const order = questions.map(q => { const idx = shuffle(q.c.map((_, k) => k)); return { q: q.q, c: idx.map(k => q.c[k]), a: idx.indexOf(q.a), f: q.f }; });
     function step() {
@@ -164,20 +164,42 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
       box.innerHTML = `${hdr()}<div class="result"><p class="k">${esc(kicker)}</p><div class="big">${score}/${order.length}</div><div class="rank">${esc(r.label)}</div><p class="sub">${esc(r.text)}</p>
         <div class="row"><button class="btn primary sh" type="button">Share my score</button>${sub ? `<button class="btn again" type="button">${esc(sub)}</button>` : ""}</div></div>`;
       box.querySelector(".sh").addEventListener("click", () => share(`I scored ${score}/${order.length} on ${title} at jgoldmedia.com: ${r.label}.`));
-      const again = box.querySelector(".again"); if (again) again.addEventListener("click", () => start[box.id]());
+      const again = box.querySelector(".again"); if (again) again.addEventListener("click", () => (againFn || start[box.id])());
     }
     step();
   }
 
   const start = {
     know() {
+      // 5 new questions a day, same for everyone. Each pass shuffles the whole bank and deals it out 5 a day, so nothing repeats until every question has been used.
+      const bank = window.KNOW_JACOB, PER = 5, perCycle = Math.max(1, Math.floor(bank.length / PER));
+      const day = todayET(), dayNum = Math.round((Date.parse(day) - Date.parse("2026-01-01")) / 864e5);
+      const cycle = Math.floor(dayNum / perCycle), slot = ((dayNum % perCycle) + perCycle) % perCycle;
+      const qs = shuffle(bank, rng(7919 + cycle * 104729)).slice(slot * PER, slot * PER + PER);
+      const blank = { last: null, streak: 0, best: 0, scores: {} };
+      const yest = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(Date.now() - 864e5));
+      const streakNow = () => { const s = store.get("know", blank); return { n: s.last === day || s.last === yest ? s.streak : 0, best: s.best }; };
+      const header = () => { const s = streakNow(); return `<span class="streak">Streak <b>${s.n}</b> day${s.n === 1 ? "" : "s"} · Best <b>${s.best}</b></span>`; };
+      const ranks = [{ min: 5, label: "Certified Gold Fan", text: "Perfect. You could be Jacob's producer. New questions tomorrow." },
+                     { min: 4, label: "Front-row regular", text: "You've clearly been tuning in. New questions at midnight Eastern." },
+                     { min: 2, label: "Solid listener", text: "Not bad. Catch up on the portfolio and come back tomorrow." },
+                     { min: 0, label: "Rookie season", text: "Time to binge the Ripken Report and Bench Banter. New questions tomorrow." }];
+      const bonus = () => quiz($("know"), { kicker: "Know Jacob? · Bonus round", title: "Bonus round", header, sub: "Another bonus round", ranks,
+        questions: shuffle(bank.filter(q => !qs.includes(q))).slice(0, PER), again: bonus });
+      const st = store.get("know", blank);
+      if (st.scores[day] !== undefined) {
+        $("know").innerHTML = `${header()}<div class="result"><p class="k">Know Jacob? · ${esc(day)}</p><div class="big">${st.scores[day]}/${PER}</div><div class="rank">Done for today</div><p class="sub">5 new questions about Jacob unlock at midnight Eastern. Want more now? Try a bonus round (it doesn't count toward your streak).</p><div class="row"><button class="btn primary sh" type="button">Share my score</button><button class="btn bonus" type="button">Bonus round</button></div></div>`;
+        $("know").querySelector(".sh").addEventListener("click", () => share(`I scored ${st.scores[day]}/${PER} on today's Know Jacob? at jgoldmedia.com. Streak: ${streakNow().n}.`));
+        $("know").querySelector(".bonus").addEventListener("click", bonus);
+        return;
+      }
       quiz($("know"), {
-        kicker: "Know Jacob?", title: "How well do you know Jacob?", sub: "Play again",
-        questions: shuffle(window.KNOW_JACOB).slice(0, 10),
-        ranks: [{ min: 10, label: "Certified Gold Fan", text: "Perfect. You could be Jacob's producer." },
-                { min: 8, label: "Front-row regular", text: "You've clearly been tuning in." },
-                { min: 5, label: "Solid listener", text: "Not bad. Catch up on the portfolio and try again." },
-                { min: 0, label: "Rookie season", text: "Time to binge the Ripken Report and Bench Banter." }]
+        kicker: "Know Jacob? · " + day, title: "Today's 5 questions about Jacob", header, questions: qs, ranks, sub: "Bonus round", again: bonus,
+        onDone(score) {
+          const s = store.get("know", blank);
+          s.streak = (s.last === yest ? s.streak : 0) + 1; s.last = day; s.best = Math.max(s.best, s.streak); s.scores[day] = score;
+          store.set("know", s);
+        }
       });
     },
     daily() {

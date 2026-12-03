@@ -50,7 +50,7 @@
    ["About Jacob", "about", "about bio education penn state skills"],
    ["Contact Jacob", "contact", "contact email phone message hire internship form"]]
     .forEach(([t, id, words]) => add({ type: "Page", title: t, sub: "Section on this page", text: words, go: () => jump(id) }));
-  [["Know Jacob? trivia", "know", "game quiz trivia about jacob career"], ["Daily Sports Trivia", "daily", "game quiz trivia daily sports questions streak"],
+  [["Know Jacob? trivia", "know", "game quiz trivia about jacob career daily questions streak"], ["Daily Sports Trivia", "daily", "game quiz trivia daily sports questions streak"],
    ["Headline Scramble", "scramble", "game word puzzle scramble headlines"], ["CFP Pick'em", "bracket", "game college football playoff bracket picks pickem predictions"]]
     .forEach(([t, id, words]) => add({ type: "Game", title: t, sub: "Play on jgoldmedia.com", text: words + " play", href: "play/#" + id }));
   (window.PHOTO_ALBUMS || []).forEach(a => {

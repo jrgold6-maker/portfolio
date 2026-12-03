@@ -160,3 +160,7 @@
 
 ## v38 (2026-12-02)
 - Contact form now emails jrg6474@psu.edu. The old Web3Forms access key had been created with Jacob's Gmail, so messages were going there; switched to a new key registered to his Penn State address.
+
+## v39 (2026-12-02)
+- Know Jacob? is now a daily game: 5 new questions every day, the same set for everyone, with a streak counter. The bank grew from 14 to 64 questions (all from Jacob's experience, articles, podcasts and shows), and the game works through the whole bank before repeating, so about 12 days of new questions per pass, reshuffled each pass. After today's set, a "Bonus round" gives 5 extra questions that don't count toward the streak.
+- Homepage game tile and site search updated to match.

@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rewards — Jacob Gold</title>
+<meta name="description" content="Play Jacob Gold's daily games, keep your streak alive, invite friends and earn points toward giveaways.">
+<meta property="og:title" content="Jacob Gold Rewards">
+<meta property="og:description" content="Play the daily games at jgoldmedia.com, build a streak, invite friends and earn points toward giveaways.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../img/icon.jpg">
+<link rel="apple-touch-icon" href="../img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #0b1220; --panel: #111a2c; --panel2: #162238; --line: #22304a; --fg: #e8edf6; --muted: #8d9bb4; --accent: #f2b33d; --tally: #e5484d; --ok: #3fbf7f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; }
+.top a { text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top a:hover { color: var(--fg); }
+.top b { font-family: var(--display); font-size: 21px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 10vw, 88px); line-height: .9; margin: 28px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+.panel h2 { font-family: var(--display); font-size: clamp(28px, 5vw, 38px); text-transform: uppercase; line-height: 1; margin: 0 0 8px; }
+.sub { color: var(--muted); margin: 0 0 16px; }
+.k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: none; border: 1px solid var(--line); color: var(--fg); border-radius: 4px; padding: 12px 18px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #1a1204; font-weight: 500; }
+.btn.primary:hover { background: #ffc65a; }
+.btn[disabled] { opacity: .5; cursor: default; }
+.link { background: none; border: 0; padding: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font-size: 14px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.field { display: flex; gap: 10px; flex-wrap: wrap; }
+.field input { flex: 1 1 220px; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 13px 14px; font-size: 17px; }
+.field input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.field input.code { letter-spacing: .4em; font-family: var(--mono); font-size: 22px; flex-basis: 180px; }
+.msg { min-height: 1.4em; margin: 10px 0 0; font-size: 14.5px; color: var(--muted); }
+.msg.err { color: #ff8a8d; }
+.banner { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); border-radius: 8px; padding: 14px 16px; margin-bottom: 22px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 6px 0 18px; }
+.stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.stat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 6vw, 44px); line-height: 1; color: var(--accent); }
+.stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+.today { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.today li { display: flex; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; }
+.today .ck { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); flex: none; display: grid; place-items: center; font-size: 13px; }
+.today li.done .ck { background: var(--ok); border-color: var(--ok); color: #04140b; }
+.today a { flex: 1; text-decoration: none; }
+.today small { font-family: var(--mono); font-size: 12px; color: var(--accent); white-space: nowrap; }
+.prizes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 14px; }
+.prize { background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.prize h3 { font-family: var(--display); font-size: 28px; text-transform: uppercase; line-height: 1; margin: 0; }
+.prize .cost { font-family: var(--mono); font-size: 13px; letter-spacing: .08em; color: var(--accent); }
+.prize p { margin: 0; color: var(--muted); flex: 1; }
+.bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 8px 0 2px; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.prize .left { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.earn { width: 100%; border-collapse: collapse; }
+.earn td { border-top: 1px solid var(--line); padding: 10px 6px; vertical-align: top; }
+.earn td:last-child { text-align: right; font-family: var(--mono); color: var(--accent); white-space: nowrap; }
+.earn small { color: var(--muted); }
+.invite { display: flex; gap: 10px; flex-wrap: wrap; }
+.invite input { flex: 1 1 240px; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; font-family: var(--mono); font-size: 14px; }
+.boards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .boards { grid-template-columns: 1fr; } }
+.boards h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+.boards ol { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+.boards li { counter-increment: r; display: flex; gap: 10px; border-top: 1px solid var(--line); padding: 8px 0; }
+.boards li::before { content: counter(r); font-family: var(--mono); color: var(--muted); width: 1.6em; }
+.boards li span { flex: 1; overflow-wrap: anywhere; }
+.boards li b { font-family: var(--mono); font-weight: 500; }
+.boards .me { color: var(--accent); }
+.empty { color: var(--muted); font-size: 14.5px; }
+.hist { list-style: none; padding: 0; margin: 0; }
+.hist li { display: flex; gap: 10px; border-top: 1px solid var(--line); padding: 8px 0; font-size: 15px; }
+.hist li span { flex: 1; }
+.hist time { font-family: var(--mono); font-size: 12px; color: var(--muted); white-space: nowrap; }
+.hist b { font-family: var(--mono); font-weight: 500; color: var(--ok); white-space: nowrap; }
+.hist b.neg { color: var(--muted); }
+.pill { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; }
+.pill.pending { border-color: var(--accent); color: var(--accent); }
+.pill.sent, .pill.approved { border-color: var(--ok); color: var(--ok); }
+.rules { color: var(--muted); font-size: 14.5px; padding-left: 1.2em; margin: 0; }
+.rules li { margin: 0 0 6px; }
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: 14px; z-index: 9; max-width: calc(100% - 32px); }
+footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
+<main class="wrap">
+  <h1>Rewards</h1>
+  <p class="lede">Play the daily games, keep your streak alive and invite your friends. Every point counts toward giveaways from Jacob, but the big prizes take months of playing.</p>
+
+  <div class="banner" id="invitedBanner" hidden><b>A friend invited you.</b> Sign up, then play the daily games on 3 different days. You'll get 50 bonus points, and so will your friend.</div>
+
+  <section class="panel" id="acct" aria-live="polite"><p class="sub">Loading…</p></section>
+
+  <section class="panel" id="prizesP">
+    <p class="k">Giveaways</p><h2>Prizes</h2>
+    <p class="sub">Reach a prize's point total and tap Claim. Jacob reviews every request and emails you about your prize. Claiming spends the points.</p>
+    <div class="prizes" id="prizes"><p class="empty">Loading prizes…</p></div>
+  </section>
+
+  <section class="panel" id="inviteP">
+    <p class="k">Invite friends</p><h2>Bring a friend, get 100</h2>
+    <p class="sub">Share your personal link. When a friend signs up through it and plays the daily games on 3 different days, you get 100 points and they get 50. Up to 20 friends.</p>
+    <div id="invite"><p class="empty">Sign up to get your invite link.</p></div>
+  </section>
+
+  <section class="panel">
+    <p class="k">Points</p><h2>How to earn</h2>
+    <table class="earn">
+      <tr><td>Finish today's <a href="../play/#know">Know Jacob?</a> set<br><small>Once a day</small></td><td>+10</td></tr>
+      <tr><td>Get all 5 right on Know Jacob?</td><td>+5</td></tr>
+      <tr><td>Finish today's <a href="../play/#daily">Daily Sports Trivia</a><br><small>Once a day</small></td><td>+5</td></tr>
+      <tr><td>Score in a round of <a href="../play/#scramble">Headline Scramble</a><br><small>Up to 3 rounds a day</small></td><td>+2</td></tr>
+      <tr><td>Every 7 days in a row<br><small>Play a daily set (Know Jacob? or Daily Trivia) each day to keep your streak</small></td><td>+50</td></tr>
+      <tr><td>Every 30 days in a row</td><td>+250</td></tr>
+      <tr><td>A friend you invited plays on 3 different days</td><td>+100</td></tr>
+    </table>
+  </section>
+
+  <section class="panel">
+    <p class="k">The regulars</p><h2>Honor Roll</h2>
+    <p class="sub" id="players">The most loyal players on jgoldmedia.com.</p>
+    <div class="boards">
+      <div><h3>Longest active streaks</h3><ol id="bStreak"><li class="empty">Loading…</li></ol></div>
+      <div><h3>Most points this month</h3><ol id="bMonth"><li class="empty">Loading…</li></ol></div>
+    </div>
+  </section>
+
+  <section class="panel" id="histP" hidden>
+    <p class="k">Your account</p><h2>History</h2>
+    <div id="claims"></div>
+    <ul class="hist" id="hist"></ul>
+  </section>
+
+  <section class="panel" id="rules">
+    <p class="k">The fine print</p><h2>Rules</h2>
+    <ol class="rules">
+      <li>Free to join and play. No purchase is ever needed, and points can't be bought, sold or traded.</li>
+      <li>One account per person. Points have no cash value.</li>
+      <li>Points are counted on Jacob's server, using Eastern time for each day. Points only count while you're signed in, but games you play while signed out count if you sign in the same day.</li>
+      <li>Prize requests are reviewed by Jacob. He may turn down a request, take away points or close an account for cheating, extra accounts or automated play.</li>
+      <li>If a prize needs to be shipped, Jacob will email you for an address. Players under 18 need a parent's permission to accept a prize.</li>
+      <li>Prizes, point values and these rules can change, and the program can end at any time. Points already claimed for a prize will be honored.</li>
+      <li>Your name appears on the Honor Roll. Your email is only used for sign-in and prize contact, and is never shown.</li>
+    </ol>
+  </section>
+</main>
+<footer class="wrap" id="foot"><a href="../play/">Play the games</a> · <a href="../index.html">See the portfolio</a></footer>
+
+<script src="../data/rewards.js?v=1"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const num = n => Number(n || 0).toLocaleString("en-US");
+  const fmtDay = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+  const FORM_KEY = "4e8c3404-5e08-4c89-859a-360f46a3e2a1";   // Web3Forms (public by design): emails Jacob when someone claims a prize
+  let me = null, user = null, rewards = [], board = null, email = "";
+
+  if (!JGR.hasSession() && JGR.refCode()) $("invitedBanner").hidden = false;
+
+  // ---------- account panel ----------
+  function signedOut(note) {
+    const pend = JGR.pending();
+    $("acct").innerHTML = `<p class="k">Your account</p><h2>Sign up or sign in</h2>
+      <p class="sub">It's free. Enter your email and we'll send you a 6-digit code. No password needed.${pend.length ? ` <b>You've already played today:</b> sign up now and those points count.` : ""}</p>
+      <form class="field" id="emailF"><input type="email" id="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address" value="${esc(email)}"><button class="btn primary" type="submit">Send my code</button></form>
+      <p class="msg${note ? " err" : ""}" id="m1">${esc(note || "")}</p>`;
+    $("emailF").addEventListener("submit", async ev => {
+      ev.preventDefault(); email = $("email").value.trim(); const b = ev.submitter || $("emailF").querySelector("button");
+      b.disabled = true; $("m1").className = "msg"; $("m1").textContent = "Sending…";
+      try { await JGR.sendCode(email); codeStep(); }
+      catch (e) { $("m1").className = "msg err"; $("m1").textContent = e.message; b.disabled = false; }
+    });
+  }
+  function codeStep() {
+    $("acct").innerHTML = `<p class="k">Your account</p><h2>Check your email</h2>
+      <p class="sub">We sent a code to <b>${esc(email)}</b>. Enter it below, or tap the link in the email. It can take a minute, so check your spam folder too.</p>
+      <form class="field" id="codeF"><input class="code" id="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" maxlength="8" placeholder="000000" aria-label="Code from the email"><button class="btn primary" type="submit">Sign in</button></form>
+      <p class="msg" id="m2"></p>
+      <div class="row"><button class="link" type="button" id="resend">Send a new code</button><button class="link" type="button" id="other">Use a different email</button></div>`;
+    $("code").focus();
+    $("codeF").addEventListener("submit", async ev => {
+      ev.preventDefault(); const b = $("codeF").querySelector("button"); b.disabled = true; $("m2").className = "msg"; $("m2").textContent = "Checking…";
+      try { await JGR.verify(email, $("code").value.trim()); await load(); }
+      catch (e) { $("m2").className = "msg err"; $("m2").textContent = e.message; b.disabled = false; }
+    });
+    $("resend").addEventListener("click", async () => { try { await JGR.sendCode(email); $("m2").className = "msg"; $("m2").textContent = "New code sent."; } catch (e) { $("m2").className = "msg err"; $("m2").textContent = e.message; } });
+    $("other").addEventListener("click", () => signedOut());
+  }
+  function nameStep() {
+    $("acct").innerHTML = `<p class="k">Almost done</p><h2>Pick your player name</h2>
+      <p class="sub">This is the name other players see on the Honor Roll. First name and last initial works well.${JGR.refCode() ? " You were invited by a friend, so you'll both get bonus points after you play on 3 different days." : ""}</p>
+      <form class="field" id="nameF"><input id="pname" required minlength="2" maxlength="24" autocomplete="nickname" placeholder="e.g. Sam K." aria-label="Player name"><button class="btn primary" type="submit">Start earning</button></form>
+      <p class="msg" id="m3"></p>`;
+    $("pname").focus();
+    $("nameF").addEventListener("submit", async ev => {
+      ev.preventDefault(); const b = $("nameF").querySelector("button"); b.disabled = true;
+      try { await JGR.join($("pname").value); try { localStorage.removeItem("jg-ref"); } catch (e) {} $("invitedBanner").hidden = true; await load(); }
+      catch (e) { $("m3").className = "msg err"; $("m3").textContent = e.message; b.disabled = false; }
+    });
+  }
+  function dashboard() {
+    const t = me.today || {};
+    const item = (done, href, label, pts) => `<li class="${done ? "done" : ""}"><span class="ck" aria-hidden="true">${done ? "✓" : ""}</span><a href="${href}">${label}</a><small>${done ? "Done" : pts}</small></li>`;
+    $("acct").innerHTML = `<p class="k">Welcome back</p><h2>${esc(me.name)}</h2>
+      ${me.banned ? `<p class="msg err">This account is paused and isn't earning points. Contact Jacob if you think that's a mistake.</p>` : ""}
+      <div class="stats">
+        <div class="stat"><b>${num(me.balance)}</b><span>Points</span></div>
+        <div class="stat"><b>${me.streak}</b><span>Day streak</span></div>
+        <div class="stat"><b>${me.best}</b><span>Best streak</span></div>
+        <div class="stat"><b>${num(me.earned)}</b><span>Earned all-time</span></div>
+      </div>
+      <p class="k">Today</p>
+      <ul class="today">
+        ${item(t.know, "../play/#know", "Know Jacob? daily set", "+10, +5 for 5/5")}
+        ${item(t.trivia, "../play/#daily", "Daily Sports Trivia", "+5")}
+        ${item(t.scramble >= 3, "../play/#scramble", `Headline Scramble (${t.scramble || 0} of 3 rounds)`, "+2 a round")}
+      </ul>
+      <p class="sub" style="margin-top:12px">${nextBonus()}</p>
+      <div class="row"><a class="btn primary" href="../play/#${!t.know ? "know" : !t.trivia ? "daily" : "scramble"}">Play now →</a></div>`;
+  }
+  function nextBonus() {
+    const s = me.streak || 0;
+    const to7 = 7 - (s % 7), to30 = 30 - (s % 30);
+    if (!s) return "Play a daily set today to start a streak. Every 7 days in a row earns 50 bonus points.";
+    return to30 <= to7 ? `${to30} more day${to30 === 1 ? "" : "s"} in a row for the 250-point 30-day bonus.` : `${to7} more day${to7 === 1 ? "" : "s"} in a row for your next 50-point streak bonus.`;
+  }
+
+  // ---------- prizes, invite, honor roll, history ----------
+  function renderPrizes() {
+    const bal = me && me.joined ? me.balance : 0, pending = me && (me.claims || []).find(c => c.status === "pending");
+    if (!rewards.length) { $("prizes").innerHTML = `<p class="empty">Prizes are coming soon.</p>`; return; }
+    $("prizes").innerHTML = rewards.map(r => {
+      const pct = Math.min(100, bal / r.cost * 100), can = me && me.joined && !me.banned && bal >= r.cost && !pending;
+      const status = !me || !me.joined ? "Sign up to start earning" : bal >= r.cost ? (pending ? "You have a request waiting for review" : "You have enough points!") : `${num(r.cost - bal)} points to go`;
+      return `<div class="prize"><h3>${esc(r.title)}</h3><span class="cost">${num(r.cost)} points</span><p>${esc(r.blurb || "")}</p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.cost}" aria-valuenow="${Math.min(bal, r.cost)}" aria-label="Progress toward ${esc(r.title)}"><i style="width:${pct}%"></i></div>
+        <span class="left">${status}</span>
+        ${can ? `<div class="row"><button class="btn primary claim" type="button" data-id="${esc(r.id)}">Claim</button></div>` : ""}</div>`;
+    }).join("");
+    $("prizes").querySelectorAll(".claim").forEach(b => b.addEventListener("click", () => claim(rewards.find(r => r.id === b.dataset.id), b)));
+  }
+  async function claim(r, b) {
+    if (!confirm(`Claim the ${r.title} for ${num(r.cost)} points? Jacob will review your request and email you.`)) return;
+    b.disabled = true;
+    try {
+      const res = await JGR.claim(r.id);
+      fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ access_key: FORM_KEY, subject: `Rewards claim: ${r.title} (${me.name})`, from_name: "jgoldmedia.com Rewards", name: me.name, email: user.email,
+          message: `${me.name} (${user.email}) claimed the ${r.title} for ${num(r.cost)} points.\nClaim #${res.claim}. Points left: ${num(res.balance)}. Best streak: ${me.best}. All-time points: ${num(me.earned)}.\nAsk Claude to approve or deny claim #${res.claim}.` }) }).catch(() => {});
+      toast("Request sent! Jacob will review it and email you.");
+      await load();
+    } catch (e) { toast(e.message); b.disabled = false; }
+  }
+  function renderInvite() {
+    if (!me || !me.joined) { $("invite").innerHTML = `<p class="empty">Sign up to get your invite link.</p>`; return; }
+    const link = `https://jgoldmedia.com/rewards/?ref=${me.code}`, inv = me.invited || {};
+    $("invite").innerHTML = `<div class="invite"><input id="inv" readonly value="${esc(link)}" aria-label="Your invite link"><button class="btn primary" type="button" id="invShare">Share</button><button class="btn" type="button" id="invCopy">Copy</button></div>
+      <p class="sub" style="margin:12px 0 0">${inv.joined ? `${inv.joined} friend${inv.joined === 1 ? "" : "s"} joined with your link · ${inv.paid} invite bonus${inv.paid === 1 ? "" : "es"} earned (${num(inv.paid * 100)} points)` : "No friends have joined yet."}</p>`;
+    const copy = async () => { try { await navigator.clipboard.writeText(link); toast("Invite link copied"); } catch (e) { $("inv").select(); } };
+    $("invCopy").addEventListener("click", copy);
+    $("invShare").addEventListener("click", async () => {
+      const text = "Play Jacob Gold's daily sports games with me and earn points toward giveaways.";
+      if (navigator.share) { try { await navigator.share({ title: "Jacob Gold Rewards", text, url: link }); } catch (e) {} } else copy();
+    });
+  }
+  function renderBoard() {
+    if (!board) return;
+    const mine = n => me && me.joined && n === me.name ? ' class="me"' : "";
+    $("bStreak").innerHTML = board.streaks.length ? board.streaks.map(x => `<li${mine(x.name)}><span>${esc(x.name)}</span><b>${x.streak} day${x.streak === 1 ? "" : "s"}</b></li>`).join("") : `<li class="empty">Be the first. Play today's games.</li>`;
+    $("bMonth").innerHTML = board.month.length ? board.month.map(x => `<li${mine(x.name)}><span>${esc(x.name)}</span><b>${num(x.points)}</b></li>`).join("") : `<li class="empty">No points yet this month.</li>`;
+    if (board.players) $("players").textContent = `The most loyal of ${num(board.players)} player${board.players === 1 ? "" : "s"} on jgoldmedia.com.`;
+  }
+  function renderHistory() {
+    if (!me || !me.joined) { $("histP").hidden = true; return; }
+    $("histP").hidden = false;
+    const cl = me.claims || [];
+    $("claims").innerHTML = cl.length ? `<p class="k">Prize requests</p><ul class="hist">${cl.map(c => `<li><span>${esc(c.title)} <span class="pill ${esc(c.status)}">${esc(c.status === "sent" ? "sent" : c.status)}</span></span><time>${fmtDay(c.created_at.slice(0, 10))}</time><b class="neg">${c.status === "denied" ? "refunded" : "−" + num(c.cost)}</b></li>`).join("")}</ul><p class="k" style="margin-top:18px">Points</p>` : "";
+    $("hist").innerHTML = (me.history || []).length ? me.history.map(h => `<li><span>${esc(JGR.LABEL[h.kind] || h.kind)}</span><time>${fmtDay(h.day)}</time><b>+${num(h.points)}</b></li>`).join("") : `<li class="empty">Play a game to earn your first points.</li>`;
+  }
+  function renderAll() { renderPrizes(); renderInvite(); renderBoard(); renderHistory(); }
+  function footer() {
+    $("foot").innerHTML = `${user ? `Signed in as ${esc(user.email)} · <button class="link" type="button" id="out">Sign out</button> · ` : ""}<a href="../play/">Play the games</a> · <a href="../index.html">See the portfolio</a>`;
+    const o = $("out"); if (o) o.addEventListener("click", async () => { await JGR.signOut(); me = null; user = null; signedOut(); renderAll(); footer(); });
+  }
+
+  // ---------- load ----------
+  let loading = null;
+  function load() { return loading || (loading = (async () => {
+    try {
+      const s = await JGR.session(); user = s && s.user;
+      if (!user) { me = null; signedOut(); }
+      else {
+        me = await JGR.me();
+        if (!me.joined) nameStep();
+        else {
+          const got = JGR.total(await JGR.flush());
+          if (got) { me = await JGR.me(); toast(`+${got} points from the games you played today`); }
+          dashboard();
+        }
+      }
+    } catch (e) { me = null; signedOut(e.message); }
+    footer(); renderAll();
+    JGR.leaderboard().then(b => { board = b; renderBoard(); }).catch(() => {});
+  })().finally(() => { loading = null; })); }
+
+  JGR.rewards().then(r => { rewards = r; renderPrizes(); }).catch(() => { $("prizes").innerHTML = `<p class="empty">Couldn't load prizes right now.</p>`; });
+  if (JGR.hasSession() || /access_token|code=/.test(location.hash + location.search)) load();
+  else { signedOut(); footer(); renderAll(); JGR.leaderboard().then(b => { board = b; renderBoard(); }).catch(() => { $("bStreak").innerHTML = $("bMonth").innerHTML = `<li class="empty">Couldn't load the Honor Roll.</li>`; }); }
+  // Signing in with the link in the email lands here with the session in the URL
+  JGR.client().then(c => c.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_IN" && s && (!user || user.id !== s.user.id)) setTimeout(load, 0); })).catch(() => {});
+})();
+</script>
+</body>
+</html>

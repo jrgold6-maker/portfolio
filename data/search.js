@@ -57,6 +57,7 @@
     const ps = (window.PHOTOS || []).filter(p => p.album === a.id); if (!ps.length) return;
     add({ type: "Photos", title: `Photos · ${a.title}`, sub: `${a.sub} · ${ps.length} photo${ps.length === 1 ? "" : "s"}`, text: "photos pictures gallery " + ps.map(p => p.caption).join(" "), href: "photos/#" + a.id });
   });
+  add({ type: "Game", title: "Rewards", sub: "Points, streaks, invites and giveaways", text: "rewards points giveaway prizes streak invite friends referral honor roll leaderboard sign up", href: "rewards/" });
   add({ type: "Page", title: "Listen Live", sub: "Live shows, schedule and alerts", text: "live listen watch radio alerts notifications schedule", href: "live/", newTab: true });
 
   function jump(id) { close(); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }

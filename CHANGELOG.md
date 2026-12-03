@@ -170,3 +170,12 @@
 - Episodes 360 Sports hosted now reads 8, counting the Dec 2 "Frenzy".
 - Know Jacob? number questions ("How many 360 Sports episodes has Jacob hosted?" and five others) build their answer and choices from the live count, so they stay correct as the resume grows.
 - Episode and podcast lists moved from index.html into data/episodes.js so the homepage and the game share them.
+
+## v41 (2026-12-03)
+- New Rewards program at jgoldmedia.com/rewards. Players sign up free with their email (a 6-digit code, no password) and earn points on Jacob's server, so points can't be faked in the browser.
+- Points: +10 for each day's Know Jacob? set (+5 more for 5/5), +5 for Daily Sports Trivia, +2 per Headline Scramble round (3 a day), +50 for every 7 days in a row, +250 for every 30 days in a row, and +100 for each invited friend who plays on 3 different days (the friend gets +50; up to 20 friends).
+- Prizes: Gold Fan Prize at 4,000 points (about 3 to 4 months of daily play) and Grand Prize at 10,000 (about 8 months). Prize details are "to be announced" until Jacob picks them. Claims go to Jacob for approval, and he gets an email for each one.
+- Honor Roll of the longest active streaks and the most points this month, a personal invite link, points history and rules.
+- Play page: a points bar under the title and a "+15 points" pop-up after each game. Games played before signing up count if the player signs up the same day.
+- Homepage: a Rewards tile in the Play section, and Rewards in site search.
+- Database setup saved in supabase/rewards.sql.

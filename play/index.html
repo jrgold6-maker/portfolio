@@ -92,6 +92,10 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 .champ { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--accent); border-radius: 6px; font-family: var(--display); font-size: 26px; text-transform: uppercase; }
 .pending { text-align: center; padding: 20px 0 6px; }
 .count { font-family: var(--display); font-size: clamp(40px, 9vw, 64px); font-weight: 800; color: var(--accent); line-height: 1; }
+.rw { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 14px; margin: 0 0 18px; text-decoration: none; font-size: 15px; }
+.rw:hover { border-color: var(--accent); }
+.rw b { color: var(--accent); font-family: var(--mono); font-weight: 500; }
+.rw i { font-style: normal; margin-left: auto; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: 14px; z-index: 9; }
 footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
 </style>
@@ -101,6 +105,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <main class="wrap">
   <h1>Play</h1>
   <p class="lede">Sports games from Jacob Gold. Test yourself, then share your score.</p>
+  <a class="rw" id="rw" href="../rewards/"><span>🏆 Earn points for playing every day and win giveaways.</span><i>Rewards →</i></a>
   <div class="tabs" role="tablist" aria-label="Games">
     <button class="tab" role="tab" data-tab="know">Know Jacob?</button>
     <button class="tab" role="tab" data-tab="daily">Daily Trivia</button>
@@ -113,7 +118,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   <section class="panel" id="scramble" hidden></section>
   <section class="panel" id="bracket" hidden></section>
 </main>
-<footer class="wrap">Scores and picks are saved on this device only. <a href="../live/">Listen to Jacob live</a> · <a href="../index.html">See the portfolio</a></footer>
+<footer class="wrap">Points are saved to your <a href="../rewards/">Rewards</a> account when you're signed in. Scores and picks are saved on this device. <a href="../live/">Listen to Jacob live</a> · <a href="../index.html">See the portfolio</a></footer>
 
 <script src="../data/trivia.js?v=3"></script>
 <script src="../data/articles.js?v=20261201c"></script>
@@ -121,6 +126,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <script src="../data/stats.js?v=1"></script>
 <script src="../data/bracket.js?v=1"></script>
 <script src="../data/install.js?v=1"></script>
+<script src="../data/rewards.js?v=1"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -129,6 +135,24 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
                   set(k, v) { try { localStorage.setItem("jg-" + k, JSON.stringify(v)); } catch (e) {} } };
   function rng(seed) { let s = seed >>> 0 || 1; return () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296; }
   function shuffle(a, r) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor((r || Math.random)() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  // ---------- Rewards ----------
+  const R = window.JGR;
+  function rwBar(res) {
+    const el = $("rw"); if (!el || !R) return;
+    if (res && res.balance !== undefined) { el.innerHTML = `<span>🏆 <b>${Number(res.balance).toLocaleString("en-US")}</b> points · Streak <b>${res.streak || 0}</b></span><i>Rewards →</i>`; return; }
+    const pend = R.pending().length;
+    if (!R.hasSession()) el.innerHTML = pend ? `<span>🏆 You've earned points today. <b>Sign up</b> to keep them.</span><i>Sign up →</i>` : `<span>🏆 Earn points for playing every day and win giveaways.</span><i>Sign up →</i>`;
+  }
+  async function reward(game, score) {
+    if (!R) return;
+    const res = await R.play(game, score);
+    if (res && res.earned && res.earned.length) {
+      const pts = res.earned.reduce((a, e) => a + e.points, 0), streak = res.earned.find(e => /^streak/.test(e.kind));
+      toast(`+${pts} points${streak ? ` · ${streak.streak}-day streak bonus!` : ""}`);
+    } else if (!res && !R.hasSession()) setTimeout(() => toast("Sign up for Rewards to bank today's points"), 400);
+    rwBar(res);
+  }
+  if (R && R.hasSession()) R.client().then(c => c.rpc("rw_me")).then(({ data }) => { if (data && data.joined) rwBar(data); }).catch(() => {}); else rwBar();
   function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
   async function share(text) {
     const url = location.href.split("#")[0] + location.hash;
@@ -213,7 +237,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
         onDone(score) {
           const s = store.get("know", blank);
           s.streak = (s.last === yest ? s.streak : 0) + 1; s.last = day; s.best = Math.max(s.best, s.streak); s.scores[day] = score;
-          store.set("know", s);
+          store.set("know", s); reward("know", score);
         }
       });
     },
@@ -239,7 +263,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
         onDone(score) {
           const s = store.get("daily", { last: null, streak: 0, best: 0, scores: {} });
           s.streak = (s.last === yest ? s.streak : 0) + 1; s.last = day; s.best = Math.max(s.best, s.streak); s.scores[day] = score;
-          store.set("daily", s);
+          store.set("daily", s); reward("trivia", score);
         }
       });
     },
@@ -272,7 +296,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
         $("hintb").addEventListener("click", () => { const c = deck[k % deck.length]; hints++; const words = c.t.split(" "); $("hnt").textContent = words.map(w => w.slice(0, Math.min(hints, w.length)) + "·".repeat(Math.max(0, w.length - hints))).join("  "); });
         $("skip").addEventListener("click", () => { k++; show(); });
         function end() {
-          const b = Math.max(store.get("scramble-best", 0), pts); store.set("scramble-best", b);
+          const b = Math.max(store.get("scramble-best", 0), pts); store.set("scramble-best", b); if (pts > 0) reward("scramble", pts);
           box.innerHTML = `<div class="result"><p class="k">Time!</p><div class="big">${pts}</div><div class="rank">${solved.length} headline${solved.length === 1 ? "" : "s"} solved</div><p class="sub">Your best: ${b} points</p>
             ${solved.length ? `<ul class="solved">${solved.map(c => `<li>${esc(c.t)} · <a href="${esc(c.url)}"${c.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${c.kind === "Article" ? "Read it" : "Watch it"} →</a></li>`).join("")}</ul>` : ""}
             <div class="row"><button class="btn primary sh" type="button">Share my score</button><button class="btn again" type="button">Play again</button></div></div>`;

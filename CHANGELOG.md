@@ -157,3 +157,6 @@
 
 ## v37 (2026-12-02)
 - Added tonight's 360 Sports (Dec 2, "Frenzy", 30:53, Jacob hosting) to Episodes & Clips, and turned on its "In case you missed it" card on the homepage and Live page through Dec 9.
+
+## v38 (2026-12-02)
+- Contact form now emails jrg6474@psu.edu. The old Web3Forms access key had been created with Jacob's Gmail, so messages were going there; switched to a new key registered to his Penn State address.

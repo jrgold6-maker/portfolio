@@ -30,6 +30,7 @@
   const ERR = {
     not_enough_points: "You don't have enough points for that prize yet.",
     claim_pending: "You already have a prize request waiting for Jacob's review.",
+    already_claimed: "You've already claimed this prize this season.",
     bad_name: "Use 2 to 24 letters, numbers, spaces, periods, apostrophes or hyphens.",
     not_allowed: "This account can't claim prizes. Contact Jacob if you think that's a mistake.",
     no_reward: "That prize isn't available any more.",
@@ -49,7 +50,8 @@
   window.JGR = {
     LABEL: {
       know: "Know Jacob? daily set", know_perfect: "Perfect 5/5 bonus", trivia: "Daily Sports Trivia", scramble: "Headline Scramble round",
-      streak7: "7-day streak bonus", streak30: "30-day streak bonus", referral: "A friend you invited joined", welcome: "Invite welcome bonus", bonus: "Bonus from Jacob"
+      streak7: "7-day streak bonus", streak30: "30-day streak bonus", referral: "A friend you invited joined", welcome: "Invite welcome bonus", bonus: "Bonus from Jacob",
+      accuracy: "Monthly accuracy ranking"
     },
     hasSession, todayET, client,
     async session() { const c = await client(); const { data } = await c.auth.getSession(); return data.session; },
@@ -70,7 +72,7 @@
     claim: id => rpc("rw_claim", { p_reward: id }),
     leaderboard: () => rpc("rw_leaderboard"),
     async rewards() { const c = await client(); const { data, error } = await c.from("rw_rewards").select("id,title,blurb,cost").order("sort"); if (error) throw error; return data || []; },
-    // Games call this when a round ends. Returns { earned: [...], balance, streak } or null when signed out.
+    // Games call this when a round ends. Returns { earned: [...], season_points, streak } or null when signed out.
     async play(game, score) {
       if (!hasSession()) { queue(game, score); return null; }
       try { return await rpc("rw_play", { p_game: game, p_score: score | 0 }); }

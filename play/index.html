@@ -126,7 +126,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <script src="../data/stats.js?v=1"></script>
 <script src="../data/bracket.js?v=1"></script>
 <script src="../data/install.js?v=1"></script>
-<script src="../data/rewards.js?v=1"></script>
+<script src="../data/rewards.js?v=2"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
@@ -139,7 +139,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   const R = window.JGR;
   function rwBar(res) {
     const el = $("rw"); if (!el || !R) return;
-    if (res && res.balance !== undefined) { el.innerHTML = `<span>🏆 <b>${Number(res.balance).toLocaleString("en-US")}</b> points · Streak <b>${res.streak || 0}</b></span><i>Rewards →</i>`; return; }
+    if (res && res.season_points !== undefined) { el.innerHTML = `<span>🏆 <b>${Number(res.season_points).toLocaleString("en-US")}</b> season points · Streak <b>${res.streak || 0}</b></span><i>Rewards →</i>`; return; }
     const pend = R.pending().length;
     if (!R.hasSession()) el.innerHTML = pend ? `<span>🏆 You've earned points today. <b>Sign up</b> to keep them.</span><i>Sign up →</i>` : `<span>🏆 Earn points for playing every day and win giveaways.</span><i>Sign up →</i>`;
   }
@@ -148,11 +148,12 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     const res = await R.play(game, score);
     if (res && res.earned && res.earned.length) {
       const pts = res.earned.reduce((a, e) => a + e.points, 0), streak = res.earned.find(e => /^streak/.test(e.kind));
-      toast(`+${pts} points${streak ? ` · ${streak.streak}-day streak bonus!` : ""}`);
+      const sc = res.earned.find(e => e.score !== undefined);
+      toast(`+${pts} points${sc ? ` (${sc.score} right)` : ""}${streak ? ` · ${streak.streak}-day streak bonus!` : ""}`);
     } else if (!res && !R.hasSession()) setTimeout(() => toast("Sign up for Rewards to bank today's points"), 400);
     rwBar(res);
   }
-  if (R && R.hasSession()) R.client().then(c => c.rpc("rw_me")).then(({ data }) => { if (data && data.joined) rwBar(data); }).catch(() => {}); else rwBar();
+  if (R && R.hasSession()) R.client().then(c => c.rpc("rw_me")).then(({ data }) => { if (data && data.joined) rwBar({ season_points: data.season.mine.points, streak: data.streak }); }).catch(() => {}); else rwBar();
   function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
   async function share(text) {
     const url = location.href.split("#")[0] + location.hash;

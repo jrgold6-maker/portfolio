@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Rewards — Jacob Gold</title>
-<meta name="description" content="Play Jacob Gold's daily games, keep your streak alive, invite friends and earn points toward giveaways.">
+<meta name="description" content="Play Jacob Gold's daily games, climb the season standings and win a signed photo or a Visa gift card.">
 <meta property="og:title" content="Jacob Gold Rewards">
-<meta property="og:description" content="Play the daily games at jgoldmedia.com, build a streak, invite friends and earn points toward giveaways.">
+<meta property="og:description" content="Play the daily games at jgoldmedia.com, climb the season standings and win a signed photo or a Visa gift card.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
 <meta name="theme-color" content="#0b1220">
@@ -76,8 +76,7 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 .earn small { color: var(--muted); }
 .invite { display: flex; gap: 10px; flex-wrap: wrap; }
 .invite input { flex: 1 1 240px; min-width: 0; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 12px 14px; font-family: var(--mono); font-size: 14px; }
-.boards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-@media (max-width: 640px) { .boards { grid-template-columns: 1fr; } }
+.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 18px; }
 .boards h3 { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 .boards ol { margin: 0; padding: 0; list-style: none; counter-reset: r; }
 .boards li { counter-increment: r; display: flex; gap: 10px; border-top: 1px solid var(--line); padding: 8px 0; }
@@ -95,6 +94,17 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 .pill { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 99px; padding: 2px 8px; }
 .pill.pending { border-color: var(--accent); color: var(--accent); }
 .pill.sent, .pill.approved { border-color: var(--ok); color: var(--ok); }
+.race-head { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.race-head b { color: var(--accent); font-weight: 500; }
+.standings { margin: 0; padding: 0; list-style: none; counter-reset: r; }
+.standings li { counter-increment: r; display: grid; grid-template-columns: 2em 1fr auto; gap: 4px 10px; align-items: center; border-top: 1px solid var(--line); padding: 9px 0; }
+.standings li::before { content: counter(r); font-family: var(--display); font-weight: 800; font-size: 22px; color: var(--muted); }
+.standings li:first-child::before { content: "🏆"; font-size: 18px; }
+.standings li b { font-family: var(--mono); font-weight: 500; }
+.standings li .bar { grid-column: 2 / -1; margin: 0; height: 5px; }
+.standings .me { color: var(--accent); }
+.prize .tag { align-self: flex-start; font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; border: 1px solid var(--accent); color: var(--accent); border-radius: 99px; padding: 2px 8px; }
+.prize.grand { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel2)); }
 .rules { color: var(--muted); font-size: 14.5px; padding-left: 1.2em; margin: 0; }
 .rules li { margin: 0 0 6px; }
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: 14px; z-index: 9; max-width: calc(100% - 32px); }
@@ -105,15 +115,21 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
 <main class="wrap">
   <h1>Rewards</h1>
-  <p class="lede">Play the daily games, keep your streak alive and invite your friends. Every point counts toward giveaways from Jacob, but the big prizes take months of playing.</p>
+  <p class="lede">Play the daily games, answer accurately, keep your streak alive and invite your friends. Every season is a 9-month race: the player with the most points at the end wins a Visa gift card, and everyone who reaches 4,000 points gets a signed photo.</p>
 
   <div class="banner" id="invitedBanner" hidden><b>A friend invited you.</b> Sign up, then play the daily games on 3 different days. You'll get 50 bonus points, and so will your friend.</div>
 
   <section class="panel" id="acct" aria-live="polite"><p class="sub">Loading…</p></section>
 
+  <section class="panel" id="raceP">
+    <p class="k">The race</p><h2 id="raceTitle">Season standings</h2>
+    <div class="race-head" id="raceHead"></div>
+    <ol class="standings" id="standings"><li class="empty">Loading…</li></ol>
+  </section>
+
   <section class="panel" id="prizesP">
     <p class="k">Giveaways</p><h2>Prizes</h2>
-    <p class="sub">Reach a prize's point total and tap Claim. Jacob reviews every request and emails you about your prize. Claiming spends the points.</p>
+    <p class="sub">Points never get spent. They only count toward the current season, and everyone starts from zero when a new season begins.</p>
     <div class="prizes" id="prizes"><p class="empty">Loading prizes…</p></div>
   </section>
 
@@ -127,12 +143,14 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     <p class="k">Points</p><h2>How to earn</h2>
     <table class="earn">
       <tr><td>Finish today's <a href="../play/#know">Know Jacob?</a> set<br><small>Once a day</small></td><td>+10</td></tr>
-      <tr><td>Get all 5 right on Know Jacob?</td><td>+5</td></tr>
       <tr><td>Finish today's <a href="../play/#daily">Daily Sports Trivia</a><br><small>Once a day</small></td><td>+5</td></tr>
+      <tr><td>Each correct answer on the daily sets<br><small>Up to 10 a day</small></td><td>+1</td></tr>
+      <tr><td>Get all 5 right on Know Jacob?</td><td>+5</td></tr>
       <tr><td>Score in a round of <a href="../play/#scramble">Headline Scramble</a><br><small>Up to 3 rounds a day</small></td><td>+2</td></tr>
       <tr><td>Every 7 days in a row<br><small>Play a daily set (Know Jacob? or Daily Trivia) each day to keep your streak</small></td><td>+50</td></tr>
       <tr><td>Every 30 days in a row</td><td>+250</td></tr>
       <tr><td>A friend you invited plays on 3 different days</td><td>+100</td></tr>
+      <tr><td>Most accurate players of the month<br><small>Top 3 on the daily sets, with at least 10 sets that month. Paid when the month ends.</small></td><td>+300 / 200 / 100</td></tr>
     </table>
   </section>
 
@@ -141,6 +159,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     <p class="sub" id="players">The most loyal players on jgoldmedia.com.</p>
     <div class="boards">
       <div><h3>Longest active streaks</h3><ol id="bStreak"><li class="empty">Loading…</li></ol></div>
+      <div><h3>Most accurate this month</h3><ol id="bAcc"><li class="empty">Loading…</li></ol></div>
       <div><h3>Most points this month</h3><ol id="bMonth"><li class="empty">Loading…</li></ol></div>
     </div>
   </section>
@@ -157,22 +176,28 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
       <li>Free to join and play. No purchase is ever needed, and points can't be bought, sold or traded.</li>
       <li>One account per person. Points have no cash value.</li>
       <li>Points are counted on Jacob's server, using Eastern time for each day. Points only count while you're signed in, but games you play while signed out count if you sign in the same day.</li>
-      <li>Prize requests are reviewed by Jacob. He may turn down a request, take away points or close an account for cheating, extra accounts or automated play.</li>
+      <li>Seasons last 9 months. Season 1 runs Dec 1, 2026 through Aug 31, 2027 (Eastern time). Season points start from zero each season.</li>
+      <li>The player with the most points when a season ends wins the Visa gift card. There's one winner per season, and a tie goes to the player who reached the total first.</li>
+      <li>Anyone who reaches 4,000 points in a season can claim a signed photo once that season. Claiming doesn't use up points.</li>
+      <li>Prize requests and winners are reviewed by Jacob. He may turn down a request, take away points or close an account for cheating, extra accounts or automated play.</li>
       <li>If a prize needs to be shipped, Jacob will email you for an address. Players under 18 need a parent's permission to accept a prize.</li>
-      <li>Prizes, point values and these rules can change, and the program can end at any time. Points already claimed for a prize will be honored.</li>
+      <li>Prizes, point values and these rules can change, and the program can end at any time. Prizes already won will be honored.</li>
       <li>Your name appears on the Honor Roll. Your email is only used for sign-in and prize contact, and is never shown.</li>
     </ol>
   </section>
 </main>
 <footer class="wrap" id="foot"><a href="../play/">Play the games</a> · <a href="../index.html">See the portfolio</a></footer>
 
-<script src="../data/rewards.js?v=1"></script>
+<script src="../data/rewards.js?v=2"></script>
 <script>
 (function () {
   const $ = id => document.getElementById(id);
   const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const num = n => Number(n || 0).toLocaleString("en-US");
   const fmtDay = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const fmtLong = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const lastDay = ends => { const d = new Date(ends + "T12:00:00"); d.setDate(d.getDate() - 1); return d.toISOString().slice(0, 10); };
+  const season = () => (me && me.joined && me.season) || (board && board.season) || null;
   function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
   const FORM_KEY = "4e8c3404-5e08-4c89-859a-360f46a3e2a1";   // Web3Forms (public by design): emails Jacob when someone claims a prize
   let me = null, user = null, rewards = [], board = null, email = "";
@@ -221,20 +246,20 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     });
   }
   function dashboard() {
-    const t = me.today || {};
+    const t = me.today || {}, mine = me.season.mine || { points: 0, rank: 1 }, acc = me.accuracy || {};
     const item = (done, href, label, pts) => `<li class="${done ? "done" : ""}"><span class="ck" aria-hidden="true">${done ? "✓" : ""}</span><a href="${href}">${label}</a><small>${done ? "Done" : pts}</small></li>`;
     $("acct").innerHTML = `<p class="k">Welcome back</p><h2>${esc(me.name)}</h2>
       ${me.banned ? `<p class="msg err">This account is paused and isn't earning points. Contact Jacob if you think that's a mistake.</p>` : ""}
       <div class="stats">
-        <div class="stat"><b>${num(me.balance)}</b><span>Points</span></div>
-        <div class="stat"><b>${me.streak}</b><span>Day streak</span></div>
-        <div class="stat"><b>${me.best}</b><span>Best streak</span></div>
-        <div class="stat"><b>${num(me.earned)}</b><span>Earned all-time</span></div>
+        <div class="stat"><b>${num(mine.points)}</b><span>Season ${me.season.n} points</span></div>
+        <div class="stat"><b>#${mine.rank}</b><span>Season rank</span></div>
+        <div class="stat"><b>${me.streak}</b><span>Day streak · best ${me.best}</span></div>
+        <div class="stat"><b>${acc.pct == null ? "—" : Math.round(acc.pct) + "%"}</b><span>${acc.rank ? `Accuracy · #${acc.rank} this month` : acc.sets >= 10 ? "Accuracy this month" : `Accuracy · ${acc.sets || 0} of 10 sets to rank`}</span></div>
       </div>
       <p class="k">Today</p>
       <ul class="today">
-        ${item(t.know, "../play/#know", "Know Jacob? daily set", "+10, +5 for 5/5")}
-        ${item(t.trivia, "../play/#daily", "Daily Sports Trivia", "+5")}
+        ${item(t.know, "../play/#know", "Know Jacob? daily set", "+10, +1 per right answer")}
+        ${item(t.trivia, "../play/#daily", "Daily Sports Trivia", "+5, +1 per right answer")}
         ${item(t.scramble >= 3, "../play/#scramble", `Headline Scramble (${t.scramble || 0} of 3 rounds)`, "+2 a round")}
       </ul>
       <p class="sub" style="margin-top:12px">${nextBonus()}</p>
@@ -249,26 +274,43 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 
   // ---------- prizes, invite, honor roll, history ----------
   function renderPrizes() {
-    const bal = me && me.joined ? me.balance : 0, pending = me && (me.claims || []).find(c => c.status === "pending");
-    if (!rewards.length) { $("prizes").innerHTML = `<p class="empty">Prizes are coming soon.</p>`; return; }
-    $("prizes").innerHTML = rewards.map(r => {
-      const pct = Math.min(100, bal / r.cost * 100), can = me && me.joined && !me.banned && bal >= r.cost && !pending;
-      const status = !me || !me.joined ? "Sign up to start earning" : bal >= r.cost ? (pending ? "You have a request waiting for review" : "You have enough points!") : `${num(r.cost - bal)} points to go`;
-      return `<div class="prize"><h3>${esc(r.title)}</h3><span class="cost">${num(r.cost)} points</span><p>${esc(r.blurb || "")}</p>
-        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.cost}" aria-valuenow="${Math.min(bal, r.cost)}" aria-label="Progress toward ${esc(r.title)}"><i style="width:${pct}%"></i></div>
+    const se = season(), joined = me && me.joined, pts = joined ? me.season.mine.points : 0, claimed = joined ? (me.season.mine.claimed || []) : [];
+    const pending = joined && (me.claims || []).find(c => c.status === "pending");
+    const cards = rewards.map(r => {
+      const pct = Math.min(100, pts / r.cost * 100), done = claimed.includes(r.id), can = joined && !me.banned && pts >= r.cost && !done && !pending;
+      const status = !joined ? "Sign up to start earning" : done ? "Claimed this season ✓" : pts >= r.cost ? (pending ? "You have a request waiting for review" : "You made it! Claim your prize.") : `${num(r.cost - pts)} points to go this season`;
+      return `<div class="prize"><span class="tag">Milestone</span><h3>${esc(r.title)}</h3><span class="cost">${num(r.cost)} season points</span><p>${esc(r.blurb || "")}</p>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${r.cost}" aria-valuenow="${Math.min(pts, r.cost)}" aria-label="Progress toward ${esc(r.title)}"><i style="width:${pct}%"></i></div>
         <span class="left">${status}</span>
         ${can ? `<div class="row"><button class="btn primary claim" type="button" data-id="${esc(r.id)}">Claim</button></div>` : ""}</div>`;
-    }).join("");
+    });
+    if (se) {
+      const top = (se.top || [])[0], ends = fmtLong(lastDay(se.ends));
+      let status = "Sign up to join the race";
+      if (joined) { const m = me.season.mine; status = !m.points ? "Play today to get on the board" : m.rank === 1 ? "You're in first place!" : top ? `You're #${m.rank}, ${num(top.points - m.points)} points behind the leader` : `You're #${m.rank}`; }
+      cards.push(`<div class="prize grand"><span class="tag">Grand prize · Season ${se.n}</span><h3>${esc(se.prize || "Visa Gift Card")}</h3><span class="cost">Most points on ${ends}</span>
+        <p>One winner per season: whoever has the most points when Season ${se.n} ends. Value to be announced.</p><span class="left">${status}</span></div>`);
+    }
+    $("prizes").innerHTML = cards.length ? cards.join("") : `<p class="empty">Prizes are coming soon.</p>`;
     $("prizes").querySelectorAll(".claim").forEach(b => b.addEventListener("click", () => claim(rewards.find(r => r.id === b.dataset.id), b)));
   }
+  function renderRace() {
+    const se = season(); if (!se) return;
+    const ends = lastDay(se.ends), daysLeft = Math.max(0, Math.round((Date.parse(se.ends) - Date.parse(JGR.todayET())) / 864e5));
+    $("raceTitle").textContent = `Season ${se.n} standings`;
+    $("raceHead").innerHTML = `<span>${fmtLong(se.starts)} – ${fmtLong(ends)}</span><span><b>${num(daysLeft)}</b> days left</span><span>Prize: <b>${esc(se.prize || "Visa Gift Card")}</b></span>${se.last && se.last.name ? `<span>Season ${se.last.n} winner: <b>${esc(se.last.name)}</b></span>` : ""}`;
+    const top = se.top || [], max = top.length ? top[0].points : 1, myName = me && me.joined ? me.name : null;
+    $("standings").innerHTML = top.length ? top.map(x => `<li${x.name === myName ? ' class="me"' : ""}><span>${esc(x.name)}</span><b>${num(x.points)}</b><div class="bar"><i style="width:${Math.max(2, x.points / max * 100)}%"></i></div></li>`).join("")
+      : `<li class="empty">No one's on the board yet. Play today's games to take the lead.</li>`;
+  }
   async function claim(r, b) {
-    if (!confirm(`Claim the ${r.title} for ${num(r.cost)} points? Jacob will review your request and email you.`)) return;
+    if (!confirm(`Claim your ${r.title}? It doesn't use up your points. Jacob will review your request and email you.`)) return;
     b.disabled = true;
     try {
       const res = await JGR.claim(r.id);
       fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({ access_key: FORM_KEY, subject: `Rewards claim: ${r.title} (${me.name})`, from_name: "jgoldmedia.com Rewards", name: me.name, email: user.email,
-          message: `${me.name} (${user.email}) claimed the ${r.title} for ${num(r.cost)} points.\nClaim #${res.claim}. Points left: ${num(res.balance)}. Best streak: ${me.best}. All-time points: ${num(me.earned)}.\nAsk Claude to approve or deny claim #${res.claim}.` }) }).catch(() => {});
+          message: `${me.name} (${user.email}) reached ${num(res.season_points)} points in Season ${res.season} and claimed the ${r.title}.\nClaim #${res.claim}. Season rank: #${me.season.mine.rank}. Best streak: ${me.best}. All-time points: ${num(me.earned)}.\nAsk Claude to approve or deny claim #${res.claim}.` }) }).catch(() => {});
       toast("Request sent! Jacob will review it and email you.");
       await load();
     } catch (e) { toast(e.message); b.disabled = false; }
@@ -289,6 +331,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     if (!board) return;
     const mine = n => me && me.joined && n === me.name ? ' class="me"' : "";
     $("bStreak").innerHTML = board.streaks.length ? board.streaks.map(x => `<li${mine(x.name)}><span>${esc(x.name)}</span><b>${x.streak} day${x.streak === 1 ? "" : "s"}</b></li>`).join("") : `<li class="empty">Be the first. Play today's games.</li>`;
+    $("bAcc").innerHTML = (board.accuracy || []).length ? board.accuracy.map(x => `<li${mine(x.name)}><span>${esc(x.name)}</span><b>${Math.round(x.pct)}%</b></li>`).join("") : `<li class="empty">Play 10 daily sets this month to qualify.</li>`;
     $("bMonth").innerHTML = board.month.length ? board.month.map(x => `<li${mine(x.name)}><span>${esc(x.name)}</span><b>${num(x.points)}</b></li>`).join("") : `<li class="empty">No points yet this month.</li>`;
     if (board.players) $("players").textContent = `The most loyal of ${num(board.players)} player${board.players === 1 ? "" : "s"} on jgoldmedia.com.`;
   }
@@ -296,10 +339,16 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     if (!me || !me.joined) { $("histP").hidden = true; return; }
     $("histP").hidden = false;
     const cl = me.claims || [];
-    $("claims").innerHTML = cl.length ? `<p class="k">Prize requests</p><ul class="hist">${cl.map(c => `<li><span>${esc(c.title)} <span class="pill ${esc(c.status)}">${esc(c.status === "sent" ? "sent" : c.status)}</span></span><time>${fmtDay(c.created_at.slice(0, 10))}</time><b class="neg">${c.status === "denied" ? "refunded" : "−" + num(c.cost)}</b></li>`).join("")}</ul><p class="k" style="margin-top:18px">Points</p>` : "";
-    $("hist").innerHTML = (me.history || []).length ? me.history.map(h => `<li><span>${esc(JGR.LABEL[h.kind] || h.kind)}</span><time>${fmtDay(h.day)}</time><b>+${num(h.points)}</b></li>`).join("") : `<li class="empty">Play a game to earn your first points.</li>`;
+    $("claims").innerHTML = cl.length ? `<p class="k">Prize requests</p><ul class="hist">${cl.map(c => `<li><span>${esc(c.title)} <span class="pill ${esc(c.status)}">${esc(c.status === "sent" ? "sent" : c.status)}</span></span><time>${fmtDay(c.created_at.slice(0, 10))}</time><b class="neg">${c.cost ? (c.status === "denied" ? "refunded" : "−" + num(c.cost)) : "milestone"}</b></li>`).join("")}</ul><p class="k" style="margin-top:18px">Points</p>` : "";
+    $("hist").innerHTML = (me.history || []).length ? me.history.map(h => `<li><span>${esc(label(h))}</span><time>${fmtDay(h.day)}</time><b>+${num(h.points)}</b></li>`).join("") : `<li class="empty">Play a game to earn your first points.</li>`;
   }
-  function renderAll() { renderPrizes(); renderInvite(); renderBoard(); renderHistory(); }
+  function label(h) {
+    const m = h.meta || {}, base = JGR.LABEL[h.kind] || h.kind;
+    if (m.score !== undefined && (h.kind === "know" || h.kind === "trivia")) return `${base} (${m.score}/5)`;
+    if (h.kind === "accuracy") return `#${m.rank} most accurate, ${m.month} (${Math.round(m.pct)}%)`;
+    return base;
+  }
+  function renderAll() { renderRace(); renderPrizes(); renderInvite(); renderBoard(); renderHistory(); }
   function footer() {
     $("foot").innerHTML = `${user ? `Signed in as ${esc(user.email)} · <button class="link" type="button" id="out">Sign out</button> · ` : ""}<a href="../play/">Play the games</a> · <a href="../index.html">See the portfolio</a>`;
     const o = $("out"); if (o) o.addEventListener("click", async () => { await JGR.signOut(); me = null; user = null; signedOut(); renderAll(); footer(); });
@@ -322,12 +371,12 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
       }
     } catch (e) { me = null; signedOut(e.message); }
     footer(); renderAll();
-    JGR.leaderboard().then(b => { board = b; renderBoard(); }).catch(() => {});
+    JGR.leaderboard().then(b => { board = b; renderBoard(); renderRace(); renderPrizes(); }).catch(() => {});
   })().finally(() => { loading = null; })); }
 
   JGR.rewards().then(r => { rewards = r; renderPrizes(); }).catch(() => { $("prizes").innerHTML = `<p class="empty">Couldn't load prizes right now.</p>`; });
   if (JGR.hasSession() || /access_token|code=/.test(location.hash + location.search)) load();
-  else { signedOut(); footer(); renderAll(); JGR.leaderboard().then(b => { board = b; renderBoard(); }).catch(() => { $("bStreak").innerHTML = $("bMonth").innerHTML = `<li class="empty">Couldn't load the Honor Roll.</li>`; }); }
+  else { signedOut(); footer(); renderAll(); JGR.leaderboard().then(b => { board = b; renderBoard(); renderRace(); renderPrizes(); }).catch(() => { $("bStreak").innerHTML = $("bMonth").innerHTML = `<li class="empty">Couldn't load the Honor Roll.</li>`; }); }
   // Signing in with the link in the email lands here with the session in the URL
   JGR.client().then(c => c.auth.onAuthStateChange((ev, s) => { if (ev === "SIGNED_IN" && s && (!user || user.id !== s.user.id)) setTimeout(load, 0); })).catch(() => {});
 })();

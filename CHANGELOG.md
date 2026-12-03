@@ -179,3 +179,11 @@
 - Play page: a points bar under the title and a "+15 points" pop-up after each game. Games played before signing up count if the player signs up the same day.
 - Homepage: a Rewards tile in the Play section, and Rewards in site search.
 - Database setup saved in supabase/rewards.sql.
+
+## v42 (2026-12-03)
+- Rewards is now a 9-month race. Season 1 runs Dec 1, 2026 – Aug 31, 2027. The player with the most points when the season ends wins a Visa gift card (one winner per season; value to be announced). Season points start from zero each season.
+- Signed Photo is a milestone: anyone who reaches 4,000 points in a season can claim it once that season. Claiming no longer spends points.
+- Accuracy counts: +1 point per correct answer on Know Jacob? and Daily Sports Trivia, and the 3 most accurate players each month (at least 10 daily sets) get +300, +200 and +100 when the month ends.
+- Rewards page: Season standings with days left, a dashboard with season points, season rank, streak and accuracy, a "Most accurate this month" Honor Roll list, and updated How to earn and Rules.
+- Play page: the points bar shows season points, and the pop-up shows how many you got right.
+- Database changes saved in supabase/rewards-2-accuracy.sql, rewards-3-season.sql and rewards-4-race.sql.

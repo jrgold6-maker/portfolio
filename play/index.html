@@ -153,7 +153,19 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     } else if (!res && !R.hasSession()) setTimeout(() => toast("Sign up for Rewards to bank today's points"), 400);
     rwBar(res);
   }
-  if (R && R.hasSession()) R.client().then(c => c.rpc("rw_me")).then(({ data }) => { if (data && data.joined) rwBar({ season_points: data.season.mine.points, streak: data.streak }); }).catch(() => {}); else rwBar();
+  function syncToday(t) {
+    const day = todayET(), sc = t.scores || {}, yest = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(new Date(Date.now() - 864e5));
+    [["know", "know"], ["trivia", "daily"]].forEach(([k, key]) => {
+      if (!t[k]) return; const s = store.get(key, { last: null, streak: 0, best: 0, scores: {} });
+      if (s.scores[day] !== undefined) return;
+      s.streak = (s.last === yest ? s.streak : 0) + 1; s.last = day; s.best = Math.max(s.best, s.streak); s.scores[day] = sc[k] || 0; store.set(key, s);
+    });
+    if (t.scramble && (store.get("scramble-day", {}).day !== day)) store.set("scramble-day", { day, score: sc.scramble || 0 });
+  }
+  const ready = !(R && R.hasSession()) ? Promise.resolve() : Promise.race([
+    R.client().then(c => c.rpc("rw_me")).then(({ data }) => { if (data && data.joined) { syncToday(data.today || {}); rwBar({ season_points: data.season.mine.points, streak: data.streak }); } }).catch(() => {}),
+    new Promise(res => setTimeout(res, 3000))]);
+  if (!(R && R.hasSession())) rwBar();
   function toast(t) { const d = document.createElement("div"); d.className = "toast"; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 2200); }
   async function share(text) {
     const url = location.href.split("#")[0] + location.hash;
@@ -224,17 +236,14 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
                      { min: 4, label: "Front-row regular", text: "You've clearly been tuning in. New questions at midnight Eastern." },
                      { min: 2, label: "Solid listener", text: "Not bad. Catch up on the portfolio and come back tomorrow." },
                      { min: 0, label: "Rookie season", text: "Time to binge the Ripken Report and Bench Banter. New questions tomorrow." }];
-      const bonus = () => quiz($("know"), { kicker: "Know Jacob? · Bonus round", title: "Bonus round", header, sub: "Another bonus round", ranks,
-        questions: shuffle(bank.filter(q => !qs.includes(q))).slice(0, PER), again: bonus });
       const st = store.get("know", blank);
       if (st.scores[day] !== undefined) {
-        $("know").innerHTML = `${header()}<div class="result"><p class="k">Know Jacob? · ${esc(day)}</p><div class="big">${st.scores[day]}/${PER}</div><div class="rank">Done for today</div><p class="sub">5 new questions about Jacob unlock at midnight Eastern. Want more now? Try a bonus round (it doesn't count toward your streak).</p><div class="row"><button class="btn primary sh" type="button">Share my score</button><button class="btn bonus" type="button">Bonus round</button></div></div>`;
+        $("know").innerHTML = `${header()}<div class="result"><p class="k">Know Jacob? · ${esc(day)}</p><div class="big">${st.scores[day]}/${PER}</div><div class="rank">Done for today</div><p class="sub">You get one try a day. 5 new questions about Jacob unlock at midnight Eastern.</p><div class="row"><button class="btn primary sh" type="button">Share my score</button></div></div>`;
         $("know").querySelector(".sh").addEventListener("click", () => share(`I scored ${st.scores[day]}/${PER} on today's Know Jacob? at jgoldmedia.com. Streak: ${streakNow().n}.`));
-        $("know").querySelector(".bonus").addEventListener("click", bonus);
         return;
       }
       quiz($("know"), {
-        kicker: "Know Jacob? · " + day, title: "Today's 5 questions about Jacob", header, questions: qs, ranks, sub: "Bonus round", again: bonus,
+        kicker: "Know Jacob? · " + day, title: "Today's 5 questions about Jacob", header, questions: qs, ranks,
         onDone(score) {
           const s = store.get("know", blank);
           s.streak = (s.last === yest ? s.streak : 0) + 1; s.last = day; s.best = Math.max(s.best, s.streak); s.scores[day] = score;
@@ -276,9 +285,15 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
         .forEach(([t, url]) => pool.push({ t, url, kind: t === "The Rory Story" ? "Article" : "Show" }));
       const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, "");
       const scr = w => { if (w.length < 3 || /\d/.test(w)) return w; let s; let n = 0; do { s = shuffle(w.split("")).join(""); } while (s.toLowerCase() === w.toLowerCase() && ++n < 10); return s; };
-      const best = store.get("scramble-best", 0);
-      box.innerHTML = `<p class="k">Headline Scramble</p><h2>Unscramble Jacob's headlines</h2><p class="sub">Every word's letters are mixed up. Solve as many titles as you can in 90 seconds. Hints cost a point.</p>
-        <p class="sub">Your best: <b>${best}</b> points</p><div class="row"><button class="btn primary go" type="button">Start</button></div>`;
+      const best = store.get("scramble-best", 0), today = todayET(), done = store.get("scramble-day", {});
+      if (done.day === today) {
+        box.innerHTML = `<div class="result"><p class="k">Headline Scramble · ${esc(today)}</p><div class="big">${done.score}</div><div class="rank">Done for today</div><p class="sub">You get one round a day. Come back after midnight Eastern for another shot. Your best: ${best} points.</p>
+          <div class="row"><button class="btn primary sh" type="button">Share my score</button></div></div>`;
+        box.querySelector(".sh").addEventListener("click", () => share(`I scored ${done.score} points on today's Headline Scramble at jgoldmedia.com. Beat that.`));
+        return;
+      }
+      box.innerHTML = `<p class="k">Headline Scramble</p><h2>Unscramble Jacob's headlines</h2><p class="sub">Every word's letters are mixed up. Solve as many titles as you can in 90 seconds. Hints cost a point. You get one round a day.</p>
+        <p class="sub">Your best: <b>${best}</b> points</p><div class="row"><button class="btn primary go" type="button">Start today's round</button></div>`;
       box.querySelector(".go").addEventListener("click", play);
       function play() {
         const deck = shuffle(pool); let k = 0, pts = 0, hints = 0, left = 90, solved = [];
@@ -297,12 +312,11 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
         $("hintb").addEventListener("click", () => { const c = deck[k % deck.length]; hints++; const words = c.t.split(" "); $("hnt").textContent = words.map(w => w.slice(0, Math.min(hints, w.length)) + "·".repeat(Math.max(0, w.length - hints))).join("  "); });
         $("skip").addEventListener("click", () => { k++; show(); });
         function end() {
-          const b = Math.max(store.get("scramble-best", 0), pts); store.set("scramble-best", b); if (pts > 0) reward("scramble", pts);
-          box.innerHTML = `<div class="result"><p class="k">Time!</p><div class="big">${pts}</div><div class="rank">${solved.length} headline${solved.length === 1 ? "" : "s"} solved</div><p class="sub">Your best: ${b} points</p>
+          const b = Math.max(store.get("scramble-best", 0), pts); store.set("scramble-best", b); store.set("scramble-day", { day: todayET(), score: pts }); reward("scramble", pts);
+          box.innerHTML = `<div class="result"><p class="k">Time!</p><div class="big">${pts}</div><div class="rank">${solved.length} headline${solved.length === 1 ? "" : "s"} solved</div><p class="sub">Your best: ${b} points. A new round unlocks at midnight Eastern.</p>
             ${solved.length ? `<ul class="solved">${solved.map(c => `<li>${esc(c.t)} · <a href="${esc(c.url)}"${c.url.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${c.kind === "Article" ? "Read it" : "Watch it"} →</a></li>`).join("")}</ul>` : ""}
-            <div class="row"><button class="btn primary sh" type="button">Share my score</button><button class="btn again" type="button">Play again</button></div></div>`;
+            <div class="row"><button class="btn primary sh" type="button">Share my score</button></div></div>`;
           box.querySelector(".sh").addEventListener("click", () => share(`I scored ${pts} points on Headline Scramble at jgoldmedia.com. Beat that.`));
-          box.querySelector(".again").addEventListener("click", play);
         }
       }
     },
@@ -352,7 +366,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
   }
   tabs.forEach(t => t.addEventListener("click", () => open(t.dataset.tab)));
-  open((location.hash || "#know").slice(1));
+  ready.then(() => open((location.hash || "#know").slice(1)));
 })();
 </script>
 </body>

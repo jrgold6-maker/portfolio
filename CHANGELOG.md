@@ -187,3 +187,9 @@
 - Rewards page: Season standings with days left, a dashboard with season points, season rank, streak and accuracy, a "Most accurate this month" Honor Roll list, and updated How to earn and Rules.
 - Play page: the points bar shows season points, and the pop-up shows how many you got right.
 - Database changes saved in supabase/rewards-2-accuracy.sql, rewards-3-season.sql and rewards-4-race.sql.
+
+## v43 (2026-12-03)
+- Every game can be played once a day. Know Jacob? no longer has a bonus round, and Headline Scramble is one round a day. For signed-in players, games already played that day on another device show as done.
+- Headline Scramble now earns +5 for the day's round (it was +2 a round, up to 3 rounds), so daily points stay about the same.
+- Fresh start: at Jacob's request, everyone's points, streaks and prize claims were reset to zero when this rule started. Accounts were kept.
+- Database changes saved in supabase/rewards-5-daily.sql.

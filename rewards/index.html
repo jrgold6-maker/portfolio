@@ -146,7 +146,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
       <tr><td>Finish today's <a href="../play/#daily">Daily Sports Trivia</a><br><small>Once a day</small></td><td>+5</td></tr>
       <tr><td>Each correct answer on the daily sets<br><small>Up to 10 a day</small></td><td>+1</td></tr>
       <tr><td>Get all 5 right on Know Jacob?</td><td>+5</td></tr>
-      <tr><td>Score in a round of <a href="../play/#scramble">Headline Scramble</a><br><small>Up to 3 rounds a day</small></td><td>+2</td></tr>
+      <tr><td>Play today's <a href="../play/#scramble">Headline Scramble</a> round<br><small>Once a day</small></td><td>+5</td></tr>
       <tr><td>Every 7 days in a row<br><small>Play a daily set (Know Jacob? or Daily Trivia) each day to keep your streak</small></td><td>+50</td></tr>
       <tr><td>Every 30 days in a row</td><td>+250</td></tr>
       <tr><td>A friend you invited plays on 3 different days</td><td>+100</td></tr>
@@ -175,6 +175,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     <ol class="rules">
       <li>Free to join and play. No purchase is ever needed, and points can't be bought, sold or traded.</li>
       <li>One account per person. Points have no cash value.</li>
+      <li>Each game can be played once a day. New games unlock at midnight Eastern.</li>
       <li>Points are counted on Jacob's server, using Eastern time for each day. Points only count while you're signed in, but games you play while signed out count if you sign in the same day.</li>
       <li>Seasons last 9 months. Season 1 runs Dec 1, 2026 through Aug 31, 2027 (Eastern time). Season points start from zero each season.</li>
       <li>The player with the most points when a season ends wins the Visa gift card. There's one winner per season, and a tie goes to the player who reached the total first.</li>
@@ -260,7 +261,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
       <ul class="today">
         ${item(t.know, "../play/#know", "Know Jacob? daily set", "+10, +1 per right answer")}
         ${item(t.trivia, "../play/#daily", "Daily Sports Trivia", "+5, +1 per right answer")}
-        ${item(t.scramble >= 3, "../play/#scramble", `Headline Scramble (${t.scramble || 0} of 3 rounds)`, "+2 a round")}
+        ${item(t.scramble, "../play/#scramble", "Headline Scramble round", "+5")}
       </ul>
       <p class="sub" style="margin-top:12px">${nextBonus()}</p>
       <div class="row"><a class="btn primary" href="../play/#${!t.know ? "know" : !t.trivia ? "daily" : "scramble"}">Play now →</a></div>`;

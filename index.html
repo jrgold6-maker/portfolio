@@ -53,7 +53,7 @@ header.nav .wrap { display: flex; align-items: center; justify-content: space-be
 .brand { font-family: var(--display); font-weight: 700; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; display: flex; align-items: center; gap: 10px; }
 .tally { width: 9px; height: 9px; border-radius: 50%; background: var(--tally); box-shadow: 0 0 10px var(--tally); }
 nav ul { list-style: none; display: flex; gap: clamp(14px, 3vw, 32px); margin: 0; padding: 0; }
-nav a { text-decoration: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+nav a { text-decoration: none; font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); transition: color .2s; white-space: nowrap; }
 nav a:hover { color: var(--fg); }
 
 /* Live headline banner */
@@ -74,6 +74,42 @@ nav a.live { color: var(--accent); }
 @media (max-width: 560px) { .livebar .go { margin-left: 0; } }
 
 /* On-air video (YouTube shows) */
+/* Score ticker */
+.ticker { border-bottom: 1px solid var(--line); background: var(--panel); position: relative; overflow: hidden; }
+.ticker[hidden] { display: none; }
+.tk-view { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+.tk-track { display: flex; width: max-content; animation: tk-scroll var(--tk-dur, 90s) linear infinite; }
+.ticker:hover .tk-track, .ticker:focus-within .tk-track, .ticker.paused .tk-track { animation-play-state: paused; }
+@keyframes tk-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.tk-run { display: flex; align-items: stretch; flex: none; }
+.tk-lg { display: flex; align-items: center; flex: none; padding: 0 12px 0 16px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); border-left: 1px solid var(--line); background: color-mix(in srgb, var(--accent) 8%, transparent); white-space: nowrap; }
+.tk-lg.picks { color: var(--bg); background: var(--accent); font-weight: 600; }
+.tk-g { display: flex; align-items: center; gap: 10px; flex: none; padding: 9px 16px; text-decoration: none; color: var(--fg); white-space: nowrap; font-size: 14px; border-left: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+.tk-g:hover { background: var(--panel2, rgba(255,255,255,.04)); }
+.tk-t { display: inline-flex; align-items: baseline; gap: 5px; }
+.tk-t i { font-style: normal; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.tk-t b { font-weight: 600; letter-spacing: .02em; }
+.tk-t span { font-family: var(--mono); font-weight: 500; min-width: 1.2ch; text-align: right; }
+.tk-t.lose { color: var(--muted); }
+.tk-s { font-family: var(--mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tk-s.live { color: var(--tally); display: inline-flex; align-items: center; gap: 6px; }
+.tk-s.live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--tally); animation: tk-blink 1.6s ease-in-out infinite; }
+@keyframes tk-blink { 50% { opacity: .25; } }
+.tk-g.mine { box-shadow: inset 0 -2px 0 var(--accent); }
+.tk-pk { font-weight: 600; }
+.tk-badge { font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; border-radius: 4px; padding: 2px 6px; border: 1px solid var(--line); color: var(--muted); }
+.tk-badge.b-hit, .tk-badge.up { background: #3fbf7f; border-color: #3fbf7f; color: #04140b; }
+.tk-badge.b-miss, .tk-badge.down { background: #e5484d; border-color: #e5484d; color: #fff; }
+.tk-badge.tied { border-color: var(--accent); color: var(--accent); }
+.tk-ctl { position: absolute; right: 0; top: 0; bottom: 0; display: flex; align-items: center; padding: 0 10px 0 18px; background: linear-gradient(90deg, transparent, var(--panel) 40%); border: 0; color: var(--muted); cursor: pointer; font-size: 13px; }
+.tk-ctl:hover { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) {
+  .tk-view { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .tk-track { animation: none; }
+  .tk-run + .tk-run { display: none; }
+  .tk-s.live::before { animation: none; }
+  .tk-ctl { display: none; }
+}
 .onair { border-bottom: 1px solid var(--line); background: linear-gradient(180deg, color-mix(in srgb, var(--tally) 14%, var(--bg)), var(--bg)); }
 .onair .wrap { padding-block: 22px 28px; display: grid; gap: 14px; }
 .onair-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
@@ -118,6 +154,7 @@ header.nav nav { margin-left: auto; }
 .hit { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; transition: outline-color 1s; }
 @media (max-width: 1100px) { .searchbtn { padding: 8px; border-radius: 50%; } .searchbtn span { display: none; } }
 @media (max-width: 900px) { nav li.opt { display: none; } }
+@media (min-width: 901px) and (max-width: 1360px) { nav ul { gap: clamp(12px, 1.6vw, 24px); } nav li.opt.extra { display: none; } }
 @media (max-width: 640px) {
   .searchbtn { margin-left: auto; padding: 8px; border-radius: 50%; }
   .searchbtn span { display: none; }
@@ -509,7 +546,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <li class="nav-play"><a href="#play">Play</a></li>
         <li class="opt"><a href="#podcast">Podcast</a></li>
         <li class="opt"><a href="#writing">Writing</a></li>
-        <li class="opt"><a href="#social">Social</a></li>
+        <li class="opt extra"><a href="#social">Social</a></li>
         <li><a href="#experience">Experience</a></li>
         <li class="opt"><a href="#about">About</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -528,6 +565,10 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <div class="onair-head"><div><span class="k"><i class="tally" aria-hidden="true"></i><span id="onairK">Live now</span></span><h2 id="onairT"></h2></div><a id="onairLink" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
       <div class="frame" id="onairFrame"></div>
     </div>
+  </section>
+  <section class="ticker" id="ticker" hidden aria-label="Today's scores and Jacob's picks">
+    <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
+    <button class="tk-ctl" id="tkCtl" type="button" aria-label="Pause the score ticker" aria-pressed="false">❚❚</button>
   </section>
   <section class="promo" id="promo" hidden aria-label="Announcement">
     <div class="wrap">
@@ -1203,6 +1244,83 @@ if (!reduce) {
   function load() { const s = document.createElement("script"); s.src = "data/picks.js?t=" + Date.now(); s.onload = () => { draw(); s.remove(); }; document.head.appendChild(s); }
   load();
   document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
+})();
+</script>
+<script>
+// Score ticker: Jacob's picks + every game today by sport. ESPN public scoreboards, refreshed every minute.
+(function () {
+  const LEAGUES = [
+    ["NFL", "football/nfl"], ["College Football", "football/college-football"], ["NBA", "basketball/nba"],
+    ["NHL", "hockey/nhl"], ["MLB", "baseball/mlb"], ["College Basketball", "basketball/mens-college-basketball"],
+    ["WNBA", "basketball/wnba"], ["MLS", "soccer/usa.1"]
+  ];
+  const el = document.getElementById("ticker"), track = document.getElementById("tkTrack"), ctl = document.getElementById("tkCtl");
+  const esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const today = () => { const p = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date()); const g = k => p.find(x => x.type === k).value; return g("year") + g("month") + g("day"); };
+  let games = {}, picks = [], lastW = 0;
+
+  function parse(ev, league) {
+    const c = ev.competitions && ev.competitions[0]; if (!c) return null;
+    const side = h => { const t = c.competitors.find(x => x.homeAway === h) || {}; const r = t.curatedRank && t.curatedRank.current; return { ab: (t.team && t.team.abbreviation) || "", name: (t.team && t.team.shortDisplayName) || "", score: t.score, win: t.winner, rank: r && r <= 25 ? r : 0 }; };
+    const st = ev.status.type;
+    const link = ((ev.links || []).find(l => (l.rel || []).includes("summary")) || (ev.links || [])[0] || {}).href || "https://www.espn.com/";
+    return { id: ev.id, league, away: side("away"), home: side("home"), state: st.state, detail: st.shortDetail, date: ev.date, link };
+  }
+  async function load() {
+    const d = today();
+    const res = await Promise.all(LEAGUES.map(([name, path]) =>
+      fetch(`https://site.api.espn.com/apis/site/v2/sports/${path}/scoreboard?dates=${d}`, { cache: "no-store" })
+        .then(r => r.ok ? r.json() : { events: [] }).then(j => [name, (j.events || []).map(e => parse(e, name)).filter(Boolean)]).catch(() => [name, null])));
+    const next = {};
+    res.forEach(([n, list]) => { next[n] = list == null ? (games[n] || []) : list; });
+    games = next;
+  }
+  function loadPicks() {
+    return new Promise(res => { const s = document.createElement("script"); s.src = "data/picks.js?t=" + Date.now(); s.onload = s.onerror = () => { picks = window.PICKS || []; s.remove(); res(); }; document.head.appendChild(s); });
+  }
+  const timeOf = g => g.state === "pre" ? new Date(g.date).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).replace(":00", "") : g.detail;
+  function team(t, g) {
+    const lose = g.state === "post" && t.win === false;
+    return `<span class="tk-t${lose ? " lose" : ""}">${t.rank ? `<i>${t.rank}</i>` : ""}<b>${esc(t.ab)}</b>${g.state === "pre" ? "" : `<span>${esc(t.score)}</span>`}</span>`;
+  }
+  function stateTag(g) { return `<span class="tk-s${g.state === "in" ? " live" : ""}">${esc(timeOf(g))}</span>`; }
+  function findGame(id) { for (const n in games) { const g = (games[n] || []).find(x => x.id === id); if (g) return g; } return null; }
+  function pickItem(p) {
+    const g = p.espn ? findGame(p.espn) : null;
+    let badge = p.result === "hit" ? `<span class="tk-badge b-hit">Hit</span>` : p.result === "miss" ? `<span class="tk-badge b-miss">Miss</span>` : "";
+    if (!badge && g && g.state === "in") {
+      // Which side did Jacob pick? Match the first word of the pick against team names.
+      const who = p.pick.split(" beat")[0].toLowerCase();
+      const mine = [g.away, g.home].find(t => t.name.toLowerCase() === who || who.startsWith(t.name.toLowerCase()));
+      const other = mine === g.away ? g.home : g.away;
+      if (mine) { const a = +mine.score, b = +other.score; badge = a > b ? `<span class="tk-badge up">Leading</span>` : a < b ? `<span class="tk-badge down">Trailing</span>` : `<span class="tk-badge tied">Tied</span>`; }
+    }
+    if (!badge) badge = `<span class="tk-badge">Pending</span>`;
+    const body = g ? `${team(g.away, g)}${team(g.home, g)}${stateTag(g)}` : `<span class="tk-s">${esc((p.game || "").split(" · ").slice(1).join(" · "))}</span>`;
+    return `<a class="tk-g" href="picks/"><span class="tk-pk">${esc(p.pick)}</span>${badge}${body}</a>`;
+  }
+  function render() {
+    const d = today(), mineIds = new Set(picks.map(p => p.espn).filter(Boolean));
+    const todayISO = d.slice(0, 4) + "-" + d.slice(4, 6) + "-" + d.slice(6);
+    const showPicks = picks.filter(p => p.result === "pending" || (p.espn && findGame(p.espn)) || p.aired === todayISO);
+    let html = "";
+    if (showPicks.length) html += `<span class="tk-lg picks">🎯 Jacob's picks</span>` + showPicks.map(pickItem).join("");
+    LEAGUES.forEach(([n]) => {
+      const list = (games[n] || []).slice().sort((a, b) => ({ in: 0, pre: 2, post: 1 }[a.state] - { in: 0, pre: 2, post: 1 }[b.state]) || a.date.localeCompare(b.date));
+      if (!list.length) return;
+      html += `<span class="tk-lg">${esc(n)}</span>` + list.map(g => `<a class="tk-g${mineIds.has(g.id) ? " mine" : ""}" href="${esc(g.link)}" target="_blank" rel="noopener">${team(g.away, g)}${team(g.home, g)}${stateTag(g)}</a>`).join("");
+    });
+    if (!html) { el.hidden = true; return; }
+    track.innerHTML = `<div class="tk-run">${html}</div><div class="tk-run" aria-hidden="true">${html.replace(/<a /g, '<a tabindex="-1" ')}</div>`;
+    el.hidden = false;
+    const w = track.firstElementChild.scrollWidth;
+    if (Math.abs(w - lastW) > 40) { lastW = w; track.style.setProperty("--tk-dur", Math.max(30, Math.round(w / 55)) + "s"); }
+  }
+  async function tick() { await Promise.all([load(), loadPicks()]); render(); }
+  ctl.addEventListener("click", () => { const on = !el.classList.toggle("paused"); ctl.setAttribute("aria-pressed", String(!on)); ctl.textContent = on ? "❚❚" : "▶"; ctl.setAttribute("aria-label", on ? "Pause the score ticker" : "Play the score ticker"); });
+  tick();
+  setInterval(() => { if (!document.hidden) tick(); }, 60000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) tick(); });
 })();
 </script>
 <script src="data/photos.js?v=2"></script>

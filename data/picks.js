@@ -1,11 +1,12 @@
 // Jacob's on-air predictions, graded against final scores.
 // One entry per clear, gradeable pick Jacob made himself (not panelists).
 // result: "hit" | "miss" | "push" | "pending". t = seconds into the video.
+// espn = ESPN game id, so the homepage ticker can show the pick live.
 // Picks Jacob sends in directly (not from a show) have no video; "said" records when he made the pick.
 // Updated weekly after each show week; Jacob approves before publishing.
 window.PICKS = [
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1729,
-    sport: "College Football", pick: "Wake Forest beats Miami", game: "ACC Championship · Sat, Dec 5",
+    sport: "College Football", pick: "Wake Forest beats Miami", espn: "401858318", game: "ACC Championship · Sat, Dec 5",
     result: "hit", final: "Wake Forest 34, Miami 31",
     src: "https://www.espn.com/college-football/game/_/gameId/401858318" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1760,
@@ -24,9 +25,9 @@ window.PICKS = [
     sport: "NBA", pick: "Spurs win the West in the NBA Cup", game: "NBA Cup West semifinal · Tue, Dec 8",
     result: "pending", note: "Spurs won their quarterfinal." },
   { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, before kickoff",
-    sport: "College Football", pick: "Indiana beats UCLA", game: "Big Ten Championship · Sat, Dec 5, 8 PM ET",
+    sport: "College Football", pick: "Indiana beats UCLA", espn: "401869534", game: "Big Ten Championship · Sat, Dec 5, 8 PM ET",
     result: "pending" },
-  { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, during the 1st half (kickoff was 4 PM)",
-    sport: "College Football", pick: "Georgia beats Texas", game: "SEC Championship · Sat, Dec 5, 4 PM ET",
+  { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, during the 1st quarter (kickoff was 4 PM)",
+    sport: "College Football", pick: "Georgia beats Texas", espn: "401869545", game: "SEC Championship · Sat, Dec 5, 4 PM ET",
     result: "pending" }
 ];

@@ -217,5 +217,15 @@
 - Removed the Pick Tracker tile from the Play section, since it now has its own section.
 - The homepage picks reload whenever the home-screen app comes back to the front.
 - An alert about the Pick Tracker went out at Jacob's request and reached all 9 subscribers.
-- Two picks Jacob sent in directly, not from a show: Indiana over UCLA (Big Ten Championship, made at 4:44 PM, before the 8 PM kickoff) and Georgia over Texas (SEC Championship). Jacob sent the Georgia pick at 4:44 PM, during the first half (kickoff was 4 PM). At his request it counts toward the record, and the page shows when he made it.
+- Two picks Jacob sent in directly, not from a show: Indiana over UCLA (Big Ten Championship, made at 4:44 PM, before the 8 PM kickoff) and Georgia over Texas (SEC Championship). Jacob sent the Georgia pick at 4:44 PM, during the first quarter (kickoff was 4 PM). At his request it counts toward the record, and the page shows when he made it.
 - The Pick Tracker page now supports picks that don't come from a show. They show when Jacob made the pick instead of a video link.
+
+## v47 (2026-12-05)
+- New score ticker at the top of the homepage, under the live section. It scrolls through:
+  - 🎯 Jacob's picks: pending picks and any pick whose game is today. While a game is live, each pick shows the score and whether Jacob's team is Leading, Trailing or Tied. Finished picks show Hit or Miss.
+  - Every game today by sport: NFL, College Football, NBA, NHL, MLB, College Basketball, WNBA and MLS. Sports with no games that day are hidden. Live games come first with a red dot, then finals, then games that haven't started. Each game links to ESPN, and games Jacob picked are underlined in gold.
+- Scores come from ESPN's public scoreboards and refresh every minute while the page is open, plus right away when someone comes back to the app. "Today" follows Eastern time.
+- The ticker pauses when you hover over it, focus it or tap the ❚❚ button. With reduced motion turned on, it doesn't move and can be scrolled sideways instead.
+- Picks now store their ESPN game ID (Wake Forest–Miami, Indiana–UCLA, Georgia–Texas) so the ticker can show them live.
+- Fixed: the Georgia pick was made during the 1st quarter, not the 1st half.
+- Desktop menu: links no longer wrap onto two lines. Between 901 and 1360 px wide, "Social" is hidden to make room (its section is still on the page).

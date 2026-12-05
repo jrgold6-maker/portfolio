@@ -210,3 +210,10 @@
 - The Pick Tracker now always loads the latest picks, so results show up right away even if a browser saved an older copy of the page.
 - Every page now checks whether a newer version of itself is live: when it opens, and when you come back to it after 20 seconds or more away. If there's a newer version, it reloads once on its own. This mainly helps the home-screen app, which has no address bar or pull-to-refresh and can keep showing an old copy of a page for a while.
 - Pick Tracker: the picks also reload whenever the app comes back to the front, and the sport filter you picked stays selected.
+
+## v46 (2026-12-05)
+- The Pick Tracker now has its own homepage section, right after Episodes & clips. It shows the record, hit rate, number of pending picks and the 4 latest picks, with a link to the full record and a short responsible-gambling line. It stays hidden if there are no picks.
+- New "Picks" link in the top menu, and a new Picks tab (target icon) in the phone tab bar, which now has 7 tabs.
+- Removed the Pick Tracker tile from the Play section, since it now has its own section.
+- The homepage picks reload whenever the home-screen app comes back to the front.
+- An alert about the Pick Tracker went out at Jacob's request and reached all 9 subscribers.

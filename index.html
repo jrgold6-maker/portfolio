@@ -165,6 +165,19 @@ header.nav nav { margin-left: auto; }
 .alb small { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
 .job .seephotos { display: inline-block; margin: 2px 0 6px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); text-decoration: none; }
 @media (max-width: 640px) { .albums { grid-template-columns: 1fr 1fr; gap: 8px; } .alb b { font-size: 18px; } .alb span { padding: 30px 10px 8px; } }
+.pk-rec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.pk-rec div { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+.pk-rec b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(34px, 6vw, 52px); line-height: 1; color: var(--accent); }
+.pk-rec span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.pk-card { display: flex; flex-direction: column; gap: 6px; text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid #8d9bb4; border-radius: 6px; padding: 14px 16px; transition: border-color .2s; }
+.pk-card:hover { border-color: var(--accent); }
+.pk-card.r-hit { border-left-color: #3fbf7f; } .pk-card.r-miss { border-left-color: #e5484d; }
+.pk-card em { align-self: flex-start; font-style: normal; font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; border-radius: 4px; padding: 2px 7px; border: 1px solid var(--line); color: var(--muted); }
+.pk-card.r-hit em { background: #3fbf7f; border-color: #3fbf7f; color: #04140b; } .pk-card.r-miss em { background: #e5484d; border-color: #e5484d; color: #fff; }
+.pk-card strong { font-size: 17px; line-height: 1.3; }
+.pk-card small { color: var(--muted); font-size: 13.5px; }
+.pk-fine { color: var(--muted); font-size: 12.5px; margin: 14px 0 0; }
 .game-tile b { font-family: var(--display); font-size: 26px; text-transform: uppercase; line-height: 1; }
 .game-tile span { color: var(--muted); font-size: 14.5px; flex: 1; }
 .game-tile i { font-style: normal; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
@@ -443,7 +456,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
   .more:hover { border-color: var(--accent); }
   #grid.clip > .ep:nth-child(n+9), #articles.clip > .art:nth-child(n+7), #podGrid.clip > .pep:nth-child(n+5), .posts.clip > :nth-child(n+3) { display: none; }
 
-  .tabbar { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+  .tabbar { display: grid; grid-template-columns: repeat(7, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
     background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-top: 1px solid var(--line); padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)); }
   .tabbar a { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px 0; text-decoration: none; color: var(--muted); font-family: var(--mono); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
@@ -492,6 +505,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
       <ul>
         <li class="opt"><a class="live" href="live/" target="_blank" rel="noopener">Listen Live</a></li>
         <li><a href="#work">Work</a></li>
+        <li><a href="#picks">Picks</a></li>
         <li class="nav-play"><a href="#play">Play</a></li>
         <li class="opt"><a href="#podcast">Podcast</a></li>
         <li class="opt"><a href="#writing">Writing</a></li>
@@ -582,6 +596,15 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
     </div>
   </section>
 
+  <section class="sec" id="picks" hidden>
+    <div class="wrap">
+      <div class="sec-head"><div><p class="eyebrow">On-air predictions, graded</p><h2>Pick Tracker</h2></div><a class="btn" href="picks/">Full record →</a></div>
+      <div class="pk-rec" id="pkRec"></div>
+      <div class="pk-grid" id="pkGrid"></div>
+      <p class="pk-fine">On-air opinions for entertainment, not betting advice. 21+. Gambling problem? Call or text 1-800-GAMBLER.</p>
+    </div>
+  </section>
+
   <section class="sec" id="play">
     <div class="wrap">
       <div class="sec-head"><div><p class="eyebrow">Games</p><h2>Play</h2></div><a class="btn" href="play/">All games →</a></div>
@@ -590,7 +613,6 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <a class="game-tile" href="play/#daily"><b>Daily Sports Trivia</b><span>5 new questions every day. Keep your streak alive.</span><i>Play →</i></a>
         <a class="game-tile" href="play/#scramble"><b>Headline Scramble</b><span>Unscramble Jacob's headlines before the clock runs out.</span><i>Play →</i></a>
         <a class="game-tile" href="play/#bracket"><b>CFP Pick'em</b><span>Pick the College Football Playoff, round by round.</span><i>Play →</i></a>
-        <a class="game-tile" href="picks/"><b>🎯 Pick Tracker</b><span>Every pick Jacob makes on air, graded against the final score. Hits and misses.</span><i>See the record →</i></a>
         <a class="game-tile" href="rewards/"><b>🏆 Rewards</b><span>A 9-month race to the top for a Visa gift card, with a signed photo at 4,000 points.</span><i>Join free →</i></a>
       </div>
     </div>
@@ -872,6 +894,7 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 
 <nav class="tabbar" aria-label="Quick links">
   <a href="#work"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>Watch</a>
+  <a href="#picks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg>Picks</a>
   <a href="#play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="15.5" cy="11.5" r="1" fill="currentColor" stroke="none"/><circle cx="17.5" cy="13.8" r="1" fill="currentColor" stroke="none"/></svg>Play</a>
   <a href="#podcast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Listen</a>
   <a href="#writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Read</a>
@@ -1161,6 +1184,25 @@ if (!reduce) {
     `<div><p class="icymi-k">In case you missed it · ${esc(day)}</p><h2>${esc(e ? `${show(e)} · ${e.title}` : r.title)}</h2><p class="t">${esc(r.replayNote || (e && e.blurb) || "Catch the full show.")}</p><span class="btn primary">▶ Watch the replay</span></div>`;
   card.addEventListener("click", ev => { if (e && typeof openPlayer === "function" && !ev.metaKey && !ev.ctrlKey) { ev.preventDefault(); openPlayer(e); } });
   document.getElementById("icymi").hidden = false;
+})();
+</script>
+<script>
+// Homepage Pick Tracker section: record + latest picks, always fresh.
+(function () {
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function draw() {
+    const P = window.PICKS || []; if (!P.length) return;
+    const h = P.filter(p => p.result === "hit").length, m = P.filter(p => p.result === "miss").length, pend = P.filter(p => p.result === "pending").length;
+    document.getElementById("pkRec").innerHTML = `<div><b>${h}–${m}</b><span>Record</span></div><div><b>${h + m ? Math.round(100 * h / (h + m)) + "%" : "—"}</b><span>Hit rate</span></div><div><b>${pend}</b><span>Pending</span></div>`;
+    const order = p => (p.result === "pending" ? 1 : 0);
+    const latest = P.slice().sort((a, b) => (b.week + b.aired).localeCompare(a.week + a.aired) || order(a) - order(b)).slice(0, 4);
+    const lab = { hit: "Hit", miss: "Miss", pending: "Pending", push: "Push" };
+    document.getElementById("pkGrid").innerHTML = latest.map(p => `<a class="pk-card r-${p.result}" href="picks/"><em>${lab[p.result] || p.result}</em><strong>${esc(p.pick)}</strong><small>${esc(p.final || p.game)}</small></a>`).join("");
+    document.getElementById("picks").hidden = false;
+  }
+  function load() { const s = document.createElement("script"); s.src = "data/picks.js?t=" + Date.now(); s.onload = () => { draw(); s.remove(); }; document.head.appendChild(s); }
+  load();
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) load(); });
 })();
 </script>
 <script src="data/photos.js?v=2"></script>

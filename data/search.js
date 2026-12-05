@@ -58,6 +58,7 @@
     add({ type: "Photos", title: `Photos · ${a.title}`, sub: `${a.sub} · ${ps.length} photo${ps.length === 1 ? "" : "s"}`, text: "photos pictures gallery " + ps.map(p => p.caption).join(" "), href: "photos/#" + a.id });
   });
   add({ type: "Game", title: "Rewards", sub: "Season race, signed photo and Visa gift card", text: "rewards points giveaway prizes visa gift card signed photo season race standings accuracy streak invite friends referral honor roll leaderboard sign up", href: "rewards/" });
+  add({ type: "Page", title: "Pick Tracker", sub: "Every on-air pick, graded", text: "picks predictions tracker record betting bets graded hits misses tally nfl nba nhl college football frenzy", href: "picks/" });
   add({ type: "Page", title: "Listen Live", sub: "Live shows, schedule and alerts", text: "live listen watch radio alerts notifications schedule", href: "live/", newTab: true });
 
   function jump(id) { close(); const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); }

@@ -200,3 +200,9 @@
 - Picked from 203 uploads. 39 were left out: duplicates, shots blocked by netting, blurry or dark shots, selfies with other people, and photos of TV screens or Instagram stories.
 - Location data and camera details are removed from every published photo. The full-size originals were never published.
 - The homepage Photos section and the "See photos" links on the CBS Sports, ESPN, CommRadio, Cal Ripken League and 360 Sports entries now show up.
+
+## v45 (2026-12-05)
+- New Pick Tracker page (jgoldmedia.com/picks/): every clear pick Jacob makes on air, graded straight up against final scores, misses included. Shows the season record, hit rate, this week's record and a record for each sport. Each pick links to the moment in the video, and each final links to a box score.
+- First week (Frenzy, Dec 2): 2–1 so far, with Wake Forest–Miami and the Spurs in the NBA Cup still pending. Co-hosts' picks aren't counted.
+- Includes a disclaimer: on-air opinions, not betting advice, 21+, and the 1-800-GAMBLER helpline.
+- Linked from the homepage Play section and site search. Updated weekly after Jacob approves that week's picks.

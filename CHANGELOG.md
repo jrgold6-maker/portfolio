@@ -206,3 +206,4 @@
 - First week (Frenzy, Dec 2): 2–1 so far, with Wake Forest–Miami and the Spurs in the NBA Cup still pending. Co-hosts' picks aren't counted.
 - Includes a disclaimer: on-air opinions, not betting advice, 21+, and the 1-800-GAMBLER helpline.
 - Linked from the homepage Play section and site search. Updated weekly after Jacob approves that week's picks.
+- Dec 5: Wake Forest beat Miami 34–31 in the ACC Championship, so Jacob's pick is a hit. Record: 3–1, with 1 pending.

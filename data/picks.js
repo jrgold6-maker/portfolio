@@ -5,7 +5,8 @@
 window.PICKS = [
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1729,
     sport: "College Football", pick: "Wake Forest beats Miami", game: "ACC Championship · Sat, Dec 5",
-    result: "pending" },
+    result: "hit", final: "Wake Forest 34, Miami 31",
+    src: "https://www.espn.com/college-football/game/_/gameId/401858318" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1760,
     sport: "NHL", pick: "Ducks beat the Kraken", game: "Fri, Dec 4",
     result: "hit", final: "Ducks 7, Kraken 4",

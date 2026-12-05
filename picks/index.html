@@ -95,9 +95,15 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   </section>
 </main>
 <footer class="wrap"><a href="../index.html#shows">Watch the shows</a> · <a href="../index.html">See the portfolio</a></footer>
-<script src="../data/picks.js?v=3"></script>
 <script>
-(function () {
+// Always fetch the latest picks, even if the browser cached this page.
+(function load() {
+  const s = document.createElement("script");
+  s.src = "../data/picks.js?t=" + Date.now();
+  s.onload = s.onerror = () => window.renderPicks && window.renderPicks();
+  document.head.appendChild(s);
+})();
+window.renderPicks = function () {
   const P = (window.PICKS || []).slice();
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -131,7 +137,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   }
   $("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { f = b.dataset.s; render(); } });
   render();
-})();
+};
 </script>
 </body>
 </html>

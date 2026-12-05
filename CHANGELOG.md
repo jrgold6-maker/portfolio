@@ -208,3 +208,5 @@
 - Linked from the homepage Play section and site search. Updated weekly after Jacob approves that week's picks.
 - Dec 5: Wake Forest beat Miami 34–31 in the ACC Championship, so Jacob's pick is a hit. Record: 3–1, with 1 pending.
 - The Pick Tracker now always loads the latest picks, so results show up right away even if a browser saved an older copy of the page.
+- Every page now checks whether a newer version of itself is live: when it opens, and when you come back to it after 20 seconds or more away. If there's a newer version, it reloads once on its own. This mainly helps the home-screen app, which has no address bar or pull-to-refresh and can keep showing an old copy of a page for a while.
+- Pick Tracker: the picks also reload whenever the app comes back to the front, and the sport filter you picked stays selected.

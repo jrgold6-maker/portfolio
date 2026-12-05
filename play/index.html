@@ -99,6 +99,30 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 .toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--fg); color: var(--bg); padding: 10px 16px; border-radius: 6px; font-size: 14px; z-index: 9; }
 footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
 </style>
+<script>/* fresh: reload when a newer version of this page is live (home-screen app + saved copies) */
+(function () {
+  var busy = false;
+  function check() {
+    if (busy || !window.fetch || location.protocol.indexOf("http") !== 0) return;
+    busy = true;
+    fetch(location.pathname + "?fresh=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+      busy = false;
+      var live = Date.parse(r.headers.get("last-modified") || ""), mine = Date.parse(document.lastModified);
+      if (!live || !mine || live - mine < 60000) return;
+      var key = "fresh:" + location.pathname + live;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("u", String(live / 1000));
+      location.replace(u.href);
+    }).catch(function () { busy = false; });
+  }
+  check();
+  var away = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 20000) check();
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+})();
+</script>
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>

@@ -62,6 +62,30 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 .fine strong { color: var(--fg); }
 footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
 </style>
+<script>/* fresh: reload when a newer version of this page is live (home-screen app + saved copies) */
+(function () {
+  var busy = false;
+  function check() {
+    if (busy || !window.fetch || location.protocol.indexOf("http") !== 0) return;
+    busy = true;
+    fetch(location.pathname + "?fresh=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+      busy = false;
+      var live = Date.parse(r.headers.get("last-modified") || ""), mine = Date.parse(document.lastModified);
+      if (!live || !mine || live - mine < 60000) return;
+      var key = "fresh:" + location.pathname + live;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("u", String(live / 1000));
+      location.replace(u.href);
+    }).catch(function () { busy = false; });
+  }
+  check();
+  var away = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 20000) check();
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+})();
+</script>
 </head>
 <body>
 <div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
@@ -97,12 +121,14 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <footer class="wrap"><a href="../index.html#shows">Watch the shows</a> · <a href="../index.html">See the portfolio</a></footer>
 <script>
 // Always fetch the latest picks, even if the browser cached this page.
-(function load() {
+function loadPicks() {
   const s = document.createElement("script");
   s.src = "../data/picks.js?t=" + Date.now();
-  s.onload = s.onerror = () => window.renderPicks && window.renderPicks();
+  s.onload = s.onerror = () => { window.renderPicks && window.renderPicks(); s.remove(); };
   document.head.appendChild(s);
-})();
+}
+loadPicks();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadPicks(); });
 window.renderPicks = function () {
   const P = (window.PICKS || []).slice();
   const $ = id => document.getElementById(id);
@@ -116,7 +142,7 @@ window.renderPicks = function () {
   $("sPend").textContent = P.filter(p => p.result === "pending").length;
   const sports = [...new Set(P.map(p => p.sport))];
   $("bySport").innerHTML = sports.map(s => `<span>${esc(s)} <b>${rec(P.filter(p => p.sport === s)).s}</b></span>`).join("");
-  let f = "All";
+  let f = window.pickFilter || "All";
   const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
   const label = { hit: "Hit", miss: "Miss", pending: "Pending", push: "Push" };
@@ -135,7 +161,7 @@ window.renderPicks = function () {
         </li>`).join("") + "</ul>";
     }).join("") || `<p class="fine">No picks yet.</p>`;
   }
-  $("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { f = b.dataset.s; render(); } });
+  $("filters").onclick = e => { const b = e.target.closest("button"); if (b) { window.pickFilter = f = b.dataset.s; render(); } };
   render();
 };
 </script>

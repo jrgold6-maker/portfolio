@@ -13,6 +13,30 @@
 <meta property="og:image" content="https://jgoldmedia.com/img/articles/i-miss-beau-pribula.jpg">
 <link rel="stylesheet" href="../writing/article.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<script>/* fresh: reload when a newer version of this page is live (home-screen app + saved copies) */
+(function () {
+  var busy = false;
+  function check() {
+    if (busy || !window.fetch || location.protocol.indexOf("http") !== 0) return;
+    busy = true;
+    fetch(location.pathname + "?fresh=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+      busy = false;
+      var live = Date.parse(r.headers.get("last-modified") || ""), mine = Date.parse(document.lastModified);
+      if (!live || !mine || live - mine < 60000) return;
+      var key = "fresh:" + location.pathname + live;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("u", String(live / 1000));
+      location.replace(u.href);
+    }).catch(function () { busy = false; });
+  }
+  check();
+  var away = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 20000) check();
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+})();
+</script>
 </head>
 <body>
 <div class="top"><div class="in"><a href="../index.html#writing">← Portfolio</a><a href="../index.html#search">Search</a><b>Jacob Gold</b></div></div>

@@ -19,6 +19,6 @@ window.PICKS = [
     result: "hit", final: "Chiefs 17, Rams 10",
     src: "https://www.therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 404,
-    sport: "NBA", pick: "Spurs win the West in the NBA Cup", game: "NBA Cup West bracket",
+    sport: "NBA", pick: "Spurs win the West in the NBA Cup", game: "NBA Cup West semifinal · Tue, Dec 8",
     result: "pending", note: "Spurs won their quarterfinal." }
 ];

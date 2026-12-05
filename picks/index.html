@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pick Tracker — Jacob Gold</title>
+<meta name="description" content="Every pick Jacob Gold makes on air, graded against the final score. Hits and misses.">
+<meta property="og:title" content="Jacob Gold's Pick Tracker">
+<meta property="og:description" content="Every on-air pick, graded against the final score. Hits and misses.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../img/icon.jpg">
+<link rel="apple-touch-icon" href="../img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #0b1220; --panel: #111a2c; --panel2: #162238; --line: #22304a; --fg: #e8edf6; --muted: #8d9bb4; --accent: #f2b33d; --miss: #e5484d; --ok: #3fbf7f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; }
+.top a { text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top a:hover { color: var(--fg); }
+.top b { font-family: var(--display); font-size: 21px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 10vw, 88px); line-height: .9; margin: 28px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+.panel h2 { font-family: var(--display); font-size: clamp(28px, 5vw, 38px); text-transform: uppercase; line-height: 1; margin: 0 0 12px; }
+.k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.stat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 6vw, 44px); line-height: 1; color: var(--accent); }
+.stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+.sports { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sports span { font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; color: var(--muted); }
+.sports b { color: var(--fg); font-weight: 500; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 13px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pk { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 12px 14px; background: var(--panel2); }
+.pk.hit { border-left-color: var(--ok); } .pk.miss { border-left-color: var(--miss); } .pk.pending { border-left-color: var(--muted); } .pk.push { border-left-color: var(--accent); }
+.tag { grid-row: span 3; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-radius: 4px; padding: 3px 7px; min-width: 70px; text-align: center; }
+.hit .tag { background: var(--ok); color: #04140b; } .miss .tag { background: var(--miss); color: #fff; } .pending .tag { border: 1px solid var(--muted); color: var(--muted); } .push .tag { background: var(--accent); color: #1a1204; }
+.pk h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.pk .meta { font-size: 14px; color: var(--muted); }
+.pk .meta a { color: var(--accent); }
+.pk .fin { font-family: var(--mono); font-size: 13px; }
+.week { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.week:first-child { margin-top: 0; }
+.fine { font-size: 13.5px; color: var(--muted); }
+.fine strong { color: var(--fg); }
+footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
+<main class="wrap">
+  <h1>Pick Tracker</h1>
+  <p class="lede">Every pick I make on air, graded against the final score. The misses stay up too. Tap any pick to hear me make it.</p>
+
+  <section class="panel" aria-labelledby="recH">
+    <p class="k">Season record</p>
+    <h2 id="recH">The tally</h2>
+    <div class="stats">
+      <div class="stat"><b id="sRec">0–0</b><span>Record</span></div>
+      <div class="stat"><b id="sPct">—</b><span>Hit rate</span></div>
+      <div class="stat"><b id="sWeek">0–0</b><span>This week</span></div>
+      <div class="stat"><b id="sPend">0</b><span>Pending</span></div>
+    </div>
+    <div class="sports" id="bySport"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="pkH">
+    <p class="k">Updated weekly after each show</p>
+    <h2 id="pkH">The picks</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter picks"></div>
+    <div id="weeks"></div>
+  </section>
+
+  <section class="panel fine" aria-labelledby="dH">
+    <p class="k" id="dH">Read this first</p>
+    <p><strong>These are on-air opinions for entertainment, not betting advice.</strong> Past results don't predict future ones. Only clear picks I made myself are tracked, not my co-hosts' picks. Games are graded straight up (who wins) using final scores from official league sources.</p>
+    <p>If you bet, you must be of legal age where you live (21+ in most U.S. states). If gambling stops being fun, call or text <strong>1-800-GAMBLER</strong> for free, confidential help, 24/7.</p>
+  </section>
+</main>
+<footer class="wrap"><a href="../index.html#shows">Watch the shows</a> · <a href="../index.html">See the portfolio</a></footer>
+<script src="../data/picks.js?v=1"></script>
+<script>
+(function () {
+  const P = (window.PICKS || []).slice();
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const rec = a => { const h = a.filter(p => p.result === "hit").length, m = a.filter(p => p.result === "miss").length; return { h, m, s: `${h}–${m}` }; };
+  const all = rec(P);
+  $("sRec").textContent = all.s;
+  $("sPct").textContent = all.h + all.m ? Math.round(100 * all.h / (all.h + all.m)) + "%" : "—";
+  const weeks = [...new Set(P.map(p => p.week))].sort().reverse();
+  $("sWeek").textContent = weeks.length ? rec(P.filter(p => p.week === weeks[0])).s : "0–0";
+  $("sPend").textContent = P.filter(p => p.result === "pending").length;
+  const sports = [...new Set(P.map(p => p.sport))];
+  $("bySport").innerHTML = sports.map(s => `<span>${esc(s)} <b>${rec(P.filter(p => p.sport === s)).s}</b></span>`).join("");
+  let f = "All";
+  const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+  const label = { hit: "Hit", miss: "Miss", pending: "Pending", push: "Push" };
+  function render() {
+    $("filters").innerHTML = ["All", ...sports].map(s => `<button type="button" aria-pressed="${s === f}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
+    const shown = P.filter(p => f === "All" || p.sport === f);
+    $("weeks").innerHTML = weeks.map(w => {
+      const items = shown.filter(p => p.week === w);
+      if (!items.length) return "";
+      const r = rec(items);
+      return `<p class="week">Week of ${fmtDate(w)} · ${r.s}</p><ul class="list">` + items.map(p => `
+        <li class="pk ${p.result}"><span class="tag">${label[p.result] || p.result}</span>
+          <h3>${esc(p.pick)}</h3>
+          <div class="meta">${esc(p.sport)} · ${esc(p.game)} · <a href="https://www.youtube.com/watch?v=${esc(p.video)}&t=${p.t}s" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)} @ ${mmss(p.t)}</a></div>
+          <div class="fin">${p.final ? `Final: ${esc(p.final)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">box score</a>` : ""}` : esc(p.note || "Not final yet")}</div>
+        </li>`).join("") + "</ul>";
+    }).join("") || `<p class="fine">No picks yet.</p>`;
+  }
+  $("filters").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { f = b.dataset.s; render(); } });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+// Jacob's on-air predictions, graded against final scores.
+// One entry per clear, gradeable pick Jacob made himself (not panelists).
+// result: "hit" | "miss" | "push" | "pending". t = seconds into the video.
+// Updated weekly after each show week; Jacob approves before publishing.
+window.PICKS = [
+  { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1729,
+    sport: "College Football", pick: "Wake Forest beats Miami", game: "ACC Championship · Sat, Dec 5",
+    result: "pending" },
+  { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1760,
+    sport: "NHL", pick: "Ducks beat the Kraken", game: "Fri, Dec 4",
+    result: "hit", final: "Ducks 7, Kraken 4",
+    src: "https://www.nhl.com/ducks/news/seattle-kraken-anaheim-ducks-game-recap-december-4-2026-x5402" },
+  { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1795,
+    sport: "NBA", pick: "76ers beat the Hawks", game: "NBA Cup East quarterfinal · Fri, Dec 4",
+    result: "miss", final: "Hawks 107, 76ers 98",
+    src: "https://www.nba.com/game/-vs--0022601202" },
+  { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1820,
+    sport: "NFL", pick: "Chiefs beat the Rams", game: "Thursday Night Football · Dec 3",
+    result: "hit", final: "Chiefs 17, Rams 10",
+    src: "https://www.therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football" },
+  { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 404,
+    sport: "NBA", pick: "Spurs win the West in the NBA Cup", game: "NBA Cup West bracket",
+    result: "pending", note: "Spurs won their quarterfinal." }
+];

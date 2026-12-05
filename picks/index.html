@@ -91,7 +91,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
 <main class="wrap">
   <h1>Pick Tracker</h1>
-  <p class="lede">Every pick I make on air, graded against the final score. The misses stay up too. Tap any pick to hear me make it.</p>
+  <p class="lede">Every pick I make on air, graded against the final score. The misses stay up too. Tap a show pick to hear me make it.</p>
 
   <section class="panel" aria-labelledby="recH">
     <p class="k">Season record</p>
@@ -106,7 +106,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
   </section>
 
   <section class="panel" aria-labelledby="pkH">
-    <p class="k">Updated weekly after each show</p>
+    <p class="k">Graded as soon as each game goes final</p>
     <h2 id="pkH">The picks</h2>
     <div class="filters" id="filters" role="group" aria-label="Filter picks"></div>
     <div id="weeks"></div>
@@ -156,7 +156,7 @@ window.renderPicks = function () {
       return `<p class="week">Week of ${fmtDate(w)} · ${r.s}</p><ul class="list">` + items.map(p => `
         <li class="pk ${p.result}"><span class="tag">${label[p.result] || p.result}</span>
           <h3>${esc(p.pick)}</h3>
-          <div class="meta">${esc(p.sport)} · ${esc(p.game)} · <a href="https://www.youtube.com/watch?v=${esc(p.video)}&t=${p.t}s" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)} @ ${mmss(p.t)}</a></div>
+          <div class="meta">${esc(p.sport)} · ${esc(p.game)} · ${p.video ? `<a href="https://www.youtube.com/watch?v=${esc(p.video)}&t=${p.t}s" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)} @ ${mmss(p.t)}</a>` : `Picked ${esc(p.said || "")}`}</div>
           <div class="fin">${p.final ? `Final: ${esc(p.final)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">box score</a>` : ""}` : esc(p.note || "Not final yet")}</div>
         </li>`).join("") + "</ul>";
     }).join("") || `<p class="fine">No picks yet.</p>`;

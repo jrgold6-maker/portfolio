@@ -217,3 +217,5 @@
 - Removed the Pick Tracker tile from the Play section, since it now has its own section.
 - The homepage picks reload whenever the home-screen app comes back to the front.
 - An alert about the Pick Tracker went out at Jacob's request and reached all 9 subscribers.
+- Two picks Jacob sent in directly, not from a show: Indiana over UCLA (Big Ten Championship, made at 4:44 PM, before the 8 PM kickoff) and Georgia over Texas (SEC Championship). Jacob sent the Georgia pick at 4:44 PM, during the first half (kickoff was 4 PM). At his request it counts toward the record, and the page shows when he made it.
+- The Pick Tracker page now supports picks that don't come from a show. They show when Jacob made the pick instead of a video link.

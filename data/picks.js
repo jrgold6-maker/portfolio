@@ -1,6 +1,7 @@
 // Jacob's on-air predictions, graded against final scores.
 // One entry per clear, gradeable pick Jacob made himself (not panelists).
 // result: "hit" | "miss" | "push" | "pending". t = seconds into the video.
+// Picks Jacob sends in directly (not from a show) have no video; "said" records when he made the pick.
 // Updated weekly after each show week; Jacob approves before publishing.
 window.PICKS = [
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1729,
@@ -21,5 +22,11 @@ window.PICKS = [
     src: "https://www.therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 404,
     sport: "NBA", pick: "Spurs win the West in the NBA Cup", game: "NBA Cup West semifinal · Tue, Dec 8",
-    result: "pending", note: "Spurs won their quarterfinal." }
+    result: "pending", note: "Spurs won their quarterfinal." },
+  { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, before kickoff",
+    sport: "College Football", pick: "Indiana beats UCLA", game: "Big Ten Championship · Sat, Dec 5, 8 PM ET",
+    result: "pending" },
+  { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, during the 1st half (kickoff was 4 PM)",
+    sport: "College Football", pick: "Georgia beats Texas", game: "SEC Championship · Sat, Dec 5, 4 PM ET",
+    result: "pending" }
 ];

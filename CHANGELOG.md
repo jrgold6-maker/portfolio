@@ -236,3 +236,9 @@
 - CFP Pick'em is open (jgoldmedia.com/play/#bracket), with the official bracket announced today. Byes: 1 Georgia, 2 Utah, 3 Notre Dame, 4 Wake Forest. First round: 9 Indiana at 8 BYU (Fri, Dec 18), 12 Boise State at 5 Texas, 10 Texas Tech at 7 Miami, 11 Iowa at 6 Tennessee (Sat, Dec 19). Quarterfinals: Peach, Rose, Fiesta (Dec 30) and Cotton. Semifinals: Orange (Jan 14) and Sugar (Jan 15). Title game: Jan 25 in Las Vegas.
 - Each game now shows its date and site, or its bowl. Empty slots read "Winner of Rose Bowl" or "Winner of BYU/Indiana" instead of a game code.
 - Picks lock at kickoff of the first game (Dec 18, 8 PM ET).
+- CFP Pick'em is now a tournament, for fun and bragging rights only (no Rewards points):
+  - Scoring like ESPN: 10 points per correct first-round pick, 20 for quarterfinals, 40 for semifinals, 80 for the title game (280 is perfect). A pick scores only if the exact team picked wins that game. The leaderboard shows points and the most each bracket can still reach.
+  - Players enter with the free Rewards sign-in (email code, then a leaderboard name), right on the Play page. Brackets save to the database automatically, follow players to any device, and lock at the first kickoff (Fri, Dec 18, 8 PM ET). The database refuses changes after that too.
+  - Jacob's bracket is on the leaderboard as the host (champion: Georgia). Other players' brackets stay hidden until kickoff so nobody can copy them.
+  - As games finish, correct picks turn green with a ✓, wrong ones red with a ✗, and each game shows who won.
+  - Database changes saved in supabase/cfp-1-tournament.sql.

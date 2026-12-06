@@ -35,7 +35,9 @@
     not_allowed: "This account can't claim prizes. Contact Jacob if you think that's a mistake.",
     no_reward: "That prize isn't available any more.",
     not_signed_in: "Please sign in again.",
-    not_joined: "Finish setting up your account first."
+    not_joined: "Finish setting up your account first.",
+    locked: "Picks are locked. The playoff has started.",
+    bad_picks: "Something was wrong with that bracket. Refresh and try again."
   };
   async function rpc(fn, args) {
     const c = await client(); const { data, error } = await c.rpc(fn, args || {});
@@ -71,6 +73,10 @@
     join(name) { return rpc("rw_join", { p_name: name, p_ref: this.refCode() }); },
     claim: id => rpc("rw_claim", { p_reward: id }),
     leaderboard: () => rpc("rw_leaderboard"),
+    // CFP Pick'em tournament (bragging rights only)
+    cfpSave: (id, picks) => rpc("cfp_save", { p_bracket: id, p_picks: picks }),
+    cfpMine: id => rpc("cfp_mine", { p_bracket: id }),
+    cfpBoard: id => rpc("cfp_board", { p_bracket: id }),
     async rewards() { const c = await client(); const { data, error } = await c.from("rw_rewards").select("id,title,blurb,cost").order("sort"); if (error) throw error; return data || []; },
     // Games call this when a round ends. Returns { earned: [...], season_points, streak } or null when signed out.
     async play(game, score) {

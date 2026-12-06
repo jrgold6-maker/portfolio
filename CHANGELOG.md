@@ -230,3 +230,4 @@
 - Fixed: the Georgia pick was made during the 1st quarter, not the 1st half.
 - Desktop menu: links no longer wrap onto two lines. Between 901 and 1360 px wide, "Social" is hidden to make room (its section is still on the page).
 - Dec 5: Georgia beat Texas 34–17 in the SEC Championship, so Jacob's pick is a hit. Record: 4–1, with 2 pending.
+- Dec 5: Indiana beat UCLA 31–21 in the Big Ten Championship, so Jacob's pick is a hit. Record: 5–1, with 1 pending.

@@ -29,5 +29,6 @@ window.PICKS = [
     result: "pending" },
   { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, during the 1st quarter (kickoff was 4 PM)",
     sport: "College Football", pick: "Georgia beats Texas", espn: "401869545", game: "SEC Championship · Sat, Dec 5, 4 PM ET",
-    result: "pending" }
+    result: "hit", final: "Georgia 34, Texas 17",
+    src: "https://www.espn.com/college-football/game/_/gameId/401869545" }
 ];

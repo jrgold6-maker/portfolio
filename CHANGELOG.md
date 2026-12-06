@@ -229,3 +229,4 @@
 - Picks now store their ESPN game ID (Wake Forest–Miami, Indiana–UCLA, Georgia–Texas) so the ticker can show them live.
 - Fixed: the Georgia pick was made during the 1st quarter, not the 1st half.
 - Desktop menu: links no longer wrap onto two lines. Between 901 and 1360 px wide, "Social" is hidden to make room (its section is still on the page).
+- Dec 5: Georgia beat Texas 34–17 in the SEC Championship, so Jacob's pick is a hit. Record: 4–1, with 2 pending.

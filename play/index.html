@@ -80,6 +80,7 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
 @media (prefers-reduced-motion: reduce) { .flash, .shake { animation: none; } }
 /* Bracket */
+.glabel { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; padding: 7px 10px 2px; }
 .bracket { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 8px; }
 .round h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
 .round .games { display: grid; gap: 14px; align-content: space-around; height: calc(100% - 26px); }
@@ -148,7 +149,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
 <script src="../data/articles.js?v=20261201c"></script>
 <script src="../data/episodes.js?v=1"></script>
 <script src="../data/stats.js?v=1"></script>
-<script src="../data/bracket.js?v=1"></script>
+<script src="../data/bracket.js?v=2"></script>
 <script src="../data/install.js?v=1"></script>
 <script src="../data/rewards.js?v=2"></script>
 <script>
@@ -359,6 +360,9 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
       const key = "bracket-" + (B.id || B.title), picks = store.get(key, {}), locked = B.status === "locked";
       const games = {}; B.rounds.forEach(r => r.games.forEach(g => games[g.id] = g));
       const team = slot => slot.team ? { team: slot.team, seed: slot.seed } : slot.from ? winner(slot.from) : null;
+      // "Winner of Rose Bowl" for bowls, "Winner of BYU/Indiana" for first-round games
+      function srcName(id) { const g = games[id]; if (!g) return id || ""; const bowl = (g.label || "").match(/^([A-Za-z ]+Bowl)/); if (bowl) return bowl[1];
+        const n = sl => sl.team || (games[sl.from] && srcName(sl.from)) || ""; return `${n(g.a)}/${n(g.b)}`; }
       function winner(id) { const g = games[id], p = picks[id]; if (!g || !p) return null; return team(g[p]); }
       // A changed pick clears later picks that had advanced the old winner
       function clearAfter(id) { Object.values(games).forEach(g => ["a", "b"].forEach(s => { if (g[s].from === id && picks[g.id] === s) { delete picks[g.id]; clearAfter(g.id); } })); }
@@ -367,7 +371,7 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
         clean(); store.set(key, picks);
         const last = B.rounds[B.rounds.length - 1].games[0], ch = winner(last.id);
         box.innerHTML = `<p class="k">CFP Pick'em</p><h2>${esc(B.title)}</h2><p class="sub">${locked ? "Picks are locked. Here's your bracket." : "Tap a team to send them through. Your picks save on this device."}</p>
-          <div class="bracket">${B.rounds.map(r => `<div class="round"><h3>${esc(r.name)}</h3><div class="games">${r.games.map(g => `<div class="game">${["a", "b"].map(s => { const t = team(g[s]); return `<button type="button" class="slot${t ? "" : " tbd"}${picks[g.id] === s ? " picked" : ""}" data-g="${g.id}" data-s="${s}" ${!t || locked ? "disabled" : ""}><span class="sd">${t && t.seed ? t.seed : ""}</span>${t ? esc(t.team) : "Winner of " + esc(g[s].from || "")}</button>`; }).join("")}</div>`).join("")}</div></div>`).join("")}</div>
+          <div class="bracket">${B.rounds.map(r => `<div class="round"><h3>${esc(r.name)}</h3><div class="games">${r.games.map(g => `<div class="game">${g.label ? `<small class="glabel">${esc(g.label)}</small>` : ""}${["a", "b"].map(s => { const t = team(g[s]); return `<button type="button" class="slot${t ? "" : " tbd"}${picks[g.id] === s ? " picked" : ""}" data-g="${g.id}" data-s="${s}" ${!t || locked ? "disabled" : ""}><span class="sd">${t && t.seed ? t.seed : ""}</span>${t ? esc(t.team) : "Winner of " + esc(srcName(g[s].from))}</button>`; }).join("")}</div>`).join("")}</div></div>`).join("")}</div>
           ${ch ? `<div class="champ">🏆 Your champion: ${esc(ch.team)}</div>` : ""}
           <div class="row">${ch ? `<button class="btn primary sh" type="button">Share my pick</button>` : ""}${!locked ? `<button class="btn reset" type="button">Clear picks</button>` : ""}<a class="btn" href="../live/" target="_blank" rel="noopener">Listen to Bench Banter →</a></div>`;
         box.querySelectorAll(".slot:not([disabled])").forEach(b => b.addEventListener("click", () => {

@@ -231,3 +231,8 @@
 - Desktop menu: links no longer wrap onto two lines. Between 901 and 1360 px wide, "Social" is hidden to make room (its section is still on the page).
 - Dec 5: Georgia beat Texas 34–17 in the SEC Championship, so Jacob's pick is a hit. Record: 4–1, with 2 pending.
 - Dec 5: Indiana beat UCLA 31–21 in the Big Ten Championship, so Jacob's pick is a hit. Record: 5–1, with 1 pending.
+
+## v48 (2026-12-06)
+- CFP Pick'em is open (jgoldmedia.com/play/#bracket), with the official bracket announced today. Byes: 1 Georgia, 2 Utah, 3 Notre Dame, 4 Wake Forest. First round: 9 Indiana at 8 BYU (Fri, Dec 18), 12 Boise State at 5 Texas, 10 Texas Tech at 7 Miami, 11 Iowa at 6 Tennessee (Sat, Dec 19). Quarterfinals: Peach, Rose, Fiesta (Dec 30) and Cotton. Semifinals: Orange (Jan 14) and Sugar (Jan 15). Title game: Jan 25 in Las Vegas.
+- Each game now shows its date and site, or its bowl. Empty slots read "Winner of Rose Bowl" or "Winner of BYU/Indiana" instead of a game code.
+- Picks lock at kickoff of the first game (Dec 18, 8 PM ET).

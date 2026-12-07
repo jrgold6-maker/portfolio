@@ -34,8 +34,10 @@ window.EPISODES = [
   { id: "Ull44HR0_jM", date: "2024-12-10", title: "Hockey · Fall Finale", sport: "hockey", dur: 1914 },
 ];
 
-// CommRadio podcast episodes featuring Jacob (newest first)
+// CommRadio podcast episodes featuring Jacob (newest first). show: "Bench Banter" marks episodes of Jacob's own show
+// (they don't count toward the "CommRadio podcasts" resume number).
 window.POD_EPS = [
+  { id: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", date: "2026-12-07", title: "CFB with Harry Lyles Jr.", role: "Host", desc: "ESPN college football analyst Harry Lyles Jr. joins the show to break down the College Football Playoff rankings and give his predictions. Plus the NFL weekend, the MLB lockout and the NBA Cup." },
   { id: "1GO2oDZ2U8Egy2y72ZChyb", date: "2026-04-29", title: "Golf Pod", role: "Co-host", desc: "The RBC Heritage and the summer schedule for the PGA, with Julia Nawalany." },
   { id: "0pBYGKDOo8RLArvXSNQfVZ", date: "2026-03-26", title: "College Hockey Pod", role: "Analyst", desc: "Predictions for the Men's Frozen Four and the National Championship." },
   { id: "24DUstoUzBg0weMx6Nonir", date: "2026-03-18", title: "World Baseball Classic Pod", role: "Host", desc: "Breaking down the final of the World Baseball Classic." },

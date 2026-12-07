@@ -20,7 +20,7 @@
   }));
   add({ type: "Podcast", title: "Bench Banter", sub: "Jacob's weekly podcast · Mondays 10–11 AM ET on CommRadio", text: "bench banter podcast spotify commradio live weekly", go: () => jump("podcast") });
   (typeof POD_EPS !== "undefined" ? POD_EPS : []).forEach(p => add({
-    type: "Podcast", title: `CommRadio · ${p.title}`, sub: [dateTxt(p.date), p.role].filter(Boolean).join(" · "), text: p.desc + " podcast episode spotify",
+    type: "Podcast", title: `${p.show || "CommRadio"} · ${p.title}`, sub: [dateTxt(p.date), p.role].filter(Boolean).join(" · "), text: p.desc + " podcast episode spotify",
     go: () => {
       close(); const grid = $("podGrid"); if (grid) { grid.classList.remove("clip"); grid.dataset.open = "1"; const m = grid.nextElementSibling; if (m && m.classList.contains("more")) m.hidden = true; }
       const box = document.querySelector(`.pep-actions[data-id="${p.id}"]`); if (!box) return jump("podcast");

@@ -242,3 +242,7 @@
   - Jacob's bracket is on the leaderboard as the host (champion: Georgia). Other players' brackets stay hidden until kickoff so nobody can copy them.
   - As games finish, correct picks turn green with a ✓, wrong ones red with a ✗, and each game shows who won.
   - Database changes saved in supabase/cfp-1-tournament.sql.
+
+## v49 (2026-12-07)
+- New podcast episode on the homepage: Bench Banter, "CFB with Harry Lyles Jr." (Dec 7). ESPN's Harry Lyles Jr. breaks down the College Football Playoff rankings, plus the NFL, the MLB lockout and the NBA Cup. It's first in the podcast list and plays right on the page.
+- Podcast cards and search results now show the show's name (Bench Banter or CommRadio). Bench Banter episodes don't count toward the "CommRadio podcasts" résumé number, since that number covers other CommRadio shows.

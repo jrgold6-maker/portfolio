@@ -258,3 +258,4 @@
 - Homepage: the Articles, Interviews and Podcasts numbers now update automatically and link to the tracker, with a "Live work tracker" link under them.
 - Know Jacob?: 22 new questions (87 in all), on the Ripken Report (Tim Kurkjian, the All-Star Game, Olney's first title), Bench Banter with Harry Lyles Jr., the Pick Tracker and the CFP Pick'em, plus a live interview-count question.
 - Site search finds the Work Tracker.
+- Interviews total now includes 10 interviews for the Landon Bears Broadcasting Network and 5 on Penn State sports for CommRadio: 68 as of Dec 1, plus Harry Lyles Jr. = 69.

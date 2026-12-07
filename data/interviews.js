@@ -1,7 +1,7 @@
 // Interviews Jacob has conducted that are on video or audio, newest first.
 // Powers the Interviews number on the homepage and the list on /tracker/.
-// The resume number (53 as of Dec 1, 2026) includes Ripken League interviews made for league social media
-// that aren't in an episode; anything added here with a date after Dec 1, 2026 is counted on top.
+// The starting total (68 as of Dec 1, 2026) = 53 Ripken League interviews (including ones made for league social media
+// that aren't in an episode) + 10 for the Landon Bears Broadcasting Network + 5 on Penn State sports for CommRadio; anything added here with a date after Dec 1, 2026 is counted on top.
 // video = YouTube id, spotify = Spotify episode id, t = seconds into the episode.
 window.INTERVIEWS = [
   { date: "2026-12-07", name: "Harry Lyles Jr.", role: "ESPN college football analyst", show: "Bench Banter", ep: "CFB with Harry Lyles Jr.", spotify: "673k7cAPpzRpUPq3Qq4F2h", t: 61,

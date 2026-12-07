@@ -2,17 +2,17 @@
 // One entry per clear, gradeable pick Jacob made himself (not panelists).
 // result: "hit" | "miss" | "push" | "pending". t = seconds into the video.
 // espn = ESPN game id, so the homepage ticker can show the pick live.
-// spotify = Spotify episode id for picks made on Bench Banter (audio only, no timestamp link).
+// spotify = Spotify episode id for picks made on Bench Banter; t = seconds into the episode (shown as text, Spotify links can't jump to a time).
 // Picks Jacob sends in directly (not from a show) have no video; "said" records when he made the pick.
 // Updated weekly after each show week; Jacob approves before publishing.
 window.PICKS = [
-  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07",
+  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07", t: 3354,
     sport: "NBA", pick: "Hawks beat the Celtics", espn: "401937079", game: "NBA Cup East semifinal · Tue, Dec 8, 7 PM ET",
     result: "pending" },
-  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07",
+  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07", t: 3357,
     sport: "NBA", pick: "Spurs beat the Grizzlies", espn: "401937080", game: "NBA Cup West semifinal · Tue, Dec 8, 9:30 PM ET",
     result: "pending" },
-  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07",
+  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07", t: 3360,
     sport: "NBA", pick: "Spurs win the NBA Cup", espn: "401909456", game: "NBA Cup Championship · Fri, Dec 11, 8 PM ET",
     result: "pending" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1729,
@@ -42,4 +42,14 @@ window.PICKS = [
     sport: "College Football", pick: "Georgia beats Texas", espn: "401869545", game: "SEC Championship · Sat, Dec 5, 4 PM ET",
     result: "hit", final: "Georgia 34, Texas 17",
     src: "https://www.espn.com/college-football/game/_/gameId/401869545" }
+];
+
+// Guest picks: predictions guests made on Jacob's shows. Shown in their own section, never counted in Jacob's record.
+window.GUEST_PICKS = [
+  { who: "Harry Lyles Jr.", role: "ESPN college football analyst", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07", t: 1667,
+    sport: "College Football", pick: "Georgia wins the national championship", espn: "401874322", game: "CFP National Championship · Mon, Jan 25, 7:30 PM ET",
+    quote: "It's going to be Georgia… I still think it's Georgia all the way.", result: "pending" },
+  { who: "Harry Lyles Jr.", role: "ESPN college football analyst", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07", t: 1809,
+    sport: "College Football", pick: "Kentucky beats Penn State", espn: "401874428", game: "Music City Bowl · Wed, Dec 30, 3 PM ET",
+    quote: "If we're kind of just going off of what we saw during the regular season, I would lean Kentucky.", result: "pending" }
 ];

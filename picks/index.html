@@ -56,6 +56,7 @@ h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; f
 .pk .meta { font-size: 14px; color: var(--muted); }
 .pk .meta a { color: var(--accent); }
 .pk .fin { font-family: var(--mono); font-size: 13px; }
+.pk.g .tag { grid-row: span 4; }
 .week { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
 .week:first-child { margin-top: 0; }
 .fine { font-size: 13.5px; color: var(--muted); }
@@ -112,9 +113,15 @@ footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe
     <div id="weeks"></div>
   </section>
 
+  <section class="panel" id="guests" aria-labelledby="gH" hidden>
+    <p class="k">Guests on my shows · not part of my record</p>
+    <h2 id="gH">Guest picks</h2>
+    <div id="guestList"></div>
+  </section>
+
   <section class="panel fine" aria-labelledby="dH">
     <p class="k" id="dH">Read this first</p>
-    <p><strong>These are on-air opinions for entertainment, not betting advice.</strong> Past results don't predict future ones. Only clear picks I made myself are tracked, not my co-hosts' picks. Games are graded straight up (who wins) using final scores from official league sources.</p>
+    <p><strong>These are on-air opinions for entertainment, not betting advice.</strong> Past results don't predict future ones. Only clear picks I made myself count toward my record, not my co-hosts' picks. Guest picks are shown separately. Games are graded straight up (who wins) using final scores from official league sources.</p>
     <p>If you bet, you must be of legal age where you live (21+ in most U.S. states). If gambling stops being fun, call or text <strong>1-800-GAMBLER</strong> for free, confidential help, 24/7.</p>
   </section>
 </main>
@@ -146,6 +153,20 @@ window.renderPicks = function () {
   const fmtDate = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
   const label = { hit: "Hit", miss: "Miss", pending: "Pending", push: "Push" };
+  const spot = p => `<a href="https://open.spotify.com/episode/${esc(p.spotify)}" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)}${p.t != null ? ` @ ${mmss(p.t)}` : ""} ↗</a>`;
+  const fin = p => p.final ? `Final: ${esc(p.final)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">box score</a>` : ""}` : esc(p.note || "Not final yet");
+  const G = window.GUEST_PICKS || [];
+  $("guests").hidden = !G.length;
+  $("guestList").innerHTML = [...new Set(G.map(g => g.who))].map(who => {
+    const items = G.filter(g => g.who === who), r = rec(items);
+    return `<p class="week">${esc(who)} · ${esc(items[0].role)} · ${r.s}</p><ul class="list">` + items.map(p => `
+        <li class="pk g ${p.result}"><span class="tag">${label[p.result] || p.result}</span>
+          <h3>${esc(p.pick)}</h3>
+          <div class="meta">${esc(p.sport)} · ${esc(p.game)} · ${spot(p)}</div>
+          ${p.quote ? `<div class="meta">“${esc(p.quote)}”</div>` : ""}
+          <div class="fin">${fin(p)}</div>
+        </li>`).join("") + "</ul>";
+  }).join("");
   function render() {
     $("filters").innerHTML = ["All", ...sports].map(s => `<button type="button" aria-pressed="${s === f}" data-s="${esc(s)}">${esc(s)}</button>`).join("");
     const shown = P.filter(p => f === "All" || p.sport === f);
@@ -156,8 +177,8 @@ window.renderPicks = function () {
       return `<p class="week">Week of ${fmtDate(w)} · ${r.s}</p><ul class="list">` + items.map(p => `
         <li class="pk ${p.result}"><span class="tag">${label[p.result] || p.result}</span>
           <h3>${esc(p.pick)}</h3>
-          <div class="meta">${esc(p.sport)} · ${esc(p.game)} · ${p.video ? `<a href="https://www.youtube.com/watch?v=${esc(p.video)}&t=${p.t}s" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)} @ ${mmss(p.t)}</a>` : p.spotify ? `<a href="https://open.spotify.com/episode/${esc(p.spotify)}" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)} ↗</a>` : `Picked ${esc(p.said || "")}`}</div>
-          <div class="fin">${p.final ? `Final: ${esc(p.final)}${p.src ? ` · <a href="${esc(p.src)}" target="_blank" rel="noopener">box score</a>` : ""}` : esc(p.note || "Not final yet")}</div>
+          <div class="meta">${esc(p.sport)} · ${esc(p.game)} · ${p.video ? `<a href="https://www.youtube.com/watch?v=${esc(p.video)}&t=${p.t}s" target="_blank" rel="noopener">${esc(p.show)}, ${fmtDate(p.aired)} @ ${mmss(p.t)}</a>` : p.spotify ? spot(p) : `Picked ${esc(p.said || "")}`}</div>
+          <div class="fin">${fin(p)}</div>
         </li>`).join("") + "</ul>";
     }).join("") || `<p class="fine">No picks yet.</p>`;
   }

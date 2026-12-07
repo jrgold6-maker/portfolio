@@ -35,13 +35,19 @@ window.EPISODES = [
 ];
 
 // CommRadio podcast episodes featuring Jacob (newest first). show: "Bench Banter" marks episodes of Jacob's own show
-// (they don't count toward the "CommRadio podcasts" resume number).
+// (they count toward the Podcasts total too).
 window.POD_EPS = [
   { id: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", date: "2026-12-07", title: "CFB with Harry Lyles Jr.", role: "Host", desc: "ESPN college football analyst Harry Lyles Jr. joins the show to break down the College Football Playoff rankings and give his predictions. Plus the NFL weekend, the MLB lockout and the NBA Cup." },
+  { id: "0YpEWuimBuM92YQ31LJOdY", show: "Bench Banter", date: "2026-05-05", title: "Round 2 Roundup", role: "Co-host", desc: "As the NBA and NHL playoffs head to the second round, Jacob and Owen break down the action and predict what's next. The last episode of the semester." },
+  { id: "0m0F7AK9XoKNUCd50lfQRp", show: "Bench Banter", date: "2026-05-05", title: "Draft Dodging", role: "Co-host", desc: "Owen went to the NFL Draft only to watch his team trade out of the first round. Plus plenty of playoff action." },
   { id: "1GO2oDZ2U8Egy2y72ZChyb", date: "2026-04-29", title: "Golf Pod", role: "Co-host", desc: "The RBC Heritage and the summer schedule for the PGA, with Julia Nawalany." },
+  { id: "23yeji5NnJeDa7LL7pEdT2", show: "Bench Banter", date: "2026-04-21", title: "Going Into Enemy Territory", role: "Co-host", desc: "Jacob's trip to Pittsburgh for hockey's Battle of the Keystone State, the NHL and NBA playoffs so far, and an NFL Draft preview." },
+  { id: "7n6NcAiiY4KpD8VXFBlbq3", show: "Bench Banter", date: "2026-04-20", title: "The Masters", role: "Co-host", desc: "Rory McIlroy and the other storylines from Augusta, plus the NHL and NBA playoff races." },
+  { id: "7Irek2dritwtDWHlBd619H", show: "Bench Banter", date: "2026-03-30", title: "Hockey Talky", role: "Co-host", desc: "The wild finish to Duke vs. UConn, some puck talk, and why their baseball teams are struggling." },
   { id: "0pBYGKDOo8RLArvXSNQfVZ", date: "2026-03-26", title: "College Hockey Pod", role: "Analyst", desc: "Predictions for the Men's Frozen Four and the National Championship." },
   { id: "24DUstoUzBg0weMx6Nonir", date: "2026-03-18", title: "World Baseball Classic Pod", role: "Host", desc: "Breaking down the final of the World Baseball Classic." },
   { id: "39X3m3CTqR4CfR05wCToly", date: "2026-03-18", title: "Golf Pod", role: "Co-host", desc: "The Players at TPC Sawgrass, the Valspar Championship and a brand-new 2026 tournament." },
+  { id: "1zkiFqaOC8grn4WMZzX3TY", show: "Bench Banter", date: "2026-03-17", title: "Bracketology", role: "Co-host", desc: "Jacob and Owen fill out their own March Madness brackets to help you with yours." },
   { id: "0GGAGfEtFFzVG97eAxGfg5", date: "2025-11-12", title: "NFL Pod", role: "Analyst", desc: "Head coach firings, MVP candidates and a Week 11 preview." },
   { id: "2OkkEUzkeWrp0nVwoIoEAA", date: "2025-10-03", title: "MLB Pod", role: "Analyst", desc: "Managerial switches and the biggest moments of the Wild Card series." },
   { id: "2Xi1LVF1UIrk1MLVKyqsvC", date: "2025-09-25", title: "NFL Pod", role: "Analyst", desc: "The Giants and Bengals QB situations and the upcoming matchups." },
@@ -51,5 +57,5 @@ window.POD_EPS = [
   { id: "4cnhG1vD7S6mzZnx63XWbi", date: "2025-04-16", title: "Post-Masters Pod", role: "Analyst", desc: "Reactions to the Masters and early picks for 2026." },
   { id: "3H9APfeuHnvTx1HrGmFUBW", date: "2025-04-09", title: "MLB Pod", role: "Co-host", desc: "Early-season takes and the most impressive and disappointing players so far." },
   { id: "5KgAorePH1vHkCDTimlDdS", date: "2025-03-19", title: "NFL Pod", role: "Co-host", desc: "Offseason moves for each host's favorite team." },
-  { id: "7fNGfhpZAvHZxgg76bam4i", date: "2025-03-06", title: "NFL Pod", role: "Co-host", desc: "Franchise tags, the Joe Thuney trade and the Eagles extending Saquon Barkley and Zack Baun." },
+  { id: "7fNGfhpZAvHZxgg76bam4i", date: "2025-03-06", title: "NFL Pod", role: "Co-host", desc: "Franchise tags, the Joe Thuney trade and the Eagles extending Saquon Barkley and Zack Baun." }
 ];

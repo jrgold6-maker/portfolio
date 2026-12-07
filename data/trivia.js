@@ -29,7 +29,7 @@ window.KNOW_JACOB = [
   { q: "How many other media interns did Jacob work with in the Ripken League?", c: ["2", "4", "6", "10"], a: 1, f: "Four, on league video and social media content." },
   { q: "Besides hosting, what else did Jacob do for the Ripken Report?", c: ["Edited it", "Composed the theme music", "Played in the league", "Sold the sponsorships"], a: 0, f: "He pitched, hosted and edited the show." },
   { stat: "baseballCalls", q: "How many live Penn State baseball games has Jacob called for CommRadio?", f: "{n}, as both play-by-play and color commentator." },
-  { stat: "podcasts", q: "On how many CommRadio podcasts has Jacob appeared?", f: "{n} so far, plus his own show, Bench Banter." },
+  { stat: "commradioPods", q: "On how many CommRadio podcasts has Jacob appeared?", f: "{n} so far, plus his own show, Bench Banter." },
   { stat: "articles", q: "About how many articles has Jacob written for CommRadio and student media?", f: "{n} on MLB, NHL, college and pro sports." },
   { q: "Which editing software does Jacob use to cut 360 Sports segments?", c: ["Final Cut Pro", "Adobe Premiere Pro", "DaVinci Resolve", "iMovie"], a: 1, f: "He also runs camera and audio and builds graphics." },
   { stat: "psn", q: "How many Penn State Sports Night episodes has Jacob hosted or analyzed?", f: "{n} episodes of the student-produced show." },
@@ -71,6 +71,7 @@ window.KNOW_JACOB = [
   { q: "Jacob's Pete Alonso piece lists a Mets return and which other team among his best fits?", c: ["Phillies", "Yankees", "Dodgers", "Red Sox"], a: 0, f: "\"Top Destinations for Pete Alonso,\" November 2025." },
   // Added Dec 7, 2026: Ripken Report episodes, Bench Banter with Harry Lyles Jr., the Pick Tracker
   { stat: "interviews", q: "How many interviews has Jacob conducted on camera and on the mic?", f: "{n} and counting. See every one on the Work Tracker." },
+  { stat: "podcasts", q: "Counting Bench Banter and his CommRadio guest spots, how many podcast episodes has Jacob been on?", f: "{n}, and the count goes up with every new episode." },
   { q: "Which ESPN legend did Jacob interview at the Ripken League All-Star Game?", c: ["Tim Kurkjian", "Buster Olney", "Karl Ravech", "Jeff Passan"], a: 0, f: "Kurkjian talked about Shirley Povich Field and the late Washington Post columnist it's named for." },
   { q: "The 2026 Ripken League All-Star Game was played at which ballpark?", c: ["Shirley Povich Field", "Nationals Park", "Camden Yards", "Prince George's Stadium"], a: 0, f: "In Bethesda, MD. Jacob covered it for the All-Star Game Edition of the Ripken Report." },
   { q: "The Ripken League All-Stars faced an All-Star team from which league?", c: ["The Valley League", "The Cape Cod League", "The Northwoods League", "The Coastal Plain League"], a: 0, f: "The Valley League won 12–3." },

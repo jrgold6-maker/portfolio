@@ -259,3 +259,4 @@
 - Know Jacob?: 22 new questions (87 in all), on the Ripken Report (Tim Kurkjian, the All-Star Game, Olney's first title), Bench Banter with Harry Lyles Jr., the Pick Tracker and the CFP Pick'em, plus a live interview-count question.
 - Site search finds the Work Tracker.
 - Interviews total now includes 10 interviews for the Landon Bears Broadcasting Network and 5 on Penn State sports for CommRadio: 68 as of Dec 1, plus Harry Lyles Jr. = 69.
+- Podcasts now count Bench Banter (Jacob's call): the 6 earlier Bench Banter episodes on Spotify (Bracketology, Hockey Talky, The Masters, Going Into Enemy Territory, Draft Dodging, Round 2 Roundup) are in the podcast list, and the total is 27+ (20+ CommRadio guest spots plus 7 Bench Banter episodes). The resume line still says how many CommRadio podcasts he's been on. The homepage list is now "Podcast Episodes" (21).

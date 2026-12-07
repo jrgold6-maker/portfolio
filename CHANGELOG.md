@@ -251,3 +251,10 @@
 - New "Guest picks" section on the Pick Tracker page, kept separate from Jacob's record. First guest: ESPN's Harry Lyles Jr. on Bench Banter (Dec 7): Georgia to win the national championship (@ 27:47) and Kentucky over Penn State in the Music City Bowl (Dec 30, @ 30:09), each with his quote. Both are graded when their games finish.
 - Jacob's three NBA Cup picks now show where he made them in the episode (@ 55:54).
 - Pick Tracker: Jacob picks Penn State over Kentucky in the Music City Bowl (Wed, Dec 30). Sent in directly on Dec 7, the opposite of Harry Lyles Jr.'s guest pick.
+
+## v50 (2026-12-07)
+- New Work Tracker page (jgoldmedia.com/tracker/): live totals for articles, interviews and podcasts, a "Latest work" feed, and full lists. It loads the newest data every time it opens, including in the home-screen app.
+- Interviews are now tracked. data/interviews.js logs every interview on video or audio, with a link to the exact moment: 24 on-camera interviews across the Ripken Report episodes (names checked against league and team sites), plus ESPN's Harry Lyles Jr. on Bench Banter. The total starts from the resume's 53 (as of Dec 1, including interviews made for league social media) and goes up automatically as new ones are added. It's now 54.
+- Homepage: the Articles, Interviews and Podcasts numbers now update automatically and link to the tracker, with a "Live work tracker" link under them.
+- Know Jacob?: 22 new questions (87 in all), on the Ripken Report (Tim Kurkjian, the All-Star Game, Olney's first title), Bench Banter with Harry Lyles Jr., the Pick Tracker and the CFP Pick'em, plus a live interview-count question.
+- Site search finds the Work Tracker.

@@ -1,10 +1,11 @@
 // Resume numbers, shared by the homepage (stats and Experience) and the Know Jacob? quiz.
-// base = the number as of asOf. Anything added to the site's lists after asOf (data/episodes.js, data/articles.js)
+// base = the number as of asOf. Anything added to the site's lists after asOf (data/episodes.js, data/articles.js, data/interviews.js)
 // is counted on top automatically, so these grow as new work goes up. Stats without a list are updated by hand.
 window.RESUME_STATS = {
   hosted360:     { base: 7,  asOf: "2026-12-01", list: "EPISODES", match: e => (e.show || "360 Sports") === "360 Sports" && /^Host/.test(e.role || "") },
   psn:           { base: 10, plus: true, asOf: "2026-12-01", list: "EPISODES", match: e => e.show === "Penn State Sports Night" },
   articles:      { base: 35, plus: true, asOf: "2026-12-01", list: "ARTICLES" },
+  interviews:    { base: 53, asOf: "2026-12-01", list: "INTERVIEWS" },  // 53 = Ripken League interviews (resume); new ones in data/interviews.js add on
   podcasts:      { base: 20, plus: true, asOf: "2026-12-01", list: "POD_EPS", match: p => !p.show },
   hockeyGames:   { base: 5 },    // Penn State women's hockey games covered as CommRadio insider (update by hand)
   baseballCalls: { base: 3 }     // live Penn State baseball games called (update by hand)

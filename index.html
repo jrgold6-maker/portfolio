@@ -245,6 +245,13 @@ h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
 .seg.on.pk { background: var(--tally); }
 .scale { display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px; margin-top: 10px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); text-align: center; }
 .stats { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); border-top: 1px solid var(--line); margin-top: 18px; padding-top: 16px; gap: 8px; }
+a.stat { color: inherit; text-decoration: none; }
+a.stat:hover b { color: var(--accent); }
+.trk { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); text-decoration: none; }
+.trk:hover { color: var(--fg); }
+.trk i { width: 7px; height: 7px; border-radius: 50%; background: #3fbf7f; animation: trkPulse 1.6s ease-in-out infinite; }
+@keyframes trkPulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .trk i { animation: none; } }
 .stat b { display: block; font-family: var(--display); font-size: 30px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
 .stat span { font-family: var(--mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 
@@ -611,10 +618,11 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
         <div class="bars" id="bars" aria-hidden="true"></div>
         <div class="scale" aria-hidden="true"><span>−48</span><span>−36</span><span>−24</span><span>−18</span><span>−12</span><span>−6</span><span>−3</span><span>0</span></div>
         <div class="stats">
-          <div class="stat"><b data-stat="articles">35+</b><span>Articles</span></div>
-          <div class="stat"><b>53</b><span>Interviews</span></div>
-          <div class="stat"><b data-stat="podcasts">20+</b><span>Podcasts</span></div>
+          <a class="stat" href="tracker/#articles"><b data-stat="articles">35+</b><span>Articles</span></a>
+          <a class="stat" href="tracker/#interviews"><b data-stat="interviews">53</b><span>Interviews</span></a>
+          <a class="stat" href="tracker/#podcasts"><b data-stat="podcasts">20+</b><span>Podcasts</span></a>
         </div>
+        <a class="trk" href="tracker/"><i aria-hidden="true"></i>Live work tracker →</a>
       </div>
     </div>
   </section>
@@ -944,7 +952,8 @@ footer .wrap { padding-block: 28px; display: flex; flex-wrap: wrap; justify-cont
 </nav>
 <script src="data/articles.js?v=20261201c"></script>
 <script src="data/episodes.js?v=2"></script>
-<script src="data/stats.js?v=2"></script>
+<script src="data/interviews.js?v=1"></script>
+<script src="data/stats.js?v=3"></script>
 <script src="data/live.js?v=8"></script>
 <script src="data/alerts.js?v=3"></script>
 <script src="data/install.js?v=1"></script>
@@ -1337,6 +1346,6 @@ if (!reduce) {
     if (a) h.insertAdjacentHTML("afterend", `<a class="seephotos" href="photos/#${a.id}">See ${a.photos.length} photo${a.photos.length === 1 ? "" : "s"} →</a>`); });
 })();
 </script>
-<script src="data/search.js?v=7"></script>
+<script src="data/search.js?v=8"></script>
 </body>
 </html>

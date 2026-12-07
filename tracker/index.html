@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Work Tracker — Jacob Gold</title>
+<meta name="description" content="A live count of Jacob Gold's articles, interviews and podcasts, updated as new work goes up.">
+<meta property="og:title" content="Jacob Gold's Work Tracker">
+<meta property="og:description" content="Articles, interviews and podcasts, counted live.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jgoldmedia.com/img/og-logo.jpg">
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="../img/icon.jpg">
+<link rel="apple-touch-icon" href="../img/icon.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root { --bg: #0b1220; --panel: #111a2c; --panel2: #162238; --line: #22304a; --fg: #e8edf6; --muted: #8d9bb4; --accent: #f2b33d; --miss: #e5484d; --ok: #3fbf7f;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif; --mono: "IBM Plex Mono", ui-monospace, monospace; --body: "IBM Plex Sans", system-ui, sans-serif; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: 880px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.top { border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-block: 14px; }
+.top a { text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.top a:hover { color: var(--fg); }
+.top b { font-family: var(--display); font-size: 21px; letter-spacing: .04em; text-transform: uppercase; }
+h1 { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: clamp(48px, 10vw, 88px); line-height: .9; margin: 28px 0 6px; }
+.lede { color: var(--muted); margin: 0 0 22px; max-width: 62ch; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: clamp(18px, 4vw, 30px); margin-bottom: 22px; }
+.panel h2 { font-family: var(--display); font-size: clamp(28px, 5vw, 38px); text-transform: uppercase; line-height: 1; margin: 0 0 12px; }
+.k { font-family: var(--mono); font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 6px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.stat { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; }
+.stat b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(30px, 6vw, 44px); line-height: 1; color: var(--accent); }
+.stat span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 560px) { .stats { grid-template-columns: 1fr 1fr; } }
+.sports { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.sports span { font-family: var(--mono); font-size: 12.5px; border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; color: var(--muted); }
+.sports b { color: var(--fg); font-weight: 500; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.filters button { background: none; border: 1px solid var(--line); border-radius: 99px; padding: 6px 13px; cursor: pointer; font-family: var(--mono); font-size: 12.5px; color: var(--muted); }
+.filters button[aria-pressed="true"] { border-color: var(--accent); color: var(--fg); }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pk { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: start; border: 1px solid var(--line); border-left-width: 4px; border-radius: 6px; padding: 12px 14px; background: var(--panel2); }
+.pk.hit { border-left-color: var(--ok); } .pk.miss { border-left-color: var(--miss); } .pk.pending { border-left-color: var(--muted); } .pk.push { border-left-color: var(--accent); }
+.tag { grid-row: span 3; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; border-radius: 4px; padding: 3px 7px; min-width: 70px; text-align: center; }
+.hit .tag { background: var(--ok); color: #04140b; } .miss .tag { background: var(--miss); color: #fff; } .pending .tag { border: 1px solid var(--muted); color: var(--muted); } .push .tag { background: var(--accent); color: #1a1204; }
+.pk h3 { margin: 0; font-size: 17px; font-weight: 600; line-height: 1.3; }
+.pk .meta { font-size: 14px; color: var(--muted); }
+.pk .meta a { color: var(--accent); }
+.pk .fin { font-family: var(--mono); font-size: 13px; }
+.pk.g .tag { grid-row: span 4; }
+.week { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 18px 0 8px; }
+.week:first-child { margin-top: 0; }
+.fine { font-size: 13.5px; color: var(--muted); }
+.fine strong { color: var(--fg); }
+footer { color: var(--muted); font-size: 13px; padding: 0 0 calc(40px + env(safe-area-inset-bottom, 0px)); }
+</style>
+<script>/* fresh: reload when a newer version of this page is live (home-screen app + saved copies) */
+(function () {
+  var busy = false;
+  function check() {
+    if (busy || !window.fetch || location.protocol.indexOf("http") !== 0) return;
+    busy = true;
+    fetch(location.pathname + "?fresh=" + Date.now(), { method: "HEAD", cache: "no-store" }).then(function (r) {
+      busy = false;
+      var live = Date.parse(r.headers.get("last-modified") || ""), mine = Date.parse(document.lastModified);
+      if (!live || !mine || live - mine < 60000) return;
+      var key = "fresh:" + location.pathname + live;
+      try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch (e) {}
+      var u = new URL(location.href); u.searchParams.set("u", String(live / 1000));
+      location.replace(u.href);
+    }).catch(function () { busy = false; });
+  }
+  check();
+  var away = 0;
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 20000) check();
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+})();
+</script>
+<style>
+.stats3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.stats3 a { text-decoration: none; }
+.stats3 .stat:hover { border-color: var(--accent); }
+.live { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ok); }
+.live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .live i { animation: none; } }
+.feed { list-style: none; padding: 0; margin: 0; }
+.feed li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.feed li:first-child { border-top: 0; }
+.feed time { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 2px; }
+.feed .ty { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.feed a { color: var(--fg); text-decoration: none; font-weight: 600; }
+.feed a:hover { text-decoration: underline; }
+.feed small { display: block; color: var(--muted); font-size: 13.5px; }
+.ep { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 20px 0 8px; }
+.ep:first-child { margin-top: 0; }
+.iv { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.iv li { background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; padding: 10px 14px; }
+.iv b { font-weight: 600; }
+.iv span { color: var(--muted); font-size: 14px; }
+.iv a { color: var(--accent); font-family: var(--mono); font-size: 12.5px; }
+.more { display: inline-block; margin-top: 14px; color: var(--accent); font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 560px) { .stats3 .stat b { font-size: 30px; } .feed li { grid-template-columns: 1fr; gap: 2px; } }
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap"><a href="../index.html">← Portfolio</a><b>Jacob Gold</b></div></div>
+<main class="wrap">
+  <h1>Work Tracker</h1>
+  <p class="lede">Every article, interview and podcast, counted as it goes up. <span class="live"><i aria-hidden="true"></i>Live</span></p>
+
+  <section class="panel" aria-labelledby="cH">
+    <p class="k">Running totals</p>
+    <h2 id="cH">The count</h2>
+    <div class="stats3">
+      <a class="stat" href="#articles"><b data-stat="articles">35+</b><span>Articles</span></a>
+      <a class="stat" href="#interviews"><b data-stat="interviews">53</b><span>Interviews</span></a>
+      <a class="stat" href="#podcasts"><b data-stat="podcasts">20+</b><span>Podcasts</span></a>
+    </div>
+    <p class="fine" id="lastAdded"></p>
+  </section>
+
+  <section class="panel" aria-labelledby="fH">
+    <p class="k">Newest first</p>
+    <h2 id="fH">Latest work</h2>
+    <ul class="feed" id="feed"></ul>
+  </section>
+
+  <section class="panel" id="interviews" aria-labelledby="iH">
+    <p class="k">On camera and on the mic</p>
+    <h2 id="iH">Interviews</h2>
+    <p class="fine">Tap a time to jump to the interview. The total also includes Ripken League interviews made for league social media that aren't in an episode.</p>
+    <div id="ivList"></div>
+  </section>
+
+  <section class="panel" id="articles" aria-labelledby="aH">
+    <p class="k">Bylines</p>
+    <h2 id="aH">Articles</h2>
+    <ul class="feed" id="artList"></ul>
+    <a class="more" href="../index.html#writing">See the writing section →</a>
+  </section>
+
+  <section class="panel" id="podcasts" aria-labelledby="pH">
+    <p class="k">Bench Banter and CommRadio</p>
+    <h2 id="pH">Podcasts</h2>
+    <ul class="feed" id="podList"></ul>
+    <a class="more" href="../index.html#podcast">Listen on the homepage →</a>
+  </section>
+</main>
+<footer class="wrap"><a href="../picks/">Pick Tracker</a> · <a href="../index.html">See the portfolio</a></footer>
+<script>
+// Load the newest data every time (cache-busted), then draw. Re-runs when the app comes back to the foreground.
+const FILES = ["articles", "episodes", "interviews", "stats"];
+function loadAll() {
+  let left = FILES.length;
+  FILES.forEach(f => {
+    const s = document.createElement("script");
+    s.src = `../data/${f}.js?t=${Date.now()}`;
+    s.onload = s.onerror = () => { s.remove(); if (--left === 0) draw(); };
+    document.head.appendChild(s);
+  });
+}
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = d => new Date(d + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+const mmss = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+const ivLink = i => i.video ? `https://www.youtube.com/watch?v=${i.video}&t=${i.t || 0}s` : i.spotify ? `https://open.spotify.com/episode/${i.spotify}` : "#";
+function draw() {
+  const A = window.ARTICLES || [], P = window.POD_EPS || [], I = window.INTERVIEWS || [];
+  document.querySelectorAll("[data-stat]").forEach(el => { const v = window.resumeStat && window.resumeStat(el.dataset.stat); if (v) el.textContent = v.text; });
+  const items = [
+    ...A.map(a => ({ d: a.date, ty: "Article", t: a.title, sub: a.outlet, u: a.url.startsWith("http") ? a.url : "../" + a.url })),
+    ...P.map(p => ({ d: p.date, ty: "Podcast", t: `${p.show || "CommRadio"} · ${p.title}`, sub: p.role, u: `https://open.spotify.com/episode/${p.id}` })),
+    ...I.map(i => ({ d: i.date, ty: "Interview", t: i.name, sub: [i.role, i.team].filter(Boolean).join(", ") + ` · ${i.show}`, u: ivLink(i) }))
+  ].sort((a, b) => b.d.localeCompare(a.d));
+  const row = x => `<li><time datetime="${x.d}">${fmt(x.d)}</time><div><span class="ty">${x.ty}</span><br><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><small>${esc(x.sub || "")}</small></div></li>`;
+  document.getElementById("feed").innerHTML = items.slice(0, 10).map(row).join("");
+  if (items[0]) document.getElementById("lastAdded").textContent = `Last added: ${items[0].t} (${items[0].ty.toLowerCase()}), ${fmt(items[0].d)}.`;
+  document.getElementById("artList").innerHTML = items.filter(x => x.ty === "Article").map(row).join("");
+  document.getElementById("podList").innerHTML = items.filter(x => x.ty === "Podcast").map(row).join("");
+  const eps = [...new Set(I.map(i => `${i.show} · ${i.ep}`))];
+  document.getElementById("ivList").innerHTML = eps.map(e => {
+    const list = I.filter(i => `${i.show} · ${i.ep}` === e);
+    return `<p class="ep">${esc(e)} · ${fmt(list[0].date)} · ${list.length}</p><ul class="iv">` + list.map(i =>
+      `<li><b>${esc(i.name)}</b> <span>${esc([i.role, i.team].filter(Boolean).join(", "))}</span><br><span>${esc(i.topic || "")}</span> <a href="${esc(ivLink(i))}" target="_blank" rel="noopener">${i.video ? "▶ " + mmss(i.t || 0) : "Listen ↗"}</a></li>`).join("") + "</ul>";
+  }).join("");
+}
+loadAll();
+document.addEventListener("visibilitychange", () => { if (!document.hidden) loadAll(); });
+</script>
+</body>
+</html>

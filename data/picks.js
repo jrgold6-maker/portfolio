@@ -2,9 +2,19 @@
 // One entry per clear, gradeable pick Jacob made himself (not panelists).
 // result: "hit" | "miss" | "push" | "pending". t = seconds into the video.
 // espn = ESPN game id, so the homepage ticker can show the pick live.
+// spotify = Spotify episode id for picks made on Bench Banter (audio only, no timestamp link).
 // Picks Jacob sends in directly (not from a show) have no video; "said" records when he made the pick.
 // Updated weekly after each show week; Jacob approves before publishing.
 window.PICKS = [
+  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07",
+    sport: "NBA", pick: "Hawks beat the Celtics", espn: "401937079", game: "NBA Cup East semifinal · Tue, Dec 8, 7 PM ET",
+    result: "pending" },
+  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07",
+    sport: "NBA", pick: "Spurs beat the Grizzlies", espn: "401937080", game: "NBA Cup West semifinal · Tue, Dec 8, 9:30 PM ET",
+    result: "pending" },
+  { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07",
+    sport: "NBA", pick: "Spurs win the NBA Cup", espn: "401909456", game: "NBA Cup Championship · Fri, Dec 11, 8 PM ET",
+    result: "pending" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 1729,
     sport: "College Football", pick: "Wake Forest beats Miami", espn: "401858318", game: "ACC Championship · Sat, Dec 5",
     result: "hit", final: "Wake Forest 34, Miami 31",
@@ -22,7 +32,7 @@ window.PICKS = [
     result: "hit", final: "Chiefs 17, Rams 10",
     src: "https://www.therams.com/news/game-recap-rams-fall-to-chiefs-17-10-on-thursday-night-football" },
   { week: "2026-11-30", video: "mlkE7ZXurFg", show: "Frenzy", aired: "2026-12-02", t: 404,
-    sport: "NBA", pick: "Spurs win the West in the NBA Cup", game: "NBA Cup West semifinal · Tue, Dec 8",
+    sport: "NBA", pick: "Spurs win the West in the NBA Cup", espn: "401937080", game: "NBA Cup West semifinal vs. Grizzlies · Tue, Dec 8, 9:30 PM ET",
     result: "pending", note: "Spurs won their quarterfinal." },
   { week: "2026-11-30", aired: "2026-12-05", said: "Dec 5, 4:44 PM ET, before kickoff",
     sport: "College Football", pick: "Indiana beats UCLA", espn: "401869534", game: "Big Ten Championship · Sat, Dec 5, 8 PM ET",

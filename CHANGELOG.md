@@ -246,3 +246,5 @@
 ## v49 (2026-12-07)
 - New podcast episode on the homepage: Bench Banter, "CFB with Harry Lyles Jr." (Dec 7). ESPN's Harry Lyles Jr. breaks down the College Football Playoff rankings, plus the NFL, the MLB lockout and the NBA Cup. It's first in the podcast list and plays right on the page.
 - Podcast cards and search results now show the show's name (Bench Banter or CommRadio). Bench Banter episodes don't count toward the "CommRadio podcasts" résumé number, since that number covers other CommRadio shows.
+- Pick Tracker: three new picks Jacob made on Bench Banter (Dec 7): Hawks over the Celtics and Spurs over the Grizzlies in the NBA Cup semifinals (Tue, Dec 8), and the Spurs to win the NBA Cup (final Fri, Dec 11). All pending. Picks from Bench Banter link to the Spotify episode.
+- The earlier "Spurs win the West" pick now names its game (vs. Grizzlies, Dec 8, 9:30 PM ET) and shows live on the ticker.

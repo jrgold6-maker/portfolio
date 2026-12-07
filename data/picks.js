@@ -6,6 +6,9 @@
 // Picks Jacob sends in directly (not from a show) have no video; "said" records when he made the pick.
 // Updated weekly after each show week; Jacob approves before publishing.
 window.PICKS = [
+  { week: "2026-12-07", aired: "2026-12-07", said: "Dec 7, 12:04 PM ET",
+    sport: "College Football", pick: "Penn State beats Kentucky", espn: "401874428", game: "Music City Bowl · Wed, Dec 30, 3 PM ET",
+    result: "pending" },
   { week: "2026-12-07", spotify: "673k7cAPpzRpUPq3Qq4F2h", show: "Bench Banter", aired: "2026-12-07", t: 3354,
     sport: "NBA", pick: "Hawks beat the Celtics", espn: "401937079", game: "NBA Cup East semifinal · Tue, Dec 8, 7 PM ET",
     result: "pending" },

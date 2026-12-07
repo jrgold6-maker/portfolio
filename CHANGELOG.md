@@ -250,3 +250,4 @@
 - The earlier "Spurs win the West" pick now names its game (vs. Grizzlies, Dec 8, 9:30 PM ET) and shows live on the ticker.
 - New "Guest picks" section on the Pick Tracker page, kept separate from Jacob's record. First guest: ESPN's Harry Lyles Jr. on Bench Banter (Dec 7): Georgia to win the national championship (@ 27:47) and Kentucky over Penn State in the Music City Bowl (Dec 30, @ 30:09), each with his quote. Both are graded when their games finish.
 - Jacob's three NBA Cup picks now show where he made them in the episode (@ 55:54).
+- Pick Tracker: Jacob picks Penn State over Kentucky in the Music City Bowl (Wed, Dec 30). Sent in directly on Dec 7, the opposite of Harry Lyles Jr.'s guest pick.

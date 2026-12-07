@@ -4,10 +4,10 @@
 window.RESUME_STATS = {
   hosted360:     { base: 7,  asOf: "2026-12-01", list: "EPISODES", match: e => (e.show || "360 Sports") === "360 Sports" && /^Host/.test(e.role || "") },
   psn:           { base: 10, plus: true, asOf: "2026-12-01", list: "EPISODES", match: e => e.show === "Penn State Sports Night" },
-  articles:      { base: 35, plus: true, asOf: "2026-12-01", list: "ARTICLES" },
+  articles:      { base: 21, asOf: "2026-12-01", list: "ARTICLES" },  // exact total from Jacob, Dec 7
   interviews:    { base: 68, asOf: "2026-12-01", list: "INTERVIEWS" },  // 68 = 53 Ripken League + 10 Landon (LBBN) + 5 Penn State sports for CommRadio; new ones in data/interviews.js add on
-  commradioPods: { base: 20, plus: true, asOf: "2026-12-01", list: "POD_EPS", match: p => !p.show },  // CommRadio shows only (resume line)
-  podcasts:      { base: 26, plus: true, asOf: "2026-12-01", list: "POD_EPS" },  // 26 = 20 CommRadio podcasts (resume) + 6 Bench Banter episodes on Spotify before Dec 1
+  commradioPods: { base: 14, asOf: "2026-12-01", list: "POD_EPS", match: p => !p.show },  // CommRadio guest spots, exact (Jacob, Dec 7)
+  podcasts:      { base: 20, asOf: "2026-12-01", list: "POD_EPS" },  // 14 CommRadio + 6 Bench Banter before Dec 1, exact
   hockeyGames:   { base: 5 },    // Penn State women's hockey games covered as CommRadio insider (update by hand)
   baseballCalls: { base: 3 }     // live Penn State baseball games called (update by hand)
 };

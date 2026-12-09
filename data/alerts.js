@@ -25,6 +25,7 @@ window.OneSignalDeferred = window.OneSignalDeferred || [];
     if (!OS.Notifications.isPushSupported()) { setLabel("Alerts not available here"); return; }
     const on = OS.User.PushSubscription.optedIn && OS.Notifications.permission;
     setLabel(on ? "Alerts are on ✓" : "Get alerts", on);
+    try { if (on) localStorage.setItem("jg-alerts-on", "1"); else localStorage.removeItem("jg-alerts-on"); } catch (e) {}
   }
 
   async function click(ev) {

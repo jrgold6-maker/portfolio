@@ -117,6 +117,7 @@
   .ig-btn{flex:1;min-height:56px;border-radius:14px;border:2px solid #0b1220;background:#fff;color:#0b1220;font-size:19px;font-weight:700;cursor:pointer;font-family:inherit}
   .ig-btn.pri{background:#f2b33d;border-color:#1a1204;color:#1a1204}
   .ig-later{display:block;margin:12px auto 0;background:none;border:0;color:#555;font-size:16px;text-decoration:underline;cursor:pointer;font-family:inherit}
+  .ig-links{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}.ig-links .ig-later{margin:12px 0 0}
   .ig-done{text-align:center;padding:10px 0}.ig-done h3{font-size:24px;margin:8px 0}`;
   let i = 0, host = null, inline = false;
   function mount() {
@@ -139,25 +140,32 @@
       <div class="ig-step"><span class="ig-num">Step ${i + 1} of ${S.length}</span>${s.art}<h3>${s.h}</h3><p>${s.p}</p>${installBtn}</div>
       <div class="ig-dots">${S.map((_, k) => `<i class="${k === i ? "on" : ""}"></i>`).join("")}</div>
       <div class="ig-nav">${i > 0 ? `<button class="ig-btn ig-prev" type="button">Back</button>` : ""}<button class="ig-btn pri ig-next" type="button">${i < S.length - 1 ? "Next" : "Got it"}</button></div>
-      ${inline ? "" : `<button class="ig-later" type="button">Maybe later</button>`}</div>`;
+      ${inline ? "" : `<div class="ig-links"><button class="ig-later" type="button">Maybe later</button><button class="ig-later ig-have" type="button">I already get alerts</button></div>`}</div>`;
     const q = c => host.querySelector(c);
     q(".ig-next").onclick = () => { if (i < S.length - 1) { i++; render(); } else close(); };
     if (q(".ig-prev")) q(".ig-prev").onclick = () => { i--; render(); };
     if (q(".ig-close")) q(".ig-close").onclick = close;
     if (q(".ig-later")) q(".ig-later").onclick = () => { remember(14); close(); };
+    if (q(".ig-have")) q(".ig-have").onclick = () => { remember(3650); try { localStorage.setItem("jg-alerts-on", "1"); } catch (e) {} close(); };
     if (q(".ig-install")) q(".ig-install").onclick = async () => { deferred.prompt(); const r = await deferred.userChoice.catch(() => null); deferred = null; if (r && r.outcome === "accepted") { i = S.length - 2; } render(); };
   }
   function remember(days) { try { localStorage.setItem("jg-install-snooze", String(Date.now() + days * 864e5)); } catch (e) {} }
   function snoozed() { try { return Date.now() < +(localStorage.getItem("jg-install-snooze") || 0); } catch (e) { return false; } }
+  // Already subscribed in this browser (or said so): never slide the guide up on its own
+  function subscribed() {
+    try { if (localStorage.getItem("jg-alerts-on") === "1") return true; } catch (e) {}
+    try { if (window.Notification && Notification.permission === "granted") return true; } catch (e) {}
+    return /[?&]from=alert\b/.test(location.search);
+  }
   function open() { mount(); i = 0; render(); if (!inline) { host.hidden = false; document.body.style.overflow = "hidden"; const b = host.querySelector(".ig-next"); b && b.focus(); } }
-  function close() { if (inline || !host) return; host.hidden = true; document.body.style.overflow = ""; remember(14); }
+  function close() { if (inline || !host) return; host.hidden = true; document.body.style.overflow = ""; if (!snoozed()) remember(14); }
   window.showInstallGuide = open;
   document.addEventListener("keydown", e => { if (e.key === "Escape" && host && !host.hidden && !inline) close(); });
   document.addEventListener("click", e => { const a = e.target.closest("[data-install-guide]"); if (a) { e.preventDefault(); open(); } });
   function boot() {
     if (document.getElementById("installGuideInline")) { mount(); render(); return; }
     // First-time phone visitors: slide up once after a few seconds, then wait two weeks before asking again
-    if (mobile && !standalone && !snoozed() && !document.body.hasAttribute("data-no-install-prompt")) setTimeout(() => { if (!document.querySelector(".player:not([hidden]), .search:not([hidden])")) open(); }, 6000);
+    if (mobile && !standalone && !snoozed() && !subscribed() && !document.body.hasAttribute("data-no-install-prompt")) setTimeout(() => { if (!document.querySelector(".player:not([hidden]), .search:not([hidden])")) open(); }, 6000);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();

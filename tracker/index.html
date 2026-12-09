@@ -179,7 +179,7 @@ function draw() {
   const A = window.ARTICLES || [], P = window.POD_EPS || [], I = window.INTERVIEWS || [];
   document.querySelectorAll("[data-stat]").forEach(el => { const v = window.resumeStat && window.resumeStat(el.dataset.stat); if (v) el.textContent = v.text; });
   const items = [
-    ...A.map(a => ({ d: a.date, ty: "Article", t: a.title, sub: a.outlet, u: a.url.startsWith("http") ? a.url : "../" + a.url })),
+    ...A.map(a => ({ d: a.date, ty: "Article", t: a.title, sub: a.outlet + (a.preview ? " · Preview" : ""), u: a.url.startsWith("http") ? a.url : "../" + a.url })),
     ...P.map(p => ({ d: p.date, ty: "Podcast", t: `${p.show || "CommRadio"} · ${p.title}`, sub: p.role, u: `https://open.spotify.com/episode/${p.id}` })),
     ...I.map(i => ({ d: i.date, ty: "Interview", t: i.name, sub: [i.role, i.team].filter(Boolean).join(", ") + ` · ${i.show}`, u: ivLink(i) }))
   ].sort((a, b) => b.d.localeCompare(a.d));

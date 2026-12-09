@@ -1,7 +1,7 @@
 // Writing: newest first. "url" starting with writing/ is a page on this site.
 // img is optional; pieces without one get a text cover.
 window.ARTICLES = [
-  { url: "https://docs.google.com/document/d/1cAq078vdIe7uA_v5UDiIsPXUTDORTSDk6YcHs0-cFxQ/edit?usp=sharing", outlet: "CommRadio", preview: true, date: "2026-12-09", title: "Kampersal Returns Home as No. 8 Penn State Visits No. 7 Princeton",
+  { url: "writing/penn-state-at-princeton-preview.html", outlet: "CommRadio", preview: true, date: "2026-12-09", title: "Kampersal Returns Home as No. 8 Penn State Visits No. 7 Princeton",
     cover: "Penn State at Princeton", desc: "The surging Nittany Lions face a Princeton team trying to snap a three-game skid before winter break." },
   { url: "https://bellisariostudentmedia.psu.edu/story/opinion-how-the-pwhl-could-change-hockeys-future", outlet: "Student Media", date: "2026-11-13", title: "Opinion: How the PWHL Could Change Hockey's Future",
     img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/pwhl.jpg", desc: "The PWHL's newest rule changes aren't just about more goals. They could change how hockey is played." },

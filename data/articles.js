@@ -1,8 +1,8 @@
 // Writing: newest first. "url" starting with writing/ is a page on this site.
 // img is optional; pieces without one get a text cover.
 window.ARTICLES = [
-  { url: "writing/penn-state-at-princeton-preview.html", outlet: "CommRadio", preview: true, date: "2026-12-09", title: "Kampersal Returns Home as No. 8 Penn State Visits No. 7 Princeton",
-    cover: "Penn State at Princeton", desc: "The surging Nittany Lions face a Princeton team trying to snap a three-game skid before winter break." },
+  { url: "https://psucommradio.wpcomstaging.com/2026/12/09/kampersal-returns-home-as-no-8-penn-state-womens-hockey-visits-no-7-princeton/", outlet: "CommRadio", date: "2026-12-09", title: "Kampersal Returns Home as No. 8 Penn State Women's Hockey Visits No. 7 Princeton",
+    img: "https://psucommradio.wpcomstaging.com/wp-content/uploads/2026/12/Jenny-Karamus-PSU-WHKY-vs-Syracuse-12_5_26-1.jpg", desc: "The surging Nittany Lions face a Princeton team trying to snap a three-game skid before winter break." },
   { url: "https://bellisariostudentmedia.psu.edu/story/opinion-how-the-pwhl-could-change-hockeys-future", outlet: "Student Media", date: "2026-11-13", title: "Opinion: How the PWHL Could Change Hockey's Future",
     img: "https://bellisariostudentmedia.psu.edu/assets/uploads/images/_1920xAUTO_fit_center-center_80_none/pwhl.jpg", desc: "The PWHL's newest rule changes aren't just about more goals. They could change how hockey is played." },
   { url: "https://psucommradio.wpcomstaging.com/2026/10/07/preview-penn-state-syracuse-series/", outlet: "CommRadio", date: "2026-10-07", title: "Preview: Penn State-Syracuse Series",

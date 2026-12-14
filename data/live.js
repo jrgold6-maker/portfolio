@@ -19,7 +19,7 @@ window.LIVE = {
   weekly: [
     { title: "Bench Banter", day: 1 /* 0 = Sunday, 1 = Monday */, start: "10:00", end: "11:00",
       note: "Jacob's sports talk podcast, live on CommRadio",
-      pastUrl: "https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0", skip: [],
+      pastUrl: "https://open.spotify.com/show/3o9YV3AJ97xQkxngqPznv0", skip: ["2026-12-14"],
       specials: {
         "2026-12-07": { title: "Bench Banter with Harry Lyles Jr.", guest: "Harry Lyles Jr.", note: "Special guest ESPN's Harry Lyles Jr. breaks down the College Football Playoff bracket" }
       } }

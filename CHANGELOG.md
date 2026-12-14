@@ -268,3 +268,4 @@
 - The Princeton preview is now published on CommRadio: the article card links to the CommRadio version with its photo (Jenny Karamus), and the "Preview" label is gone. The copy on this site stays up with a "Read it on CommRadio" link. Articles: 22.
 - X posts: added the CommRadio post promoting Jacob's Princeton preview ("Our insider @JGoldOfficial previews the game"), shown first.
 - Pick graded: "Spurs win the NBA Cup" is a miss. The Celtics won the NBA Cup final 94–84 on Dec 11. Record: 7–3.
+- Bench Banter: no show Monday, Dec 14 (finals week). It is marked skipped, so the site no longer lists it.

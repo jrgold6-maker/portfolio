@@ -269,3 +269,4 @@
 - X posts: added the CommRadio post promoting Jacob's Princeton preview ("Our insider @JGoldOfficial previews the game"), shown first.
 - Pick graded: "Spurs win the NBA Cup" is a miss. The Celtics won the NBA Cup final 94–84 on Dec 11. Record: 7–3.
 - Bench Banter: no show Monday, Dec 14 (finals week). It is marked skipped, so the site no longer lists it.
+- Bench Banter: no shows Dec 21 and Dec 28 (winter break). Both weeks marked skipped, and their "in 30 minutes" alerts were cancelled.

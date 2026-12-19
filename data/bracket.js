@@ -9,7 +9,7 @@
 window.BRACKET = {
   id: "cfp-2026",
   title: "2026–27 College Football Playoff",
-  status: "open",
+  status: "locked",
   lockAt: "2026-12-19T01:00:00Z",      // Fri, Dec 18, 8 PM ET: Indiana at BYU kickoff
   points: [10, 20, 40, 80],
   host: { name: "Jacob Gold", picks: { fr1: "b", fr2: "a", fr3: "a", fr4: "b", qf1: "a", qf2: "b", qf3: "a", qf4: "a", sf1: "a", sf2: "b", ncg: "a" } },

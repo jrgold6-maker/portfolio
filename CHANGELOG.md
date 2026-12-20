@@ -271,3 +271,4 @@
 - Bench Banter: no show Monday, Dec 14 (finals week). It is marked skipped, so the site no longer lists it.
 - Bench Banter: no shows Dec 21 and Dec 28 (winter break). Both weeks marked skipped, and their "in 30 minutes" alerts were cancelled.
 - CFP Pick'em locked at kickoff of the first playoff game (Indiana at BYU, Dec 18, 8 PM ET). Picks are now read-only.
+- CFP Pick'em first round results: BYU beat Indiana 31–21, Texas beat Boise State 44–18, Miami beat Texas Tech 35–33, Iowa beat Tennessee 25–24.

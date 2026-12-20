@@ -17,10 +17,10 @@ window.BRACKET = {
   revealText: "The bracket is revealed Sunday, Dec 6. Come back Sunday afternoon to make your picks.",
   rounds: [
     { name: "First round", games: [
-      { id: "fr1", label: "Fri, Dec 18 · Provo",     a: { seed: 8, team: "BYU" },       b: { seed: 9, team: "Indiana" } },
-      { id: "fr2", label: "Sat, Dec 19 · Austin",    a: { seed: 5, team: "Texas" },     b: { seed: 12, team: "Boise State" } },
-      { id: "fr3", label: "Sat, Dec 19 · Miami Gardens", a: { seed: 7, team: "Miami" }, b: { seed: 10, team: "Texas Tech" } },
-      { id: "fr4", label: "Sat, Dec 19 · Knoxville", a: { seed: 6, team: "Tennessee" }, b: { seed: 11, team: "Iowa" } }
+      { id: "fr1", label: "Fri, Dec 18 · Provo",     a: { seed: 8, team: "BYU" },       b: { seed: 9, team: "Indiana" }, win: "a" },
+      { id: "fr2", label: "Sat, Dec 19 · Austin",    a: { seed: 5, team: "Texas" },     b: { seed: 12, team: "Boise State" }, win: "a" },
+      { id: "fr3", label: "Sat, Dec 19 · Miami Gardens", a: { seed: 7, team: "Miami" }, b: { seed: 10, team: "Texas Tech" }, win: "a" },
+      { id: "fr4", label: "Sat, Dec 19 · Knoxville", a: { seed: 6, team: "Tennessee" }, b: { seed: 11, team: "Iowa" }, win: "b" }
     ] },
     { name: "Quarterfinals", games: [
       { id: "qf1", label: "Peach Bowl · Jan 1",  a: { seed: 1, team: "Georgia" },     b: { from: "fr1" } },
